@@ -11,14 +11,31 @@ A high-performance, cross-platform code and text editor suite for **Windows Desk
 
 ## Table of Contents
 
-1. [Key Capabilities](#key-capabilities)
-2. [End-User Installation & Quick Start](#end-user-installation--quick-start)
-3. [Pro User Guide](#pro-user-guide)
-4. [Essential Keyboard Shortcuts](#essential-keyboard-shortcuts)
-5. [Architecture & Repository Layout](#architecture--repository-layout)
-6. [Building & Testing From Source](#building--testing-from-source)
-7. [C# Plugin SDK](#c-plugin-sdk)
-8. [Contributing & Support](#contributing--support)
+1. [Downloads](#downloads)
+2. [Key Capabilities](#key-capabilities)
+3. [End-User Installation & Quick Start](#end-user-installation--quick-start)
+4. [Pro User Guide](#pro-user-guide)
+5. [Essential Keyboard Shortcuts](#essential-keyboard-shortcuts)
+6. [Architecture & Repository Layout](#architecture--repository-layout)
+7. [Building & Testing From Source](#building--testing-from-source)
+8. [C# Plugin SDK](#c-plugin-sdk)
+9. [Contributing & Support](#contributing--support)
+
+---
+
+## Downloads
+
+All verified v1.0.0 binaries, portable archives, installer, Android APK, and PDF guides are available from **[GitHub Releases (v1.0.0)](https://github.com/prabhususith/NotePad-PSD-Pro/releases/tag/v1.0.0)** and in the [`releases/`](releases/) directory:
+
+| Platform / Artifact | Direct Release Download | In-Repo Copy | Notes |
+| --- | --- | --- | --- |
+| Windows x64 Single-File (`NotePadPSD.exe`) | [Download NotePadPSD.exe](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD.exe) | Release Asset | Self-contained `win-x64` (`0x8664`) |
+| Windows x64 Portable (`zip`) | [Download Portable x64](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD-Pro-Portable-win-x64.zip) | [releases/NotePadPSD-Pro-Portable-win-x64.zip](releases/NotePadPSD-Pro-Portable-win-x64.zip) | Includes `doLocalConf.xml`, `config/`, `shared/` |
+| Windows ARM64 Portable (`zip`) | [Download Portable ARM64](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD-Pro-Portable-win-arm64.zip) | [releases/NotePadPSD-Pro-Portable-win-arm64.zip](releases/NotePadPSD-Pro-Portable-win-arm64.zip) | Separate `win-arm64` (`0xAA64`) build |
+| Windows x64 Installer Script | [Download Install-NotePadPSD.ps1](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/Install-NotePadPSD.ps1) | [releases/Install-NotePadPSD.ps1](releases/Install-NotePadPSD.ps1) | Installs to `%LOCALAPPDATA%\Programs\NotePadPSDPro` |
+| Android APK (Redmi Note 4 / Android 6.0+) | [Download NotePadPSD-Pro-RedmiNote4.apk](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD-Pro-RedmiNote4.apk) | [releases/NotePadPSD-Pro-RedmiNote4.apk](releases/NotePadPSD-Pro-RedmiNote4.apk) | `minSdk 23`, `arm64-v8a` + `armeabi-v7a` |
+| Keyboard Shortcuts Guide (`PDF`) | [Download NotePadPSD_Shortcuts.pdf](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD_Shortcuts.pdf) | [releases/NotePadPSD_Shortcuts.pdf](releases/NotePadPSD_Shortcuts.pdf) | Complete Windows & Android shortcut sheet |
+| Verification Report (`PDF`) | [Download NotePadPSD_Verification_Report.pdf](https://github.com/prabhususith/NotePad-PSD-Pro/releases/download/v1.0.0/NotePadPSD_Verification_Report.pdf) | [releases/NotePadPSD_Verification_Report.pdf](releases/NotePadPSD_Verification_Report.pdf) | Test results, PE & APK checks |
 
 ---
 
