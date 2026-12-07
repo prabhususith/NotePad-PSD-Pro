@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Force -Path $Dist, "$Dist\apk", "$Dist\installer",
 Write-Host "[1/5] Publishing Windows win-x64 single-file..."
 dotnet publish $UiProj -c Release -r win-x64 --self-contained true `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-    -p:EnableCompressionInSingleFile=true -o "$Dist\single-x64"
+    -p:EnableCompressionInSingleFile=false -o "$Dist\single-x64"
 if ($LASTEXITCODE -ne 0) { throw "win-x64 single-file publish failed" }
 Copy-Item "$Dist\single-x64\NotePadPSD.exe" "$Dist\NotePadPSD.exe" -Force
 

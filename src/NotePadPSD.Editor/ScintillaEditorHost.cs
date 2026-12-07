@@ -2,6 +2,7 @@ using System.Drawing;
 using System.Text.RegularExpressions;
 using System.Windows.Forms.Integration;
 using NotePadPSD.Core.Contracts;
+using NotePadPSD.Syntax;
 using ScintillaNET;
 using ScintillaStyle = ScintillaNET.Style;
 using WpfUserControl = System.Windows.Controls.UserControl;
@@ -503,6 +504,15 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         {
             foreach (var kw in _currentLanguage.Keywords) candidates.Add(kw);
             foreach (var tk in _currentLanguage.TypeKeywords) candidates.Add(tk);
+            foreach (var sn in _currentLanguage.Snippets)
+            {
+                string trimmed = sn.Trim();
+                if (!string.IsNullOrEmpty(trimmed)) candidates.Add(trimmed);
+            }
+            foreach (var fn in LanguageAutoDetector.GetPredefinedFunctions(_currentLanguage.Id))
+            {
+                candidates.Add(fn);
+            }
         }
 
         if (extraWords is not null)
@@ -516,11 +526,14 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
             }
         }
 
-        foreach (Match m in Regex.Matches(_scintilla.Text, @"\b[A-Za-z_][A-Za-z0-9_]{2,}\b"))
+        if (_scintilla.TextLength < 512_000)
         {
-            if (m.Index != wordStart)
+            foreach (Match m in Regex.Matches(_scintilla.Text, @"\b[A-Za-z_][A-Za-z0-9_]{2,}\b"))
             {
-                candidates.Add(m.Value);
+                if (m.Index != wordStart)
+                {
+                    candidates.Add(m.Value);
+                }
             }
         }
 
@@ -751,6 +764,20 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
                 UpdateBraceMatching();
                 UpdateSmartWordHighlight();
                 CursorPositionChanged?.Invoke(this, (CurrentLine, CurrentColumn, CurrentOffset));
+            }
+        };
+
+        _scintilla.CharAdded += (_, e) =>
+        {
+            char ch = (char)e.Char;
+            if ((char.IsLetterOrDigit(ch) || ch == '_' || ch == '.') && !_scintilla.AutoCActive)
+            {
+                int pos = _scintilla.CurrentPosition;
+                int wordStart = _scintilla.WordStartPosition(pos, true);
+                if (pos - wordStart >= 2 || ch == '.')
+                {
+                    TriggerAutoComplete();
+                }
             }
         };
 

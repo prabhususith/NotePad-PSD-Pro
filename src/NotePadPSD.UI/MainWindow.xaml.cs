@@ -49,6 +49,9 @@ public partial class MainWindow : Window
     private readonly ShortcutRegistry _shortcutRegistry = new();
     private readonly FileMonitorService _fileMonitor = new();
     private readonly DispatcherTimer _autoSaveTimer = new();
+    private readonly DispatcherTimer _langDetectTimer = new();
+    private bool _autoDetectLanguageEnabled = true;
+    private string? _docTypeOverride;
 
     private readonly ObservableCollection<TabDocument> _allTabs = new();
     private readonly ObservableCollection<TabDocument> _primaryTabs = new();
@@ -104,6 +107,26 @@ public partial class MainWindow : Window
     {
         StatusModeBadge.Text = _configResolver.IsPortable ? "PORTABLE" : "INSTALLED";
 
+        // Apply default dark theme immediately for instant first-frame rendering.
+        ThemeBrushManager.ApplyToApplication(_activeTheme);
+        Win32DarkTitleBar.Apply(this, _activeTheme.IsDark);
+
+        _langDetectTimer.Interval = TimeSpan.FromMilliseconds(600);
+        _langDetectTimer.Tick += (_, _) =>
+        {
+            _langDetectTimer.Stop();
+            TryAutoDetectActiveLanguage();
+        };
+
+        var fileArgs = _startupArgs
+            .Where(a => !a.StartsWith("--", StringComparison.Ordinal) && File.Exists(a))
+            .ToList();
+
+        if (fileArgs.Count == 0)
+        {
+            CreateNewTab(0);
+        }
+
         _settings = await _configResolver.LoadSettingsAsync();
         if (_settings.WindowWidth >= 640 && _settings.WindowHeight >= 400)
         {
@@ -118,33 +141,37 @@ public partial class MainWindow : Window
         string themesRoot = ResolveSharedPath("themes", _configResolver.ThemesDirectory);
         string languagesRoot = ResolveSharedPath("languages", Path.Combine(AppContext.BaseDirectory, "languages"));
 
-        var loadedThemes = await _themeRegistry.LoadIndexAsync(themesRoot);
-        _themeIndex.Clear();
-        _themeIndex.AddRange(loadedThemes);
+        var themesTask = Task.Run(() => _themeRegistry.LoadIndexAsync(themesRoot));
+        var langsTask = Task.Run(() => _syntaxRegistry.LoadLanguagesAsync(languagesRoot));
+        await Task.WhenAll(themesTask, langsTask);
 
-        await _syntaxRegistry.LoadLanguagesAsync(languagesRoot);
+        _themeIndex.Clear();
+        _themeIndex.AddRange(await themesTask);
+
         PopulateLanguageMenu();
         PopulateRecentFilesMenu();
+        PopulateBuiltInPluginsMenu();
 
-        await ApplyThemeByIdAsync(_settings.ThemeId);
-        await LoadPluginsAsync();
-
-        bool restored = false;
-        if (_settings.RestoreSessionOnStartup)
+        if (!string.Equals(_settings.ThemeId, _activeTheme.Id, StringComparison.OrdinalIgnoreCase))
         {
-            restored = await RestoreSessionAsync();
+            await ApplyThemeByIdAsync(_settings.ThemeId);
         }
 
-        var fileArgs = _startupArgs
-            .Where(a => !a.StartsWith("--", StringComparison.Ordinal) && File.Exists(a))
-            .ToList();
+        _ = LoadExternalPluginsAsync();
 
-        foreach (var file in fileArgs)
+        if (fileArgs.Count > 0)
         {
-            await OpenFilePathAsync(file);
+            foreach (var file in fileArgs)
+            {
+                await OpenFilePathAsync(file);
+            }
+        }
+        else if (_settings.RestoreSessionOnStartup)
+        {
+            await RestoreSessionAsync();
         }
 
-        if (_allTabs.Count == 0 && !restored)
+        if (_allTabs.Count == 0)
         {
             CreateNewTab(0);
         }
@@ -272,6 +299,31 @@ public partial class MainWindow : Window
         {
             UpdateStatusBar();
             RefreshRightPanelsIfVisible();
+            if (_autoDetectLanguageEnabled && (tab?.LanguageId is null or "plaintext"))
+            {
+                _langDetectTimer.Stop();
+                _langDetectTimer.Start();
+            }
+        }
+    }
+
+    private void TryAutoDetectActiveLanguage()
+    {
+        var tab = GetActiveTab();
+        if (tab is null || !_autoDetectLanguageEnabled)
+            return;
+        if (!string.IsNullOrEmpty(tab.FilePath) && !string.Equals(tab.LanguageId, "plaintext", StringComparison.OrdinalIgnoreCase))
+            return;
+
+        string? detectedId = LanguageAutoDetector.DetectLanguageId(tab.Content);
+        if (string.IsNullOrEmpty(detectedId) || string.Equals(detectedId, tab.LanguageId, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var langDef = _syntaxRegistry.GetById(detectedId);
+        if (langDef is not null)
+        {
+            ApplyLanguageToActiveTab(langDef.Id, langDef.Name, langDef);
+            StatusMessageText.Text = $"Auto-detected language: {langDef.Name}";
         }
     }
 
@@ -303,7 +355,10 @@ public partial class MainWindow : Window
         {
             StatusEolText.Text = tab.EolMode.ToString();
             StatusEncodingText.Text = tab.EncodingDisplayName;
-            StatusLanguageText.Text = tab.LanguageDisplayName;
+            StatusDocTypeText.Text = _docTypeOverride ?? LanguageAutoDetector.GetDocumentType(tab.LanguageId, tab.FilePath);
+            StatusLanguageText.Text = _autoDetectLanguageEnabled && tab.LanguageId == "plaintext"
+                ? $"{tab.LanguageDisplayName} (Auto)"
+                : tab.LanguageDisplayName;
             StatusGitBranchText.Text = DetectGitBranch(tab.FilePath);
             ReadOnlyMenuItem.IsChecked = tab.IsReadOnly;
             MonitorFileMenuItem.IsChecked = tab.IsMonitoring;
@@ -677,32 +732,151 @@ public partial class MainWindow : Window
         RefreshMarkdownPreview();
     }
 
-    private async Task LoadPluginsAsync()
+    private void PopulateBuiltInPluginsMenu()
+    {
+        // Keep the first 5 static items (Plugin Manager, Separator, Reload, Open Folder, Separator)
+        while (PluginsMenu.Items.Count > 5)
+        {
+            PluginsMenu.Items.RemoveAt(5);
+        }
+
+        var ctx = new PluginContextAdapter(this);
+        foreach (var group in BuiltInPluginsPack.GetAll().GroupBy(p => p.Category))
+        {
+            var catItem = new MenuItem { Header = $"{group.Key} ({group.Count()})" };
+            foreach (var entry in group)
+            {
+                var item = new MenuItem { Header = $"#{entry.Index:D3} {entry.Name}", ToolTip = entry.Description };
+                item.Click += (_, _) => entry.Execute(ctx);
+                catItem.Items.Add(item);
+            }
+            PluginsMenu.Items.Add(catItem);
+        }
+    }
+
+    private async Task LoadExternalPluginsAsync()
     {
         var ctx = new PluginContextAdapter(this);
         await _pluginHost.LoadPluginsAsync(_configResolver.PluginsDirectory, ctx);
 
-        while (PluginsMenu.Items.Count > 2)
-        {
-            PluginsMenu.Items.RemoveAt(0);
-        }
-
         if (_pluginHost.LoadedPlugins.Count > 0)
         {
-            PluginsMenu.Items.Insert(0, new Separator());
-            int insertIdx = 0;
-            foreach (var plugin in _pluginHost.LoadedPlugins)
+            Dispatcher.Invoke(() =>
             {
-                var pluginItem = new MenuItem { Header = $"{plugin.Name} ({plugin.Version})" };
-                foreach (var cmd in plugin.GetCommands())
+                PluginsMenu.Items.Add(new Separator());
+                foreach (var plugin in _pluginHost.LoadedPlugins)
                 {
-                    var cmdItem = new MenuItem { Header = cmd.Title };
-                    cmdItem.Click += (_, _) => cmd.Execute(ctx);
-                    pluginItem.Items.Add(cmdItem);
+                    var pluginItem = new MenuItem { Header = $"{plugin.Name} ({plugin.Version})" };
+                    foreach (var cmd in plugin.GetCommands())
+                    {
+                        var cmdItem = new MenuItem { Header = cmd.Title };
+                        cmdItem.Click += (_, _) => cmd.Execute(ctx);
+                        pluginItem.Items.Add(cmdItem);
+                    }
+                    PluginsMenu.Items.Add(pluginItem);
                 }
-                PluginsMenu.Items.Insert(insertIdx++, pluginItem);
-            }
+            });
         }
+    }
+
+    private void Menu_PluginManager_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new PluginManagerDialog(new PluginContextAdapter(this)) { Owner = this };
+        dlg.ShowDialog();
+    }
+
+    private void StatusLanguageButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        var autoItem = new MenuItem { Header = "Auto-Detect While Typing", IsCheckable = true, IsChecked = _autoDetectLanguageEnabled };
+        autoItem.Click += (_, _) =>
+        {
+            _autoDetectLanguageEnabled = autoItem.IsChecked;
+            if (_autoDetectLanguageEnabled) TryAutoDetectActiveLanguage();
+            UpdateStatusBar();
+        };
+        menu.Items.Add(autoItem);
+
+        var plain = new MenuItem { Header = "Plain Text" };
+        plain.Click += (_, _) => ApplyLanguageToActiveTab("plaintext", "Plain Text", null);
+        menu.Items.Add(plain);
+        menu.Items.Add(new Separator());
+
+        var langs = _syntaxRegistry.Languages.OrderBy(l => l.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        foreach (var grp in langs.GroupBy(l => char.ToUpperInvariant(l.Name.FirstOrDefault('#'))).OrderBy(g => g.Key))
+        {
+            var grpItem = new MenuItem { Header = grp.Key.ToString() };
+            foreach (var lang in grp)
+            {
+                var item = new MenuItem { Header = lang.Name };
+                item.Click += (_, _) => ApplyLanguageToActiveTab(lang.Id, lang.Name, lang);
+                grpItem.Items.Add(item);
+            }
+            menu.Items.Add(grpItem);
+        }
+        menu.PlacementTarget = StatusLanguageButton;
+        menu.IsOpen = true;
+    }
+
+    private void StatusDocTypeButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        string[] docTypes = { "Auto-Detect", "Source Code", "Configuration / Data", "Markup / Docs", "Log / Stream", "Plain Text", "Binary / Hex" };
+        foreach (var dt in docTypes)
+        {
+            var item = new MenuItem { Header = dt };
+            item.Click += (_, _) =>
+            {
+                if (dt == "Auto-Detect")
+                {
+                    _docTypeOverride = null;
+                }
+                else
+                {
+                    _docTypeOverride = dt;
+                    if (dt == "Plain Text") ApplyLanguageToActiveTab("plaintext", "Plain Text", null);
+                    else if (dt == "Binary / Hex") ShowRightPanel(3);
+                }
+                UpdateStatusBar();
+            };
+            menu.Items.Add(item);
+        }
+        menu.PlacementTarget = StatusDocTypeButton;
+        menu.IsOpen = true;
+    }
+
+    private void StatusEolButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        void AddEol(string label, EolMode mode)
+        {
+            var item = new MenuItem { Header = label };
+            item.Click += (_, _) => SetEol(mode);
+            menu.Items.Add(item);
+        }
+        AddEol("CRLF (Windows)", EolMode.CRLF);
+        AddEol("LF (Unix / macOS)", EolMode.LF);
+        AddEol("CR (Classic Mac)", EolMode.CR);
+        menu.PlacementTarget = StatusEolButton;
+        menu.IsOpen = true;
+    }
+
+    private void StatusEncodingButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        void AddEnc(string label, Encoding enc)
+        {
+            var item = new MenuItem { Header = label };
+            item.Click += (_, _) => SetEncoding(enc);
+            menu.Items.Add(item);
+        }
+        AddEnc("UTF-8", new UTF8Encoding(false));
+        AddEnc("UTF-8 with BOM", new UTF8Encoding(true));
+        AddEnc("UTF-16 LE", Encoding.Unicode);
+        AddEnc("UTF-16 BE", Encoding.BigEndianUnicode);
+        AddEnc("ANSI (Windows-1252)", Encoding.GetEncoding(1252));
+        menu.PlacementTarget = StatusEncodingButton;
+        menu.IsOpen = true;
     }
 
     private void SetSplitView(bool enabled)
@@ -1887,7 +2061,11 @@ public partial class MainWindow : Window
         Process.Start(new ProcessStartInfo { FileName = "cmd.exe", WorkingDirectory = dir, UseShellExecute = true });
     }
 
-    private async void Menu_ReloadPlugins_Click(object sender, RoutedEventArgs e) => await LoadPluginsAsync();
+    private async void Menu_ReloadPlugins_Click(object sender, RoutedEventArgs e)
+    {
+        PopulateBuiltInPluginsMenu();
+        await LoadExternalPluginsAsync();
+    }
     private void Menu_OpenPluginsFolder_Click(object sender, RoutedEventArgs e) => Process.Start("explorer.exe", _configResolver.PluginsDirectory);
 
     private void Menu_ThemeBrowser_Click(object sender, RoutedEventArgs e)

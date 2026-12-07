@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:editor="clr-namespace:NotePadPSD.Editor;assembly=NotePadPSD.Editor"
         Title="NotePad PSD Pro"
+        Icon="Assets/notepad_psd.ico"
         Width="1360" Height="860"
         MinWidth="800" MinHeight="520"
         WindowStartupLocation="CenterScreen"
@@ -217,8 +218,11 @@
             </MenuItem>
 
             <MenuItem x:Name="PluginsMenu" Header="_Plugins">
-                <MenuItem Header="Reload Plugins" Click="Menu_ReloadPlugins_Click" />
+                <MenuItem Header="Plugin _Manager (Top 100 Plugins)..." Click="Menu_PluginManager_Click" />
+                <Separator />
+                <MenuItem Header="Reload External Plugins" Click="Menu_ReloadPlugins_Click" />
                 <MenuItem Header="Open Plugins Folder" Click="Menu_OpenPluginsFolder_Click" />
+                <Separator />
             </MenuItem>
 
             <MenuItem x:Name="ThemesMenu" Header="_Themes">
@@ -278,12 +282,39 @@
         </Border>
 
         <!-- Status Bar -->
-        <StatusBar x:Name="MainStatusBar" DockPanel.Dock="Bottom" Background="{DynamicResource BgStatusBar}" Foreground="#FFFFFF" Padding="6,2">
+        <StatusBar x:Name="MainStatusBar" DockPanel.Dock="Bottom" Background="{DynamicResource BgStatusBar}" Foreground="{DynamicResource FgStatusBar}" Padding="6,2">
+            <StatusBar.Resources>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource FgStatusBar}" />
+                </Style>
+                <Style x:Key="StatusBtnStyle" TargetType="Button">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Foreground" Value="{DynamicResource FgStatusBar}" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="Padding" Value="6,1" />
+                    <Setter Property="Cursor" Value="Hand" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="2">
+                                    <ContentPresenter VerticalAlignment="Center" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </StatusBar.Resources>
             <StatusBar.ItemsPanel>
                 <ItemsPanelTemplate>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
@@ -297,31 +328,42 @@
             </StatusBar.ItemsPanel>
 
             <StatusBarItem Grid.Column="0">
-                <TextBlock x:Name="StatusMessageText" Text="Ready" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="StatusMessageText" Text="Ready" TextTrimming="CharacterEllipsis" />
             </StatusBarItem>
-            <StatusBarItem Grid.Column="1" Margin="10,0">
-                <TextBlock x:Name="StatusCursorText" Text="Ln 1, Col 1, Sel 0" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="1" Margin="8,0">
+                <TextBlock x:Name="StatusCursorText" Text="Ln 1, Col 1, Sel 0" />
             </StatusBarItem>
-            <StatusBarItem Grid.Column="2" Margin="10,0">
-                <TextBlock x:Name="StatusLengthText" Text="Length: 0  Lines: 1" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="2" Margin="8,0">
+                <TextBlock x:Name="StatusLengthText" Text="Length: 0  Lines: 1" />
             </StatusBarItem>
-            <StatusBarItem Grid.Column="3" Margin="10,0">
-                <TextBlock x:Name="StatusEolText" Text="CRLF" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="3" Margin="4,0">
+                <Button x:Name="StatusEolButton" Style="{StaticResource StatusBtnStyle}" Click="StatusEolButton_Click" ToolTip="Click to convert EOL (CRLF / LF / CR)">
+                    <TextBlock x:Name="StatusEolText" Text="CRLF" />
+                </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="4" Margin="10,0">
-                <TextBlock x:Name="StatusEncodingText" Text="UTF-8" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="4" Margin="4,0">
+                <Button x:Name="StatusEncodingButton" Style="{StaticResource StatusBtnStyle}" Click="StatusEncodingButton_Click" ToolTip="Click to select Encoding">
+                    <TextBlock x:Name="StatusEncodingText" Text="UTF-8" />
+                </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="5" Margin="10,0">
-                <TextBlock x:Name="StatusLanguageText" Text="Plain Text" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="5" Margin="4,0">
+                <Button x:Name="StatusDocTypeButton" Style="{StaticResource StatusBtnStyle}" Click="StatusDocTypeButton_Click" ToolTip="Select Document / Text Type">
+                    <TextBlock x:Name="StatusDocTypeText" Text="Plain Text" />
+                </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="6" Margin="10,0">
-                <TextBlock x:Name="StatusGitBranchText" Text="" Foreground="#FFFFFF" />
+            <StatusBarItem Grid.Column="6" Margin="4,0">
+                <Button x:Name="StatusLanguageButton" Style="{StaticResource StatusBtnStyle}" Click="StatusLanguageButton_Click" ToolTip="Select Programming Language (Auto-detect enabled)">
+                    <TextBlock x:Name="StatusLanguageText" Text="Plain Text (Auto)" FontWeight="SemiBold" />
+                </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="7" Margin="6,0,0,0">
+            <StatusBarItem Grid.Column="7" Margin="6,0">
+                <TextBlock x:Name="StatusGitBranchText" Text="" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="8" Margin="6,0,0,0">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock x:Name="StatusThemeText" Text="Theme: Dark" Foreground="#FFFFFF" Margin="0,0,10,0" />
+                    <TextBlock x:Name="StatusThemeText" Text="Theme: Dark" Margin="0,0,10,0" VerticalAlignment="Center" />
                     <Border Background="#22000000" CornerRadius="2" Padding="5,1">
-                        <TextBlock x:Name="StatusModeBadge" Text="INSTALLED" FontWeight="Bold" FontSize="10.5" Foreground="#FFFFFF" />
+                        <TextBlock x:Name="StatusModeBadge" Text="INSTALLED" FontWeight="Bold" FontSize="10.5" />
                     </Border>
                 </StackPanel>
             </StatusBarItem>

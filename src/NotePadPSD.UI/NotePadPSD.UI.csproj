@@ -6,7 +6,11 @@
     <RootNamespace>NotePadPSD.UI</RootNamespace>
     <AssemblyName>NotePadPSD</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\notepad_psd.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\notepad_psd.ico" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NotePadPSD.Core\NotePadPSD.Core.csproj" />
     <ProjectReference Include="..\NotePadPSD.Editor\NotePadPSD.Editor.csproj" />
