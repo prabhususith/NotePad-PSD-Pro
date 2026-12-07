@@ -1,0 +1,35 @@
+{
+  "id": "cmake",
+  "name": "CMake",
+  "scintillaLexer": "cmake",
+  "extensions": [
+    ".cmake",
+    "CMakeLists.txt"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "#[[",
+  "blockCommentEnd": "]]",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:function|macro)\\s*\\(\\s*(\\w+)",
+  "keywords": [
+    "cmake_minimum_required",
+    "project",
+    "add_executable",
+    "add_library",
+    "target_link_libraries",
+    "set",
+    "if",
+    "else",
+    "endif",
+    "foreach"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "cmake_minimum_required ",
+    "project ",
+    "add_executable ",
+    "add_library ",
+    "target_link_libraries "
+  ]
+}

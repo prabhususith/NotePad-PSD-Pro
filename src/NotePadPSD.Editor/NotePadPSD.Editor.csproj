@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>NotePadPSD.Editor</RootNamespace>
+    <AssemblyName>NotePadPSD.Editor</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Scintilla5.NET" Version="7.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotePadPSD.Core\NotePadPSD.Core.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Syntax\NotePadPSD.Syntax.csproj" />
+  </ItemGroup>
+</Project>

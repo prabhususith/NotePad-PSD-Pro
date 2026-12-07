@@ -1,0 +1,44 @@
+{
+  "id": "vhdl",
+  "name": "VHDL",
+  "scintillaLexer": "vhdl",
+  "extensions": [
+    ".vhd",
+    ".vhdl"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:entity|architecture|process)\\s+(\\w+)",
+  "keywords": [
+    "library",
+    "use",
+    "entity",
+    "is",
+    "port",
+    "architecture",
+    "of",
+    "begin",
+    "end",
+    "process",
+    "signal",
+    "variable",
+    "if",
+    "then",
+    "else"
+  ],
+  "typeKeywords": [
+    "std_logic",
+    "std_logic_vector",
+    "integer"
+  ],
+  "snippets": [
+    "library ",
+    "use ",
+    "entity ",
+    "is ",
+    "port "
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".swift"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*func\\s+(\\w+)",
+  "keywords": [
+    "import",
+    "func",
+    "let",
+    "var",
+    "struct",
+    "class",
+    "enum",
+    "protocol",
+    "extension",
+    "return",
+    "if",
+    "else",
+    "guard",
+    "switch",
+    "case",
+    "for",
+    "while",
+    "try",
+    "catch",
+    "throw",
+    "async",
+    "await"
+  ],
+  "typeKeywords": [
+    "Int",
+    "Double",
+    "Bool",
+    "String",
+    "Array",
+    "Dictionary"
+  ],
+  "snippets": [
+    "import ",
+    "func ",
+    "let ",
+    "var ",
+    "struct "
+  ]
+}

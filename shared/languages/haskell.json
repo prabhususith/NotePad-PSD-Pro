@@ -1,0 +1,50 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "scintillaLexer": "haskell",
+  "extensions": [
+    ".hs",
+    ".lhs"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "{-",
+  "blockCommentEnd": "-}",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(\\w+)\\s*::",
+  "keywords": [
+    "module",
+    "import",
+    "where",
+    "let",
+    "in",
+    "data",
+    "type",
+    "newtype",
+    "class",
+    "instance",
+    "deriving",
+    "if",
+    "then",
+    "else",
+    "case",
+    "of",
+    "do"
+  ],
+  "typeKeywords": [
+    "Int",
+    "Integer",
+    "String",
+    "Bool",
+    "Maybe",
+    "Either",
+    "IO"
+  ],
+  "snippets": [
+    "module ",
+    "import ",
+    "where ",
+    "let ",
+    "in "
+  ]
+}

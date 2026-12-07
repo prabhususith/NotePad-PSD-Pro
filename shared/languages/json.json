@@ -1,0 +1,26 @@
+{
+  "id": "json",
+  "name": "JSON",
+  "scintillaLexer": "json",
+  "extensions": [
+    ".json",
+    ".webmanifest"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "true",
+    "false",
+    "null"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "true ",
+    "false ",
+    "null "
+  ]
+}

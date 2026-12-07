@@ -1,0 +1,47 @@
+{
+  "id": "bash",
+  "name": "Bash / Shell",
+  "scintillaLexer": "bash",
+  "extensions": [
+    ".sh",
+    ".bash",
+    ".zsh"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:function\\s+)?(\\w+)\\s*\\(\\s*\\)",
+  "keywords": [
+    "if",
+    "then",
+    "elif",
+    "else",
+    "fi",
+    "for",
+    "in",
+    "do",
+    "done",
+    "while",
+    "case",
+    "esac",
+    "function",
+    "return",
+    "export",
+    "local",
+    "echo",
+    "exit"
+  ],
+  "typeKeywords": [
+    "true",
+    "false"
+  ],
+  "snippets": [
+    "if ",
+    "then ",
+    "elif ",
+    "else ",
+    "fi "
+  ]
+}

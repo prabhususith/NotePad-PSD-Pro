@@ -1,0 +1,44 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "scintillaLexer": "julia",
+  "extensions": [
+    ".jl"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "#=",
+  "blockCommentEnd": "=#",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*function\\s+(\\w+)",
+  "keywords": [
+    "function",
+    "end",
+    "struct",
+    "mutable",
+    "module",
+    "using",
+    "import",
+    "if",
+    "elseif",
+    "else",
+    "for",
+    "while",
+    "return",
+    "const"
+  ],
+  "typeKeywords": [
+    "Int64",
+    "Float64",
+    "String",
+    "Bool",
+    "Vector"
+  ],
+  "snippets": [
+    "function ",
+    "end ",
+    "struct ",
+    "mutable ",
+    "module "
+  ]
+}

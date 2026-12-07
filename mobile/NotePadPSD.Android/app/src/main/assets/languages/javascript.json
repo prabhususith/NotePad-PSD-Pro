@@ -1,0 +1,61 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".js",
+    ".mjs",
+    ".cjs"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:async\\s+)?function\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "function",
+    "const",
+    "let",
+    "var",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "do",
+    "switch",
+    "case",
+    "break",
+    "continue",
+    "try",
+    "catch",
+    "finally",
+    "throw",
+    "new",
+    "class",
+    "extends",
+    "import",
+    "export",
+    "default",
+    "async",
+    "await"
+  ],
+  "typeKeywords": [
+    "Array",
+    "Object",
+    "String",
+    "Number",
+    "Boolean",
+    "Promise",
+    "Map",
+    "Set"
+  ],
+  "snippets": [
+    "function ",
+    "const ",
+    "let ",
+    "var ",
+    "return "
+  ]
+}

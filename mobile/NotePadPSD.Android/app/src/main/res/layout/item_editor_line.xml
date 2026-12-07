@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lineRowRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="top"
+    android:minHeight="24dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvLineNumber"
+        android:layout_width="50dp"
+        android:layout_height="match_parent"
+        android:fontFamily="monospace"
+        android:gravity="end|top"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="3dp"
+        android:text="1"
+        android:textSize="12sp" />
+
+    <View
+        android:id="@+id/gutterDivider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent" />
+
+    <EditText
+        android:id="@+id/etLineContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@null"
+        android:fontFamily="monospace"
+        android:gravity="start|top"
+        android:imeOptions="flagNoExtractUi"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="3dp"
+        android:textSize="14sp" />
+
+</LinearLayout>

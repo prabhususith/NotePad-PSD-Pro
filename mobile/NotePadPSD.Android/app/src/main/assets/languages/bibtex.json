@@ -1,0 +1,29 @@
+{
+  "id": "bibtex",
+  "name": "BibTeX",
+  "scintillaLexer": "latex",
+  "extensions": [
+    ".bib"
+  ],
+  "lineComment": "%",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^@\\w+\\{([^,]+),",
+  "keywords": [
+    "article",
+    "book",
+    "inproceedings",
+    "misc",
+    "techreport"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "article ",
+    "book ",
+    "inproceedings ",
+    "misc ",
+    "techreport "
+  ]
+}

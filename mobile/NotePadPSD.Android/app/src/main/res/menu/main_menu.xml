@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_new_tab"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="New Tab"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_open"
+        android:icon="@android:drawable/ic_menu_upload"
+        android:title="Open File"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_save"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Save"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_find_replace"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Find &amp; Replace"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_save_as"
+        android:title="Save As..."
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_goto_line"
+        android:title="Go to Line"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_tools"
+        android:title="Tools &amp; Formatters"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_themes"
+        android:title="Themes (1,050+)"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_language_encoding"
+        android:title="Language, Encoding &amp; EOL"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_hex_viewer"
+        android:title="Hex Viewer"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_diff_compare"
+        android:title="Diff Compare"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_markdown_preview"
+        android:title="Markdown Preview"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_close_tab"
+        android:title="Close Tab"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_about"
+        android:title="About"
+        app:showAsAction="never" />
+
+</menu>

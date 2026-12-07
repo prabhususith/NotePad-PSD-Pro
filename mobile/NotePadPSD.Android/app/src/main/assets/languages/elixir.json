@@ -1,0 +1,44 @@
+{
+  "id": "elixir",
+  "name": "Elixir",
+  "scintillaLexer": "ruby",
+  "extensions": [
+    ".ex",
+    ".exs"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*defp?\\s+(\\w+)",
+  "keywords": [
+    "defmodule",
+    "def",
+    "defp",
+    "do",
+    "end",
+    "if",
+    "else",
+    "unless",
+    "case",
+    "cond",
+    "with",
+    "fn",
+    "alias",
+    "import",
+    "use"
+  ],
+  "typeKeywords": [
+    "true",
+    "false",
+    "nil"
+  ],
+  "snippets": [
+    "defmodule ",
+    "def ",
+    "defp ",
+    "do ",
+    "end "
+  ]
+}

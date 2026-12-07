@@ -1,0 +1,38 @@
+{
+  "id": "nasm",
+  "name": "NASM",
+  "scintillaLexer": "asm",
+  "extensions": [
+    ".nasm"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(\\w+):",
+  "keywords": [
+    "BITS",
+    "SECTION",
+    "GLOBAL",
+    "EXTERN",
+    "mov",
+    "lea",
+    "call",
+    "ret",
+    "syscall"
+  ],
+  "typeKeywords": [
+    "db",
+    "dw",
+    "dd",
+    "dq"
+  ],
+  "snippets": [
+    "BITS ",
+    "SECTION ",
+    "GLOBAL ",
+    "EXTERN ",
+    "mov "
+  ]
+}

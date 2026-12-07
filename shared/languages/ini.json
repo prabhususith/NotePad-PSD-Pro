@@ -1,0 +1,27 @@
+{
+  "id": "ini",
+  "name": "INI / Properties",
+  "scintillaLexer": "properties",
+  "extensions": [
+    ".ini",
+    ".cfg",
+    ".conf",
+    ".properties",
+    ".env"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\[([^\\]]+)\\]",
+  "keywords": [
+    "true",
+    "false"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "true ",
+    "false "
+  ]
+}

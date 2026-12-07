@@ -1,0 +1,41 @@
+{
+  "id": "crystal",
+  "name": "Crystal",
+  "scintillaLexer": "ruby",
+  "extensions": [
+    ".cr"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*def\\s+(\\w+)",
+  "keywords": [
+    "def",
+    "end",
+    "class",
+    "struct",
+    "module",
+    "if",
+    "else",
+    "unless",
+    "while",
+    "return",
+    "require"
+  ],
+  "typeKeywords": [
+    "Int32",
+    "String",
+    "Bool",
+    "Array",
+    "Hash"
+  ],
+  "snippets": [
+    "def ",
+    "end ",
+    "class ",
+    "struct ",
+    "module "
+  ]
+}

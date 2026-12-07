@@ -1,0 +1,41 @@
+{
+  "id": "xaml",
+  "name": "XAML",
+  "scintillaLexer": "xml",
+  "extensions": [
+    ".xaml"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "Window",
+    "UserControl",
+    "Grid",
+    "StackPanel",
+    "DockPanel",
+    "Border",
+    "TextBlock",
+    "TextBox",
+    "Button"
+  ],
+  "typeKeywords": [
+    "x:Class",
+    "x:Name",
+    "xmlns",
+    "Margin",
+    "Padding",
+    "Width",
+    "Height"
+  ],
+  "snippets": [
+    "Window ",
+    "UserControl ",
+    "Grid ",
+    "StackPanel ",
+    "DockPanel "
+  ]
+}

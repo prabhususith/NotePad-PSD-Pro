@@ -1,0 +1,44 @@
+{
+  "id": "r",
+  "name": "R",
+  "scintillaLexer": "r",
+  "extensions": [
+    ".r",
+    ".R",
+    ".rmd"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(\\w+)\\s*<-\\s*function",
+  "keywords": [
+    "function",
+    "if",
+    "else",
+    "for",
+    "in",
+    "while",
+    "repeat",
+    "next",
+    "break",
+    "return",
+    "library",
+    "require"
+  ],
+  "typeKeywords": [
+    "TRUE",
+    "FALSE",
+    "NULL",
+    "NA",
+    "NaN"
+  ],
+  "snippets": [
+    "function ",
+    "if ",
+    "else ",
+    "for ",
+    "in "
+  ]
+}

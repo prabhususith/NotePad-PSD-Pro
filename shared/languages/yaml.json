@@ -1,0 +1,30 @@
+{
+  "id": "yaml",
+  "name": "YAML",
+  "scintillaLexer": "yaml",
+  "extensions": [
+    ".yaml",
+    ".yml"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^([\\w-]+):",
+  "keywords": [
+    "true",
+    "false",
+    "null",
+    "yes",
+    "no"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "true ",
+    "false ",
+    "null ",
+    "yes ",
+    "no "
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "scintillaLexer": "lua",
+  "extensions": [
+    ".lua"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "--[[",
+  "blockCommentEnd": "]]",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:local\\s+)?function\\s+([\\w.:]+)",
+  "keywords": [
+    "function",
+    "local",
+    "end",
+    "if",
+    "then",
+    "elseif",
+    "else",
+    "for",
+    "in",
+    "do",
+    "while",
+    "repeat",
+    "until",
+    "return",
+    "and",
+    "or",
+    "not"
+  ],
+  "typeKeywords": [
+    "nil",
+    "true",
+    "false"
+  ],
+  "snippets": [
+    "function ",
+    "local ",
+    "end ",
+    "if ",
+    "then "
+  ]
+}

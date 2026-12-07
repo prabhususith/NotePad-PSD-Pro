@@ -1,0 +1,19 @@
+{
+  "id": "gitignore",
+  "name": "Git Ignore",
+  "scintillaLexer": "properties",
+  "extensions": [
+    ".gitignore",
+    ".gitattributes",
+    ".dockerignore"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [],
+  "typeKeywords": [],
+  "snippets": []
+}

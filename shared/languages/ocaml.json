@@ -1,0 +1,43 @@
+{
+  "id": "ocaml",
+  "name": "OCaml",
+  "scintillaLexer": "caml",
+  "extensions": [
+    ".ml",
+    ".mli"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "(*",
+  "blockCommentEnd": "*)",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*let\\s+(?:rec\\s+)?(\\w+)",
+  "keywords": [
+    "let",
+    "rec",
+    "in",
+    "match",
+    "with",
+    "type",
+    "module",
+    "open",
+    "if",
+    "then",
+    "else",
+    "fun"
+  ],
+  "typeKeywords": [
+    "int",
+    "string",
+    "bool",
+    "float",
+    "unit"
+  ],
+  "snippets": [
+    "let ",
+    "rec ",
+    "in ",
+    "match ",
+    "with "
+  ]
+}

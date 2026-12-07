@@ -1,0 +1,27 @@
+{
+  "id": "ejs",
+  "name": "EJS",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".ejs"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<%#",
+  "blockCommentEnd": "%>",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "if",
+    "else",
+    "for",
+    "include"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "if ",
+    "else ",
+    "for ",
+    "include "
+  ]
+}

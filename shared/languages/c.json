@@ -1,0 +1,56 @@
+{
+  "id": "c",
+  "name": "C",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".c"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*[\\w*\\s]+\\s+(\\w+)\\s*\\([^;]*$",
+  "keywords": [
+    "include",
+    "define",
+    "struct",
+    "union",
+    "enum",
+    "typedef",
+    "static",
+    "extern",
+    "const",
+    "volatile",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "do",
+    "switch",
+    "case",
+    "break",
+    "continue",
+    "sizeof"
+  ],
+  "typeKeywords": [
+    "int",
+    "void",
+    "char",
+    "short",
+    "long",
+    "float",
+    "double",
+    "unsigned",
+    "signed",
+    "size_t"
+  ],
+  "snippets": [
+    "include ",
+    "define ",
+    "struct ",
+    "union ",
+    "enum "
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "nix",
+  "name": "Nix",
+  "scintillaLexer": "nix",
+  "extensions": [
+    ".nix"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "let",
+    "in",
+    "with",
+    "rec",
+    "inherit",
+    "if",
+    "then",
+    "else",
+    "import"
+  ],
+  "typeKeywords": [
+    "true",
+    "false",
+    "null"
+  ],
+  "snippets": [
+    "let ",
+    "in ",
+    "with ",
+    "rec ",
+    "inherit "
+  ]
+}

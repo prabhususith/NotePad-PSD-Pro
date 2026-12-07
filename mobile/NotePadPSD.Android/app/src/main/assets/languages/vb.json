@@ -1,0 +1,44 @@
+{
+  "id": "vb",
+  "name": "Visual Basic .NET",
+  "scintillaLexer": "vb",
+  "extensions": [
+    ".vb",
+    ".vbs"
+  ],
+  "lineComment": "'",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:Public|Private)?\\s*(?:Sub|Function)\\s+(\\w+)",
+  "keywords": [
+    "Module",
+    "Class",
+    "Sub",
+    "Function",
+    "End",
+    "Dim",
+    "As",
+    "If",
+    "Then",
+    "Else",
+    "For",
+    "Next",
+    "Return"
+  ],
+  "typeKeywords": [
+    "Integer",
+    "String",
+    "Boolean",
+    "Double",
+    "Object"
+  ],
+  "snippets": [
+    "Module ",
+    "Class ",
+    "Sub ",
+    "Function ",
+    "End "
+  ]
+}

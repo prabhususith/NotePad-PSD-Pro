@@ -1,0 +1,42 @@
+{
+  "id": "protobuf",
+  "name": "Protocol Buffers",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".proto"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:message|service|enum|rpc)\\s+(\\w+)",
+  "keywords": [
+    "syntax",
+    "package",
+    "import",
+    "message",
+    "service",
+    "rpc",
+    "returns",
+    "enum",
+    "repeated",
+    "optional",
+    "oneof"
+  ],
+  "typeKeywords": [
+    "string",
+    "int32",
+    "int64",
+    "bool",
+    "bytes",
+    "double"
+  ],
+  "snippets": [
+    "syntax ",
+    "package ",
+    "import ",
+    "message ",
+    "service "
+  ]
+}

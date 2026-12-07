@@ -1,0 +1,35 @@
+{
+  "id": "xml",
+  "name": "XML",
+  "scintillaLexer": "xml",
+  "extensions": [
+    ".xml",
+    ".xsd",
+    ".xsl",
+    ".xslt",
+    ".config",
+    ".csproj",
+    ".props"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "version",
+    "encoding",
+    "xmlns"
+  ],
+  "typeKeywords": [
+    "Project",
+    "PropertyGroup",
+    "ItemGroup"
+  ],
+  "snippets": [
+    "version ",
+    "encoding ",
+    "xmlns "
+  ]
+}

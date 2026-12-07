@@ -1,0 +1,37 @@
+{
+  "id": "mysql",
+  "name": "MySQL",
+  "scintillaLexer": "sql",
+  "extensions": [
+    ".mysql"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*CREATE\\s+PROCEDURE\\s+(\\w+)",
+  "keywords": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "LIMIT",
+    "AUTO_INCREMENT",
+    "ENGINE",
+    "CHARSET"
+  ],
+  "typeKeywords": [
+    "INT",
+    "BIGINT",
+    "VARCHAR",
+    "TINYINT",
+    "DATETIME"
+  ],
+  "snippets": [
+    "SELECT ",
+    "FROM ",
+    "WHERE ",
+    "LIMIT ",
+    "AUTO_INCREMENT "
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".html",
+    ".htm",
+    ".xhtml"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "html",
+    "head",
+    "body",
+    "div",
+    "span",
+    "p",
+    "a",
+    "img",
+    "script",
+    "style",
+    "link",
+    "meta",
+    "title",
+    "header",
+    "footer",
+    "main",
+    "section",
+    "article",
+    "form",
+    "input",
+    "button"
+  ],
+  "typeKeywords": [
+    "class",
+    "id",
+    "href",
+    "src",
+    "type",
+    "name",
+    "value",
+    "style"
+  ],
+  "snippets": [
+    "html ",
+    "head ",
+    "body ",
+    "div ",
+    "span "
+  ]
+}

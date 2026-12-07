@@ -1,0 +1,62 @@
+{
+  "id": "java",
+  "name": "Java",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".java"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:public|private|protected|static|final|\\s)+\\s+[\\w<>\\[\\]]+\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "package",
+    "import",
+    "class",
+    "interface",
+    "enum",
+    "extends",
+    "implements",
+    "public",
+    "private",
+    "protected",
+    "static",
+    "final",
+    "abstract",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "try",
+    "catch",
+    "finally",
+    "throw",
+    "throws",
+    "new"
+  ],
+  "typeKeywords": [
+    "int",
+    "long",
+    "double",
+    "float",
+    "boolean",
+    "char",
+    "byte",
+    "void",
+    "String",
+    "List",
+    "Map"
+  ],
+  "snippets": [
+    "package ",
+    "import ",
+    "class ",
+    "interface ",
+    "enum "
+  ]
+}

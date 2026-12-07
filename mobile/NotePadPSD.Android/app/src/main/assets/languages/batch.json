@@ -1,0 +1,36 @@
+{
+  "id": "batch",
+  "name": "Batch",
+  "scintillaLexer": "batch",
+  "extensions": [
+    ".bat",
+    ".cmd"
+  ],
+  "lineComment": "REM ",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^:(\\w+)",
+  "keywords": [
+    "echo",
+    "set",
+    "if",
+    "else",
+    "for",
+    "in",
+    "do",
+    "goto",
+    "call",
+    "exit",
+    "rem"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "echo ",
+    "set ",
+    "if ",
+    "else ",
+    "for "
+  ]
+}

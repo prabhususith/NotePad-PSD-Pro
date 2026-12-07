@@ -1,0 +1,53 @@
+{
+  "id": "go",
+  "name": "Go",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".go"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*func\\s+(?:\\([^)]+\\)\\s*)?(\\w+)\\s*\\(",
+  "keywords": [
+    "package",
+    "import",
+    "func",
+    "type",
+    "struct",
+    "interface",
+    "var",
+    "const",
+    "return",
+    "if",
+    "else",
+    "for",
+    "range",
+    "switch",
+    "case",
+    "go",
+    "defer",
+    "select",
+    "chan",
+    "map"
+  ],
+  "typeKeywords": [
+    "int",
+    "int64",
+    "string",
+    "bool",
+    "byte",
+    "rune",
+    "error",
+    "any"
+  ],
+  "snippets": [
+    "package ",
+    "import ",
+    "func ",
+    "type ",
+    "struct "
+  ]
+}

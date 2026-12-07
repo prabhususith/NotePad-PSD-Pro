@@ -1,0 +1,35 @@
+<Window x:Class="NotePadPSD.UI.Dialogs.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About NotePad PSD Pro"
+        Width="460" Height="290"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource BgPanel}"
+        Foreground="{DynamicResource FgPrimary}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="NotePad PSD Pro v1.0.0" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" />
+            <TextBlock Text="High-performance extensible code and text editor for Windows" FontSize="12" Foreground="{DynamicResource FgMuted}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Background="{DynamicResource BgWindow}" Padding="14" CornerRadius="4">
+            <StackPanel>
+                <TextBlock Text="Author: Prabhu Kannan (PSD Technologies)" Margin="0,0,0,6" />
+                <TextBlock Text="Email: prabhukannanmail@gmail.com" Margin="0,0,0,6" />
+                <TextBlock Text="License: MIT License" Margin="0,0,0,10" />
+                <TextBlock x:Name="RuntimeInfoText" Foreground="{DynamicResource FgMuted}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="OK" Width="90" IsDefault="True" IsCancel="True" Click="OkButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

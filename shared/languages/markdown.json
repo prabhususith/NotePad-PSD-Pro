@@ -1,0 +1,19 @@
+{
+  "id": "markdown",
+  "name": "Markdown",
+  "scintillaLexer": "markdown",
+  "extensions": [
+    ".md",
+    ".markdown",
+    ".mdx"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(#{1,6}\\s+.+)$",
+  "keywords": [],
+  "typeKeywords": [],
+  "snippets": []
+}

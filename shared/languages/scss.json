@@ -1,0 +1,43 @@
+{
+  "id": "scss",
+  "name": "SCSS",
+  "scintillaLexer": "css",
+  "extensions": [
+    ".scss"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*@mixin\\s+(\\w+)",
+  "keywords": [
+    "mixin",
+    "include",
+    "extend",
+    "import",
+    "use",
+    "forward",
+    "if",
+    "else",
+    "for",
+    "each",
+    "while",
+    "function",
+    "return"
+  ],
+  "typeKeywords": [
+    "color",
+    "background",
+    "display",
+    "flex",
+    "grid"
+  ],
+  "snippets": [
+    "mixin ",
+    "include ",
+    "extend ",
+    "import ",
+    "use "
+  ]
+}

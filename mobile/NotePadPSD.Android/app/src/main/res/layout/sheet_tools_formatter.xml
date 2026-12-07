@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tools &amp; Formatters"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvToolsStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="JSON Beautifier"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupJsonIndent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipIndent2"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="2 Spaces" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipIndent4"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4 Spaces" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipIndentTab"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tab" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonBeautify"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Beautify" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonMinify"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Minify" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonValidate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Validate" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonSortKeys"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sort Keys" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonStripComments"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Strip JSONC" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnJsonTree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JSON Tree" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Code Prettier"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnFormatBrace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Brace Code" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnFormatXml"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="XML / HTML" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnFormatSql"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SQL" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Line Tools"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnSortAsc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sort A-Z" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnSortDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sort Z-A" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnSortNum"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sort Numeric" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnDedupe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Remove Duplicates" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnRemoveEmpty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Remove Empty" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnTrimAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Trim Lines" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Case, Encode &amp; Hash"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnCaseUpper"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="UPPER" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnCaseLower"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="lower" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnCaseTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Title Case" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnCaseCamel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="camelCase" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnCaseSnake"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="snake_case" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnBase64Enc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Base64 Encode" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnBase64Dec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Base64 Decode" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnUrlEnc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="URL Encode" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnUrlDec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="URL Decode" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnMd5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MD5" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/btnSha256"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SHA-256" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:id="@+id/tvToolOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</ScrollView>

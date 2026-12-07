@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Version 1.0.0 (Material 3 | minSdk 23)"
+        android:textSize="13sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/author_credit"
+        android:textIsSelectable="true"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="High-performance code and text editor tuned for constrained-RAM Android devices:\n\n- Virtualized ChunkedFileBuffer for 100MB+ files without OOM\n- 1,050+ lazy-loaded themes and 50+ syntax languages\n- Multi-tab workspace with crash-safe auto-backup\n- Offline JSON Beautifier, Code Prettier, Line Tools, Hashing\n- Find &amp; Replace (Normal, Extended, Regex)\n- Hex Viewer, Diff Compare, and Markdown Live Preview"
+        android:textSize="13sp" />
+
+</LinearLayout>

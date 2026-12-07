@@ -1,0 +1,45 @@
+{
+  "id": "groovy",
+  "name": "Groovy",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".groovy",
+    ".gradle"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*def\\s+(\\w+)",
+  "keywords": [
+    "def",
+    "class",
+    "interface",
+    "import",
+    "package",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "try",
+    "catch"
+  ],
+  "typeKeywords": [
+    "String",
+    "int",
+    "boolean",
+    "List",
+    "Map"
+  ],
+  "snippets": [
+    "def ",
+    "class ",
+    "interface ",
+    "import ",
+    "package "
+  ]
+}

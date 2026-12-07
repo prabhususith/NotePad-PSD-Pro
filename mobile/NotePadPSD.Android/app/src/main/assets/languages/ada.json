@@ -1,0 +1,44 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "scintillaLexer": "ada",
+  "extensions": [
+    ".ada",
+    ".adb",
+    ".ads"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:procedure|function)\\s+(\\w+)",
+  "keywords": [
+    "with",
+    "use",
+    "package",
+    "body",
+    "procedure",
+    "function",
+    "is",
+    "begin",
+    "end",
+    "if",
+    "then",
+    "else",
+    "loop"
+  ],
+  "typeKeywords": [
+    "Integer",
+    "Float",
+    "Boolean",
+    "String"
+  ],
+  "snippets": [
+    "with ",
+    "use ",
+    "package ",
+    "body ",
+    "procedure "
+  ]
+}

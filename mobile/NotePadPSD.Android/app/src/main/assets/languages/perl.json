@@ -1,0 +1,41 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "scintillaLexer": "perl",
+  "extensions": [
+    ".pl",
+    ".pm",
+    ".t"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "=pod",
+  "blockCommentEnd": "=cut",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*sub\\s+(\\w+)",
+  "keywords": [
+    "sub",
+    "my",
+    "our",
+    "local",
+    "use",
+    "require",
+    "package",
+    "if",
+    "elsif",
+    "else",
+    "unless",
+    "foreach",
+    "for",
+    "while",
+    "return"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "sub ",
+    "my ",
+    "our ",
+    "local ",
+    "use "
+  ]
+}

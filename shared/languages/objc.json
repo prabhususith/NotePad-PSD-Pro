@@ -1,0 +1,41 @@
+{
+  "id": "objc",
+  "name": "Objective-C",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".m",
+    ".mm"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*[-+]\\s*\\([^)]+\\)\\s*(\\w+)",
+  "keywords": [
+    "import",
+    "interface",
+    "implementation",
+    "end",
+    "property",
+    "synthesize",
+    "if",
+    "else",
+    "for",
+    "return"
+  ],
+  "typeKeywords": [
+    "id",
+    "BOOL",
+    "NSString",
+    "NSArray",
+    "NSDictionary"
+  ],
+  "snippets": [
+    "import ",
+    "interface ",
+    "implementation ",
+    "end ",
+    "property "
+  ]
+}

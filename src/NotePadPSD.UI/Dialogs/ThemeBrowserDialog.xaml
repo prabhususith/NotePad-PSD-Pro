@@ -1,0 +1,69 @@
+<Window x:Class="NotePadPSD.UI.Dialogs.ThemeBrowserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Theme Browser"
+        Width="780" Height="540"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgPanel}"
+        Foreground="{DynamicResource FgPrimary}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="180" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Search Themes:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="SearchBox" Grid.Column="1" Margin="0,0,8,0" TextChanged="Filter_Changed" />
+            <ComboBox x:Name="CategoryCombo" Grid.Column="2" SelectionChanged="Filter_Changed" />
+        </Grid>
+
+        <TextBlock x:Name="CountTextBlock" Grid.Row="1" Foreground="{DynamicResource FgMuted}" Margin="0,0,0,6" />
+
+        <ListBox x:Name="ThemesList"
+                 Grid.Row="2"
+                 Background="{DynamicResource BgWindow}"
+                 Foreground="{DynamicResource FgPrimary}"
+                 BorderBrush="{DynamicResource BorderBrush}"
+                 SelectionChanged="ThemesList_SelectionChanged"
+                 MouseDoubleClick="ThemesList_MouseDoubleClick"
+                 VirtualizingPanel.IsVirtualizing="True"
+                 VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="4,3" Width="700">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="64" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="70" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="14" Height="14" CornerRadius="2" Margin="0,0,3,0" BorderBrush="#555555" BorderThickness="1" Background="{Binding BackgroundBrush}" />
+                            <Border Width="14" Height="14" CornerRadius="2" Margin="0,0,3,0" BorderBrush="#555555" BorderThickness="1" Background="{Binding ForegroundBrush}" />
+                            <Border Width="14" Height="14" CornerRadius="2" BorderBrush="#555555" BorderThickness="1" Background="{Binding AccentBrush}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource FgPrimary}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Category}" VerticalAlignment="Center" Foreground="{DynamicResource FgMuted}" />
+                        <TextBlock Grid.Column="3" Text="{Binding ModeLabel}" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Button Content="Open in Theme Studio..." HorizontalAlignment="Left" Click="OpenStudio_Click" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Apply" Width="90" Margin="0,0,8,0" IsDefault="True" Click="Apply_Click" />
+                <Button Content="Cancel" Width="90" IsCancel="True" Click="Cancel_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

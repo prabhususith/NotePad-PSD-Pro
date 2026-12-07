@@ -1,0 +1,45 @@
+{
+  "id": "nim",
+  "name": "Nim",
+  "scintillaLexer": "nim",
+  "extensions": [
+    ".nim",
+    ".nims"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "#[",
+  "blockCommentEnd": "]#",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*proc\\s+(\\w+)",
+  "keywords": [
+    "proc",
+    "func",
+    "method",
+    "type",
+    "var",
+    "let",
+    "const",
+    "if",
+    "elif",
+    "else",
+    "for",
+    "while",
+    "return",
+    "import"
+  ],
+  "typeKeywords": [
+    "int",
+    "float",
+    "string",
+    "bool",
+    "seq"
+  ],
+  "snippets": [
+    "proc ",
+    "func ",
+    "method ",
+    "type ",
+    "var "
+  ]
+}

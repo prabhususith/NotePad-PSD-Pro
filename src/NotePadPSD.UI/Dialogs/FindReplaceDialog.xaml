@@ -1,0 +1,167 @@
+<Window x:Class="NotePadPSD.UI.Dialogs.FindReplaceDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Find and Replace"
+        Width="560" Height="390"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanMinimize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource BgPanel}"
+        Foreground="{DynamicResource FgPrimary}">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="ModeTabs" Grid.Row="0" Background="{DynamicResource BgWindow}" BorderBrush="{DynamicResource BorderBrush}">
+            <TabItem Header="Find">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="135" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Find what:" VerticalAlignment="Center" />
+                    <TextBox x:Name="FindBox" Grid.Row="0" Grid.Column="1" Margin="0,0,10,0" />
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="2">
+                        <Button Content="Find Next" Margin="0,0,0,6" IsDefault="True" Click="FindNext_Click" />
+                        <Button Content="Find Previous" Margin="0,0,0,6" Click="FindPrev_Click" />
+                        <Button Content="Find All in Doc" Margin="0,0,0,6" Click="FindAllInDoc_Click" />
+                        <Button Content="Close" Click="Close_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Replace">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="135" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Find what:" VerticalAlignment="Center" Margin="0,0,0,8" />
+                    <TextBox x:Name="ReplaceFindBox" Grid.Row="0" Grid.Column="1" Margin="0,0,10,8" Text="{Binding Text, ElementName=FindBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Replace with:" VerticalAlignment="Center" />
+                    <TextBox x:Name="ReplaceWithBox" Grid.Row="1" Grid.Column="1" Margin="0,0,10,0" />
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="3">
+                        <Button Content="Find Next" Margin="0,0,0,6" Click="FindNext_Click" />
+                        <Button Content="Replace" Margin="0,0,0,6" Click="ReplaceOne_Click" />
+                        <Button Content="Replace All" Margin="0,0,0,6" Click="ReplaceAll_Click" />
+                        <Button Content="Close" Click="Close_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Find in Files">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="135" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Find what:" VerticalAlignment="Center" Margin="0,0,0,8" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,10,8" Text="{Binding Text, ElementName=FindBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Filters:" VerticalAlignment="Center" Margin="0,0,0,8" />
+                    <TextBox x:Name="FiltersBox" Grid.Row="1" Grid.Column="1" Text="*.*" Margin="0,0,10,8" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Directory:" VerticalAlignment="Center" />
+                    <Grid Grid.Row="2" Grid.Column="1" Margin="0,0,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="DirectoryBox" Grid.Column="0" />
+                        <Button Grid.Column="1" Content="..." Width="30" Margin="4,0,0,0" Click="BrowseDir_Click" />
+                    </Grid>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="4">
+                        <Button Content="Find All" Margin="0,0,0,6" Click="FindInFiles_Click" />
+                        <Button Content="Close" Click="Close_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Mark">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="95" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="135" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Find what:" VerticalAlignment="Center" Margin="0,0,0,8" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,10,8" Text="{Binding Text, ElementName=FindBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Style Token:" VerticalAlignment="Center" />
+                    <ComboBox x:Name="StyleTokenCombo" Grid.Row="1" Grid.Column="1" Margin="0,0,10,0" SelectedIndex="0">
+                        <ComboBoxItem Content="Token 1 (Cyan)" Tag="1" />
+                        <ComboBoxItem Content="Token 2 (Orange)" Tag="2" />
+                        <ComboBoxItem Content="Token 3 (Green)" Tag="3" />
+                        <ComboBoxItem Content="Token 4 (Purple)" Tag="4" />
+                        <ComboBoxItem Content="Token 5 (Yellow)" Tag="5" />
+                    </ComboBox>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="3">
+                        <Button Content="Mark All" Margin="0,0,0,6" Click="MarkToken_Click" />
+                        <Button Content="Clear Token" Margin="0,0,0,6" Click="ClearToken_Click" />
+                        <Button Content="Clear All Marks" Margin="0,0,0,6" Click="ClearAllTokens_Click" />
+                        <Button Content="Close" Click="Close_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="1" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Options" Margin="0,0,8,0" Padding="8">
+                <StackPanel>
+                    <CheckBox x:Name="MatchCaseCheck" Content="Match case" Margin="0,2" />
+                    <CheckBox x:Name="WholeWordCheck" Content="Match whole word only" Margin="0,2" />
+                    <CheckBox x:Name="WrapAroundCheck" Content="Wrap around" IsChecked="True" Margin="0,2" />
+                    <CheckBox x:Name="InSelectionCheck" Content="In selection" Margin="0,2" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="Search Mode" Padding="8">
+                <StackPanel>
+                    <RadioButton x:Name="NormalModeRadio" Content="Normal" IsChecked="True" Margin="0,2" />
+                    <RadioButton x:Name="ExtendedModeRadio" Content="Extended (\n, \r, \t, \0, \x...)" Margin="0,2" />
+                    <RadioButton x:Name="RegexModeRadio" Content="Regular expression" Margin="0,2" />
+                    <TextBlock x:Name="StatusTextBlock" Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>

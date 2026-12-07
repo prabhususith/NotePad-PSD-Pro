@@ -1,0 +1,42 @@
+{
+  "id": "clojure",
+  "name": "Clojure",
+  "scintillaLexer": "lisp",
+  "extensions": [
+    ".clj",
+    ".cljs",
+    ".cljc",
+    ".edn"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\(defn-?\\s+([\\w-]+)",
+  "keywords": [
+    "ns",
+    "defn",
+    "def",
+    "fn",
+    "let",
+    "if",
+    "do",
+    "loop",
+    "recur",
+    "require",
+    "import"
+  ],
+  "typeKeywords": [
+    "true",
+    "false",
+    "nil"
+  ],
+  "snippets": [
+    "ns ",
+    "defn ",
+    "def ",
+    "fn ",
+    "let "
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "scintillaLexer": "css",
+  "extensions": [
+    ".css"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*([.#]?[\\w-]+)\\s*\\{",
+  "keywords": [
+    "color",
+    "background",
+    "margin",
+    "padding",
+    "display",
+    "flex",
+    "grid",
+    "position",
+    "width",
+    "height",
+    "border",
+    "font-size",
+    "font-family",
+    "z-index"
+  ],
+  "typeKeywords": [
+    "px",
+    "rem",
+    "em",
+    "vh",
+    "vw",
+    "auto",
+    "none",
+    "block",
+    "inline-block"
+  ],
+  "snippets": [
+    "color ",
+    "background ",
+    "margin ",
+    "padding ",
+    "display "
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "terraform",
+  "name": "Terraform / HCL",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".tf",
+    ".tfvars",
+    ".hcl"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:resource|data|module|variable|output)\\s+\"([^\"]+)\"",
+  "keywords": [
+    "resource",
+    "data",
+    "module",
+    "variable",
+    "output",
+    "locals",
+    "provider",
+    "terraform"
+  ],
+  "typeKeywords": [
+    "string",
+    "number",
+    "bool",
+    "list",
+    "map"
+  ],
+  "snippets": [
+    "resource ",
+    "data ",
+    "module ",
+    "variable ",
+    "output "
+  ]
+}

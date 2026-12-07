@@ -1,0 +1,39 @@
+{
+  "id": "postgresql",
+  "name": "PostgreSQL",
+  "scintillaLexer": "sql",
+  "extensions": [
+    ".pgsql"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*CREATE\\s+(?:OR\\s+REPLACE\\s+)?FUNCTION\\s+(\\w+)",
+  "keywords": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "RETURNING",
+    "ILIKE",
+    "JSONB",
+    "LATERAL",
+    "WITH"
+  ],
+  "typeKeywords": [
+    "SERIAL",
+    "BIGSERIAL",
+    "UUID",
+    "JSONB",
+    "TEXT",
+    "TIMESTAMPTZ"
+  ],
+  "snippets": [
+    "SELECT ",
+    "FROM ",
+    "WHERE ",
+    "RETURNING ",
+    "ILIKE "
+  ]
+}

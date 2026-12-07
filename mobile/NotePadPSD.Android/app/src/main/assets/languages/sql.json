@@ -1,0 +1,60 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "scintillaLexer": "sql",
+  "extensions": [
+    ".sql"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*CREATE\\s+(?:PROCEDURE|FUNCTION|VIEW|TABLE)\\s+(\\w+)",
+  "keywords": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "INSERT",
+    "INTO",
+    "VALUES",
+    "UPDATE",
+    "SET",
+    "DELETE",
+    "CREATE",
+    "ALTER",
+    "DROP",
+    "TABLE",
+    "INDEX",
+    "JOIN",
+    "INNER",
+    "LEFT",
+    "RIGHT",
+    "ON",
+    "GROUP",
+    "BY",
+    "ORDER",
+    "HAVING",
+    "AS",
+    "AND",
+    "OR",
+    "NOT",
+    "NULL"
+  ],
+  "typeKeywords": [
+    "INT",
+    "VARCHAR",
+    "TEXT",
+    "BOOLEAN",
+    "DATE",
+    "DATETIME",
+    "DECIMAL"
+  ],
+  "snippets": [
+    "SELECT ",
+    "FROM ",
+    "WHERE ",
+    "INSERT ",
+    "INTO "
+  ]
+}

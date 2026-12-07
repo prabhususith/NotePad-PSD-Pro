@@ -1,0 +1,45 @@
+{
+  "id": "fortran",
+  "name": "Fortran",
+  "scintillaLexer": "fortran",
+  "extensions": [
+    ".f90",
+    ".f95",
+    ".f03",
+    ".f"
+  ],
+  "lineComment": "!",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:subroutine|function)\\s+(\\w+)",
+  "keywords": [
+    "program",
+    "subroutine",
+    "function",
+    "module",
+    "use",
+    "implicit",
+    "none",
+    "integer",
+    "real",
+    "logical",
+    "character",
+    "if",
+    "then",
+    "else",
+    "endif",
+    "do",
+    "enddo",
+    "end"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "program ",
+    "subroutine ",
+    "function ",
+    "module ",
+    "use "
+  ]
+}

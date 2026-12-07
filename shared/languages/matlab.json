@@ -1,0 +1,35 @@
+{
+  "id": "matlab",
+  "name": "MATLAB",
+  "scintillaLexer": "matlab",
+  "extensions": [
+    ".m"
+  ],
+  "lineComment": "%",
+  "blockCommentStart": "%{",
+  "blockCommentEnd": "%}",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*function\\s+.*?(\\w+)\\s*\\(",
+  "keywords": [
+    "function",
+    "end",
+    "if",
+    "elseif",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "return",
+    "break"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "function ",
+    "end ",
+    "if ",
+    "elseif ",
+    "else "
+  ]
+}

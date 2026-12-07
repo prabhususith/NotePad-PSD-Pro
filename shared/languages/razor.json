@@ -1,0 +1,33 @@
+{
+  "id": "razor",
+  "name": "Razor (CSHTML)",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".cshtml",
+    ".razor"
+  ],
+  "lineComment": "@*",
+  "blockCommentStart": "@*",
+  "blockCommentEnd": "*@",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "page",
+    "model",
+    "inject",
+    "using",
+    "code",
+    "if",
+    "else",
+    "foreach"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "page ",
+    "model ",
+    "inject ",
+    "using ",
+    "code "
+  ]
+}

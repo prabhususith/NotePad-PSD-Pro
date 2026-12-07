@@ -1,0 +1,39 @@
+{
+  "id": "jsx",
+  "name": "JSX",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".jsx"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:export\\s+)?function\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "function",
+    "const",
+    "let",
+    "return",
+    "if",
+    "else",
+    "import",
+    "export",
+    "default",
+    "class",
+    "extends"
+  ],
+  "typeKeywords": [
+    "React",
+    "Component",
+    "Fragment"
+  ],
+  "snippets": [
+    "function ",
+    "const ",
+    "let ",
+    "return ",
+    "if "
+  ]
+}

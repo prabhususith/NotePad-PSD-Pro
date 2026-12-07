@@ -1,0 +1,34 @@
+{
+  "id": "makefile",
+  "name": "Makefile",
+  "scintillaLexer": "makefile",
+  "extensions": [
+    ".mk",
+    "Makefile",
+    "GNUmakefile"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^([\\w.-]+)\\s*:",
+  "keywords": [
+    "ifeq",
+    "ifneq",
+    "else",
+    "endif",
+    "include",
+    "define",
+    "endef",
+    ".PHONY"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "ifeq ",
+    "ifneq ",
+    "else ",
+    "endif ",
+    "include "
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "handlebars",
+  "name": "Handlebars",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".hbs",
+    ".handlebars"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "{{!--",
+  "blockCommentEnd": "--}}",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "if",
+    "else",
+    "each",
+    "with",
+    "unless"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "if ",
+    "else ",
+    "each ",
+    "with ",
+    "unless "
+  ]
+}

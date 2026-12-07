@@ -1,0 +1,54 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".kt",
+    ".kts"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:suspend\\s+)?fun\\s+(\\w+)",
+  "keywords": [
+    "package",
+    "import",
+    "fun",
+    "val",
+    "var",
+    "class",
+    "data",
+    "sealed",
+    "object",
+    "interface",
+    "enum",
+    "return",
+    "if",
+    "else",
+    "when",
+    "for",
+    "while",
+    "try",
+    "catch",
+    "suspend"
+  ],
+  "typeKeywords": [
+    "Int",
+    "Long",
+    "Double",
+    "Boolean",
+    "String",
+    "List",
+    "Map",
+    "Unit"
+  ],
+  "snippets": [
+    "package ",
+    "import ",
+    "fun ",
+    "val ",
+    "var "
+  ]
+}

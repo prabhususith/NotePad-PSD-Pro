@@ -1,0 +1,49 @@
+{
+  "id": "asm",
+  "name": "Assembly",
+  "scintillaLexer": "asm",
+  "extensions": [
+    ".asm",
+    ".s",
+    ".S"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(\\w+):",
+  "keywords": [
+    "mov",
+    "add",
+    "sub",
+    "mul",
+    "div",
+    "jmp",
+    "je",
+    "jne",
+    "call",
+    "ret",
+    "push",
+    "pop",
+    "section",
+    "global"
+  ],
+  "typeKeywords": [
+    "eax",
+    "ebx",
+    "ecx",
+    "edx",
+    "rax",
+    "rbx",
+    "rcx",
+    "rdx"
+  ],
+  "snippets": [
+    "mov ",
+    "add ",
+    "sub ",
+    "mul ",
+    "div "
+  ]
+}

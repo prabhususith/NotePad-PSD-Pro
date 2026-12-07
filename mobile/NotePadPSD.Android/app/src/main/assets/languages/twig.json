@@ -1,0 +1,31 @@
+{
+  "id": "twig",
+  "name": "Twig",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".twig"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "{#",
+  "blockCommentEnd": "#}",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "block",
+    "extends",
+    "include",
+    "if",
+    "else",
+    "for",
+    "set"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "block ",
+    "extends ",
+    "include ",
+    "if ",
+    "else "
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "prolog",
+  "name": "Prolog",
+  "scintillaLexer": "prolog",
+  "extensions": [
+    ".plg",
+    ".pro"
+  ],
+  "lineComment": "%",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(\\w+)\\s*\\(",
+  "keywords": [
+    "is",
+    "not",
+    "fail",
+    "true",
+    "cut"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "is ",
+    "not ",
+    "fail ",
+    "true ",
+    "cut "
+  ]
+}

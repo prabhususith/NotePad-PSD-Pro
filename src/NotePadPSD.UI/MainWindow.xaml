@@ -1,0 +1,583 @@
+<Window x:Class="NotePadPSD.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:editor="clr-namespace:NotePadPSD.Editor;assembly=NotePadPSD.Editor"
+        Title="NotePad PSD Pro"
+        Width="1360" Height="860"
+        MinWidth="800" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgWindow}"
+        Foreground="{DynamicResource FgPrimary}"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        Closing="Window_Closing">
+    <Window.Resources>
+        <Style x:Key="TabStripItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="{DynamicResource BgTabInactive}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource BgTabActive}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ToolbarBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="7,3" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel LastChildFill="True">
+        <!-- Menu Bar -->
+        <Menu x:Name="MainMenuBar" DockPanel.Dock="Top" Background="{DynamicResource BgPanel}" Foreground="{DynamicResource FgPrimary}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" InputGestureText="Ctrl+N" Click="Menu_New_Click" />
+                <MenuItem Header="_Open..." InputGestureText="Ctrl+O" Click="Menu_Open_Click" />
+                <MenuItem Header="Open _Folder as Workspace..." InputGestureText="Ctrl+Shift+O" Click="Menu_OpenFolder_Click" />
+                <MenuItem x:Name="RecentFilesMenu" Header="Open _Recent" />
+                <Separator />
+                <MenuItem Header="_Save" InputGestureText="Ctrl+S" Click="Menu_Save_Click" />
+                <MenuItem Header="Save _As..." InputGestureText="Ctrl+Shift+S" Click="Menu_SaveAs_Click" />
+                <MenuItem Header="Save A_ll" InputGestureText="Ctrl+Alt+S" Click="Menu_SaveAll_Click" />
+                <MenuItem Header="_Reload from Disk" InputGestureText="Ctrl+Alt+R" Click="Menu_Reload_Click" />
+                <Separator />
+                <MenuItem Header="_Close Tab" InputGestureText="Ctrl+W" Click="Menu_CloseTab_Click" />
+                <MenuItem Header="Close _All Tabs" InputGestureText="Ctrl+Shift+W" Click="Menu_CloseAll_Click" />
+                <Separator />
+                <MenuItem Header="E_xit" InputGestureText="Alt+F4" Click="Menu_Exit_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" InputGestureText="Ctrl+Z" Click="Menu_Undo_Click" />
+                <MenuItem Header="_Redo" InputGestureText="Ctrl+Y" Click="Menu_Redo_Click" />
+                <Separator />
+                <MenuItem Header="Cu_t" InputGestureText="Ctrl+X" Click="Menu_Cut_Click" />
+                <MenuItem Header="_Copy" InputGestureText="Ctrl+C" Click="Menu_Copy_Click" />
+                <MenuItem Header="_Paste" InputGestureText="Ctrl+V" Click="Menu_Paste_Click" />
+                <MenuItem Header="Select _All" InputGestureText="Ctrl+A" Click="Menu_SelectAll_Click" />
+                <Separator />
+                <MenuItem Header="_Duplicate Line" InputGestureText="Ctrl+D" Click="Menu_DuplicateLine_Click" />
+                <MenuItem Header="De_lete Line" InputGestureText="Ctrl+Shift+L" Click="Menu_DeleteLine_Click" />
+                <MenuItem Header="Move Line _Up" InputGestureText="Alt+Up" Click="Menu_MoveLineUp_Click" />
+                <MenuItem Header="Move Line Do_wn" InputGestureText="Alt+Down" Click="Menu_MoveLineDown_Click" />
+                <MenuItem Header="Toggle Line Co_mment" InputGestureText="Ctrl+/" Click="Menu_ToggleComment_Click" />
+                <MenuItem Header="Colu_mn Editor..." InputGestureText="Alt+C" Click="Menu_ColumnEditor_Click" />
+                <Separator />
+                <MenuItem Header="Convert Ca_se">
+                    <MenuItem Header="UPPERCASE" InputGestureText="Ctrl+Shift+U" Click="Menu_CaseUpper_Click" />
+                    <MenuItem Header="lowercase" InputGestureText="Ctrl+U" Click="Menu_CaseLower_Click" />
+                    <MenuItem Header="Title Case" Click="Menu_CaseTitle_Click" />
+                    <MenuItem Header="Sentence case" Click="Menu_CaseSentence_Click" />
+                    <MenuItem Header="iNVERT cASE" Click="Menu_CaseInvert_Click" />
+                </MenuItem>
+                <MenuItem Header="Line _Operations">
+                    <MenuItem Header="Sort Lines Ascending" Click="Menu_SortAsc_Click" />
+                    <MenuItem Header="Sort Lines Descending" Click="Menu_SortDesc_Click" />
+                    <MenuItem Header="Sort Lines Numerically (Asc)" Click="Menu_SortNumericAsc_Click" />
+                    <MenuItem Header="Remove Duplicate Lines" Click="Menu_RemoveDuplicates_Click" />
+                    <MenuItem Header="Remove Consecutive Duplicates" Click="Menu_RemoveConsecDuplicates_Click" />
+                    <MenuItem Header="Remove Empty Lines" Click="Menu_RemoveEmptyLines_Click" />
+                    <MenuItem Header="Split Lines (80 chars)" Click="Menu_SplitLines_Click" />
+                    <MenuItem Header="Join Lines" Click="Menu_JoinLines_Click" />
+                </MenuItem>
+                <MenuItem Header="_Blank Operations">
+                    <MenuItem Header="Trim Trailing Space" Click="Menu_TrimTrailing_Click" />
+                    <MenuItem Header="Trim Leading Space" Click="Menu_TrimLeading_Click" />
+                    <MenuItem Header="Trim Leading and Trailing" Click="Menu_TrimBoth_Click" />
+                    <MenuItem Header="TAB to Space" Click="Menu_TabsToSpaces_Click" />
+                    <MenuItem Header="Space to TAB" Click="Menu_SpacesToTabs_Click" />
+                </MenuItem>
+                <MenuItem Header="Con_vert &amp; Hash">
+                    <MenuItem Header="Base64 Encode" Click="Menu_Base64Encode_Click" />
+                    <MenuItem Header="Base64 Decode" Click="Menu_Base64Decode_Click" />
+                    <MenuItem Header="URL Encode" Click="Menu_UrlEncode_Click" />
+                    <MenuItem Header="URL Decode" Click="Menu_UrlDecode_Click" />
+                    <MenuItem Header="HTML Encode" Click="Menu_HtmlEncode_Click" />
+                    <MenuItem Header="HTML Decode" Click="Menu_HtmlDecode_Click" />
+                    <Separator />
+                    <MenuItem Header="Compute MD5" Click="Menu_HashMd5_Click" />
+                    <MenuItem Header="Compute SHA-1" Click="Menu_HashSha1_Click" />
+                    <MenuItem Header="Compute SHA-256" Click="Menu_HashSha256_Click" />
+                    <MenuItem Header="Compute SHA-512" Click="Menu_HashSha512_Click" />
+                </MenuItem>
+                <Separator />
+                <MenuItem x:Name="ReadOnlyMenuItem" Header="Set _Read-Only" IsCheckable="True" Click="Menu_ToggleReadOnly_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Search">
+                <MenuItem Header="_Find..." InputGestureText="Ctrl+F" Click="Menu_Find_Click" />
+                <MenuItem Header="_Replace..." InputGestureText="Ctrl+H" Click="Menu_Replace_Click" />
+                <MenuItem Header="Find in _Files..." InputGestureText="Ctrl+Shift+F" Click="Menu_FindInFiles_Click" />
+                <MenuItem Header="Find _Next" InputGestureText="F3" Click="Menu_FindNext_Click" />
+                <MenuItem Header="Find _Previous" InputGestureText="Shift+F3" Click="Menu_FindPrev_Click" />
+                <MenuItem Header="_Mark with Style Token..." Click="Menu_Mark_Click" />
+                <Separator />
+                <MenuItem Header="_Go to Line..." InputGestureText="Ctrl+G" Click="Menu_GoToLine_Click" />
+                <Separator />
+                <MenuItem Header="Toggle _Bookmark" InputGestureText="Ctrl+F2" Click="Menu_ToggleBookmark_Click" />
+                <MenuItem Header="Ne_xt Bookmark" InputGestureText="F2" Click="Menu_NextBookmark_Click" />
+                <MenuItem Header="Pre_vious Bookmark" InputGestureText="Shift+F2" Click="Menu_PrevBookmark_Click" />
+                <Separator />
+                <MenuItem Header="_Command Palette..." InputGestureText="Ctrl+Shift+P" Click="Menu_CommandPalette_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_View">
+                <MenuItem x:Name="AlwaysOnTopMenuItem" Header="_Always on Top" IsCheckable="True" Click="Menu_AlwaysOnTop_Click" />
+                <MenuItem x:Name="FullScreenMenuItem" Header="_Full Screen" InputGestureText="F11" IsCheckable="True" Click="Menu_FullScreen_Click" />
+                <MenuItem x:Name="PostItMenuItem" Header="_Post-It Mode" InputGestureText="F12" IsCheckable="True" Click="Menu_PostIt_Click" />
+                <MenuItem x:Name="DistractionFreeMenuItem" Header="_Distraction-Free Mode" InputGestureText="Ctrl+Shift+K" IsCheckable="True" Click="Menu_DistractionFree_Click" />
+                <Separator />
+                <MenuItem x:Name="SplitViewMenuItem" Header="_Split View (Dual Editor)" InputGestureText="Ctrl+Alt+Back" IsCheckable="True" Click="Menu_SplitView_Click" />
+                <MenuItem x:Name="SyncScrollMenuItem" Header="Synchronize _Vertical Scroll" IsCheckable="True" Click="Menu_SyncScroll_Click" />
+                <Separator />
+                <MenuItem x:Name="WordWrapMenuItem" Header="_Word Wrap" InputGestureText="Alt+Z" IsCheckable="True" Click="Menu_WordWrap_Click" />
+                <MenuItem x:Name="ShowWhitespaceMenuItem" Header="Show _Whitespace" IsCheckable="True" Click="Menu_ShowWhitespace_Click" />
+                <MenuItem x:Name="ShowEolMenuItem" Header="Show _End of Line" IsCheckable="True" Click="Menu_ShowEol_Click" />
+                <MenuItem x:Name="EdgeGuideMenuItem" Header="Show 80-Column _Guide" IsCheckable="True" Click="Menu_EdgeGuide_Click" />
+                <MenuItem x:Name="MonitorFileMenuItem" Header="Monitor File (_tail -f)" IsCheckable="True" Click="Menu_MonitorFile_Click" />
+                <Separator />
+                <MenuItem Header="Zoom _In" InputGestureText="Ctrl++" Click="Menu_ZoomIn_Click" />
+                <MenuItem Header="Zoom _Out" InputGestureText="Ctrl+-" Click="Menu_ZoomOut_Click" />
+                <MenuItem Header="Restore Default _Zoom" InputGestureText="Ctrl+0" Click="Menu_ZoomReset_Click" />
+                <MenuItem Header="Fol_d All" InputGestureText="Ctrl+Alt+0" Click="Menu_FoldAll_Click" />
+                <MenuItem Header="_Unfold All" InputGestureText="Ctrl+Shift+0" Click="Menu_UnfoldAll_Click" />
+                <Separator />
+                <MenuItem Header="_Panels">
+                    <MenuItem Header="Folder as Workspace" Click="Menu_PanelWorkspace_Click" />
+                    <MenuItem Header="Document List" Click="Menu_PanelDocList_Click" />
+                    <MenuItem Header="Function List" Click="Menu_PanelFunctionList_Click" />
+                    <MenuItem Header="Clipboard History" Click="Menu_PanelClipboard_Click" />
+                    <MenuItem Header="Character Panel" Click="Menu_PanelCharacters_Click" />
+                    <Separator />
+                    <MenuItem Header="JSON Tree Viewer" Click="Menu_PanelJsonTree_Click" />
+                    <MenuItem Header="Document Map" Click="Menu_PanelDocMap_Click" />
+                    <MenuItem Header="Markdown Live Preview" Click="Menu_PanelMarkdown_Click" />
+                    <MenuItem Header="Hex Editor" Click="Menu_PanelHex_Click" />
+                    <MenuItem Header="Diff Compare" Click="Menu_PanelDiff_Click" />
+                    <Separator />
+                    <MenuItem Header="Search Results" Click="Menu_PanelSearchResults_Click" />
+                    <MenuItem Header="Hide All Panels" Click="Menu_HideAllPanels_Click" />
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="E_ncoding">
+                <MenuItem Header="UTF-8" Click="Menu_EncodingUtf8_Click" />
+                <MenuItem Header="UTF-8 with BOM" Click="Menu_EncodingUtf8Bom_Click" />
+                <MenuItem Header="UTF-16 LE" Click="Menu_EncodingUtf16Le_Click" />
+                <MenuItem Header="UTF-16 BE" Click="Menu_EncodingUtf16Be_Click" />
+                <MenuItem Header="ANSI (Windows-1252)" Click="Menu_EncodingAnsi_Click" />
+                <Separator />
+                <MenuItem Header="EOL: Windows (CRLF)" Click="Menu_EolCrlf_Click" />
+                <MenuItem Header="EOL: Unix (LF)" Click="Menu_EolLf_Click" />
+                <MenuItem Header="EOL: Classic Mac (CR)" Click="Menu_EolCr_Click" />
+            </MenuItem>
+
+            <MenuItem x:Name="LanguageMenu" Header="_Language" />
+
+            <MenuItem Header="For_mat">
+                <MenuItem Header="_Beautify JSON" InputGestureText="Ctrl+Alt+J" Click="Menu_BeautifyJson_Click" />
+                <MenuItem Header="_Minify JSON" InputGestureText="Ctrl+Alt+M" Click="Menu_MinifyJson_Click" />
+                <MenuItem Header="_Validate JSON" Click="Menu_ValidateJson_Click" />
+                <MenuItem Header="Escape JSON String" Click="Menu_EscapeJson_Click" />
+                <MenuItem Header="Unescape JSON String" Click="Menu_UnescapeJson_Click" />
+                <Separator />
+                <MenuItem Header="_Prettify Code" InputGestureText="Ctrl+Alt+F" Click="Menu_PrettifyCode_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Macro">
+                <MenuItem x:Name="RecordMacroMenuItem" Header="Start _Recording" InputGestureText="Ctrl+Shift+R" Click="Menu_ToggleMacroRecord_Click" />
+                <MenuItem Header="_Playback Macro" InputGestureText="Ctrl+Alt+P" Click="Menu_PlayMacro_Click" />
+                <Separator />
+                <MenuItem Header="_Save Recorded Macro..." Click="Menu_SaveMacro_Click" />
+                <MenuItem Header="_Load and Play Macro..." Click="Menu_LoadMacro_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Run">
+                <MenuItem Header="_Run Command..." InputGestureText="F5" Click="Menu_RunLauncher_Click" />
+                <MenuItem Header="Open _Terminal in Current Directory" Click="Menu_OpenTerminal_Click" />
+            </MenuItem>
+
+            <MenuItem x:Name="PluginsMenu" Header="_Plugins">
+                <MenuItem Header="Reload Plugins" Click="Menu_ReloadPlugins_Click" />
+                <MenuItem Header="Open Plugins Folder" Click="Menu_OpenPluginsFolder_Click" />
+            </MenuItem>
+
+            <MenuItem x:Name="ThemesMenu" Header="_Themes">
+                <MenuItem Header="_Theme Browser (1,050+ Themes)..." InputGestureText="Ctrl+Shift+T" Click="Menu_ThemeBrowser_Click" />
+                <MenuItem Header="Custom Theme _Studio..." Click="Menu_ThemeStudio_Click" />
+                <Separator />
+                <MenuItem Header="Quick: Dark Modern" Click="Menu_QuickDark_Click" />
+                <MenuItem Header="Quick: Light Modern" Click="Menu_QuickLight_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Window">
+                <MenuItem Header="_Next Tab" InputGestureText="Ctrl+Tab" Click="Menu_NextTab_Click" />
+                <MenuItem Header="_Previous Tab" InputGestureText="Ctrl+Shift+Tab" Click="Menu_PrevTab_Click" />
+                <Separator />
+                <MenuItem Header="Move to _Other View" Click="Menu_MoveToOtherView_Click" />
+                <MenuItem Header="_Clone to Other View" Click="Menu_CloneToOtherView_Click" />
+                <MenuItem Header="Close _Other Tabs" Click="Menu_CloseOtherTabs_Click" />
+                <Separator />
+                <MenuItem Header="_Shortcut Mapper..." InputGestureText="Ctrl+Alt+K" Click="Menu_ShortcutMapper_Click" />
+            </MenuItem>
+
+            <MenuItem Header="_Help">
+                <MenuItem Header="_Command Palette..." InputGestureText="Ctrl+Shift+P" Click="Menu_CommandPalette_Click" />
+                <Separator />
+                <MenuItem Header="_About NotePad PSD Pro..." Click="Menu_About_Click" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Quick Toolbar -->
+        <Border x:Name="QuickToolBar" DockPanel.Dock="Top" Background="{DynamicResource BgPanel}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="4,2">
+            <WrapPanel>
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="New" ToolTip="New File (Ctrl+N)" Click="Menu_New_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Open" ToolTip="Open File (Ctrl+O)" Click="Menu_Open_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Save" ToolTip="Save (Ctrl+S)" Click="Menu_Save_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Save All" ToolTip="Save All (Ctrl+Alt+S)" Click="Menu_SaveAll_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Undo" ToolTip="Undo (Ctrl+Z)" Click="Menu_Undo_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Redo" ToolTip="Redo (Ctrl+Y)" Click="Menu_Redo_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Find" ToolTip="Find (Ctrl+F)" Click="Menu_Find_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Replace" ToolTip="Replace (Ctrl+H)" Click="Menu_Replace_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Split" ToolTip="Toggle Split View" Click="Menu_SplitView_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Sync" ToolTip="Synchronize Scroll" Click="Menu_SyncScroll_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Wrap" ToolTip="Word Wrap (Alt+Z)" Click="Menu_WordWrap_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="WS" ToolTip="Show Whitespace" Click="Menu_ShowWhitespace_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="JSON+" ToolTip="Beautify JSON (Ctrl+Alt+J)" Click="Menu_BeautifyJson_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Prettify" ToolTip="Prettify Code (Ctrl+Alt+F)" Click="Menu_PrettifyCode_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button x:Name="MacroRecToolbarBtn" Style="{StaticResource ToolbarBtnStyle}" Content="Rec" ToolTip="Start/Stop Macro Recording (Ctrl+Shift+R)" Click="Menu_ToggleMacroRecord_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Play" ToolTip="Play Macro (Ctrl+Alt+P)" Click="Menu_PlayMacro_Click" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="4,2" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Themes" ToolTip="Theme Browser (Ctrl+Shift+T)" Click="Menu_ThemeBrowser_Click" />
+                <Button Style="{StaticResource ToolbarBtnStyle}" Content="Palette" ToolTip="Command Palette (Ctrl+Shift+P)" Click="Menu_CommandPalette_Click" />
+            </WrapPanel>
+        </Border>
+
+        <!-- Status Bar -->
+        <StatusBar x:Name="MainStatusBar" DockPanel.Dock="Bottom" Background="{DynamicResource BgStatusBar}" Foreground="#FFFFFF" Padding="6,2">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+
+            <StatusBarItem Grid.Column="0">
+                <TextBlock x:Name="StatusMessageText" Text="Ready" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="1" Margin="10,0">
+                <TextBlock x:Name="StatusCursorText" Text="Ln 1, Col 1, Sel 0" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="2" Margin="10,0">
+                <TextBlock x:Name="StatusLengthText" Text="Length: 0  Lines: 1" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="3" Margin="10,0">
+                <TextBlock x:Name="StatusEolText" Text="CRLF" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="4" Margin="10,0">
+                <TextBlock x:Name="StatusEncodingText" Text="UTF-8" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="5" Margin="10,0">
+                <TextBlock x:Name="StatusLanguageText" Text="Plain Text" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="6" Margin="10,0">
+                <TextBlock x:Name="StatusGitBranchText" Text="" Foreground="#FFFFFF" />
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="7" Margin="6,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StatusThemeText" Text="Theme: Dark" Foreground="#FFFFFF" Margin="0,0,10,0" />
+                    <Border Background="#22000000" CornerRadius="2" Padding="5,1">
+                        <TextBlock x:Name="StatusModeBadge" Text="INSTALLED" FontWeight="Bold" FontSize="10.5" Foreground="#FFFFFF" />
+                    </Border>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Main Workspace Grid -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition x:Name="BottomSplitterRow" Height="0" />
+                <RowDefinition x:Name="BottomPanelRow" Height="0" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="LeftPanelCol" Width="0" />
+                    <ColumnDefinition x:Name="LeftSplitterCol" Width="0" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="RightSplitterCol" Width="0" />
+                    <ColumnDefinition x:Name="RightPanelCol" Width="0" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Dock Panel -->
+                <Border x:Name="LeftPanelBorder" Grid.Column="0" Background="{DynamicResource BgPanel}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Background="{DynamicResource BgTabInactive}" Margin="0,0,0,2">
+                            <TextBlock Text="Explorer &amp; Tools" FontWeight="SemiBold" Margin="8,4" VerticalAlignment="Center" />
+                            <Button Content="x" HorizontalAlignment="Right" Padding="6,1" Margin="2" Background="Transparent" BorderThickness="0" Click="HideLeftPanel_Click" />
+                        </Grid>
+                        <TabControl x:Name="LeftPanelTabs" Grid.Row="1" Background="{DynamicResource BgWindow}" BorderThickness="0" SelectionChanged="LeftPanelTabs_SelectionChanged">
+                            <TabItem Header="Workspace">
+                                <TreeView x:Name="WorkspaceTree" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" MouseDoubleClick="WorkspaceTree_MouseDoubleClick" />
+                            </TabItem>
+                            <TabItem Header="Docs">
+                                <ListBox x:Name="DocListBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" DisplayMemberPath="DisplayTitle" SelectionChanged="DocListBox_SelectionChanged" />
+                            </TabItem>
+                            <TabItem Header="Functions">
+                                <ListBox x:Name="FunctionListBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" DisplayMemberPath="Display" MouseDoubleClick="FunctionListBox_MouseDoubleClick" />
+                            </TabItem>
+                            <TabItem Header="Clipboard">
+                                <ListBox x:Name="ClipboardHistoryBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" MouseDoubleClick="ClipboardHistoryBox_MouseDoubleClick" />
+                            </TabItem>
+                            <TabItem Header="Chars">
+                                <ListBox x:Name="CharacterPanelBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" FontFamily="Consolas" DisplayMemberPath="Display" MouseDoubleClick="CharacterPanelBox_MouseDoubleClick" />
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </Border>
+
+                <GridSplitter x:Name="LeftSplitter" Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" Visibility="Collapsed" />
+
+                <!-- Center Dual Editor Split Area -->
+                <Grid Grid.Column="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition x:Name="SplitViewSplitterCol" Width="0" />
+                        <ColumnDefinition x:Name="SecondaryViewCol" Width="0" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Primary View (View 0) -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <ListBox x:Name="PrimaryTabStrip"
+                                 Grid.Row="0"
+                                 Background="{DynamicResource BgPanel}"
+                                 BorderBrush="{DynamicResource BorderBrush}"
+                                 BorderThickness="0,0,0,1"
+                                 ItemContainerStyle="{StaticResource TabStripItemStyle}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                 SelectionChanged="PrimaryTabStrip_SelectionChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Tag="{Binding}">
+                                        <StackPanel.ContextMenu>
+                                            <ContextMenu Opened="TabContextMenu_Opened">
+                                                <MenuItem Header="Close" Click="TabCtx_Close_Click" />
+                                                <MenuItem Header="Close Others" Click="TabCtx_CloseOthers_Click" />
+                                                <MenuItem Header="Close All to Left" Click="TabCtx_CloseLeft_Click" />
+                                                <MenuItem Header="Close All to Right" Click="TabCtx_CloseRight_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Pin / Unpin Tab" Click="TabCtx_Pin_Click" />
+                                                <MenuItem Header="Toggle Read-Only" Click="TabCtx_ReadOnly_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Move to Other View" Click="TabCtx_MoveOtherView_Click" />
+                                                <MenuItem Header="Clone to Other View" Click="TabCtx_CloneOtherView_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Copy Full Path" Click="TabCtx_CopyPath_Click" />
+                                                <MenuItem Header="Open Containing Folder" Click="TabCtx_OpenFolder_Click" />
+                                            </ContextMenu>
+                                        </StackPanel.ContextMenu>
+                                        <TextBlock Text="{Binding DisplayTitle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <Button Content="x" Tag="{Binding}" Padding="4,0" FontSize="10" Background="Transparent" BorderThickness="0" Click="TabCloseButton_Click" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <editor:ScintillaEditorHost x:Name="PrimaryEditor" Grid.Row="1" GotFocus="PrimaryEditor_GotFocus" />
+                    </Grid>
+
+                    <GridSplitter x:Name="SplitViewSplitter" Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" Visibility="Collapsed" />
+
+                    <!-- Secondary View (View 1) -->
+                    <Grid x:Name="SecondaryViewGrid" Grid.Column="2" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <ListBox x:Name="SecondaryTabStrip"
+                                 Grid.Row="0"
+                                 Background="{DynamicResource BgPanel}"
+                                 BorderBrush="{DynamicResource BorderBrush}"
+                                 BorderThickness="0,0,0,1"
+                                 ItemContainerStyle="{StaticResource TabStripItemStyle}"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                 SelectionChanged="SecondaryTabStrip_SelectionChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Tag="{Binding}">
+                                        <StackPanel.ContextMenu>
+                                            <ContextMenu Opened="TabContextMenu_Opened">
+                                                <MenuItem Header="Close" Click="TabCtx_Close_Click" />
+                                                <MenuItem Header="Close Others" Click="TabCtx_CloseOthers_Click" />
+                                                <MenuItem Header="Close All to Left" Click="TabCtx_CloseLeft_Click" />
+                                                <MenuItem Header="Close All to Right" Click="TabCtx_CloseRight_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Pin / Unpin Tab" Click="TabCtx_Pin_Click" />
+                                                <MenuItem Header="Toggle Read-Only" Click="TabCtx_ReadOnly_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Move to Other View" Click="TabCtx_MoveOtherView_Click" />
+                                                <MenuItem Header="Clone to Other View" Click="TabCtx_CloneOtherView_Click" />
+                                                <Separator />
+                                                <MenuItem Header="Copy Full Path" Click="TabCtx_CopyPath_Click" />
+                                                <MenuItem Header="Open Containing Folder" Click="TabCtx_OpenFolder_Click" />
+                                            </ContextMenu>
+                                        </StackPanel.ContextMenu>
+                                        <TextBlock Text="{Binding DisplayTitle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <Button Content="x" Tag="{Binding}" Padding="4,0" FontSize="10" Background="Transparent" BorderThickness="0" Click="TabCloseButton_Click" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <editor:ScintillaEditorHost x:Name="SecondaryEditor" Grid.Row="1" GotFocus="SecondaryEditor_GotFocus" />
+                    </Grid>
+                </Grid>
+
+                <GridSplitter x:Name="RightSplitter" Grid.Column="3" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" Visibility="Collapsed" />
+
+                <!-- Right Dock Panel -->
+                <Border x:Name="RightPanelBorder" Grid.Column="4" Background="{DynamicResource BgPanel}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Background="{DynamicResource BgTabInactive}" Margin="0,0,0,2">
+                            <TextBlock Text="Pro Viewers &amp; Compare" FontWeight="SemiBold" Margin="8,4" VerticalAlignment="Center" />
+                            <Button Content="x" HorizontalAlignment="Right" Padding="6,1" Margin="2" Background="Transparent" BorderThickness="0" Click="HideRightPanel_Click" />
+                        </Grid>
+                        <TabControl x:Name="RightPanelTabs" Grid.Row="1" Background="{DynamicResource BgWindow}" BorderThickness="0" SelectionChanged="RightPanelTabs_SelectionChanged">
+                            <TabItem Header="JSON Tree">
+                                <TreeView x:Name="JsonTreeView" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" />
+                            </TabItem>
+                            <TabItem Header="Doc Map">
+                                <ListBox x:Name="DocMapListBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgMuted}" BorderThickness="0" FontFamily="Consolas" FontSize="8" MouseDoubleClick="DocMapListBox_MouseDoubleClick" />
+                            </TabItem>
+                            <TabItem Header="Markdown">
+                                <WebBrowser x:Name="MarkdownBrowser" />
+                            </TabItem>
+                            <TabItem Header="Hex">
+                                <TextBox x:Name="HexViewerBox" IsReadOnly="True" FontFamily="Consolas" FontSize="11" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+                            </TabItem>
+                            <TabItem Header="Diff">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4">
+                                        <Button Content="Compare Primary vs Secondary" Padding="8,2" Click="RefreshDiff_Click" />
+                                    </StackPanel>
+                                    <ListBox x:Name="DiffResultsList" Grid.Row="1" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" FontFamily="Consolas" FontSize="11">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Display}" Foreground="{Binding ColorBrush}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <GridSplitter x:Name="BottomSplitter" Grid.Row="1" Height="4" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" Visibility="Collapsed" />
+
+            <!-- Bottom Dock Panel -->
+            <Border x:Name="BottomPanelBorder" Grid.Row="2" Background="{DynamicResource BgPanel}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Background="{DynamicResource BgTabInactive}">
+                        <TextBlock Text="Search Results &amp; Output" FontWeight="SemiBold" Margin="8,3" VerticalAlignment="Center" />
+                        <Button Content="x" HorizontalAlignment="Right" Padding="6,1" Margin="2" Background="Transparent" BorderThickness="0" Click="HideBottomPanel_Click" />
+                    </Grid>
+                    <TabControl x:Name="BottomPanelTabs" Grid.Row="1" Background="{DynamicResource BgWindow}" BorderThickness="0">
+                        <TabItem Header="Search Results">
+                            <DataGrid x:Name="SearchResultsGrid"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      Background="{DynamicResource BgWindow}"
+                                      Foreground="{DynamicResource FgPrimary}"
+                                      RowBackground="{DynamicResource BgWindow}"
+                                      AlternatingRowBackground="{DynamicResource BgPanel}"
+                                      HeadersVisibility="Column"
+                                      BorderThickness="0"
+                                      MouseDoubleClick="SearchResultsGrid_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="File" Binding="{Binding FilePath}" Width="240" />
+                                    <DataGridTextColumn Header="Line" Binding="{Binding LineNumber}" Width="60" />
+                                    <DataGridTextColumn Header="Col" Binding="{Binding ColumnNumber}" Width="55" />
+                                    <DataGridTextColumn Header="Text" Binding="{Binding LineText}" Width="*" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                        <TabItem Header="Output">
+                            <TextBox x:Name="OutputLogBox" IsReadOnly="True" FontFamily="Consolas" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

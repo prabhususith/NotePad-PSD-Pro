@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>NotePadPSD.UI</RootNamespace>
+    <AssemblyName>NotePadPSD</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotePadPSD.Core\NotePadPSD.Core.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Editor\NotePadPSD.Editor.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Syntax\NotePadPSD.Syntax.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Features\NotePadPSD.Features.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Plugins\NotePadPSD.Plugins.csproj" />
+  </ItemGroup>
+</Project>

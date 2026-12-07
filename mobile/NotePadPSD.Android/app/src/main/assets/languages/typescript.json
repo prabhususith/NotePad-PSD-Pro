@@ -1,0 +1,62 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".ts",
+    ".mts",
+    ".cts"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:export\\s+)?(?:async\\s+)?function\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "interface",
+    "type",
+    "enum",
+    "namespace",
+    "function",
+    "const",
+    "let",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "try",
+    "catch",
+    "class",
+    "implements",
+    "extends",
+    "import",
+    "export",
+    "async",
+    "await",
+    "readonly",
+    "public",
+    "private"
+  ],
+  "typeKeywords": [
+    "string",
+    "number",
+    "boolean",
+    "void",
+    "any",
+    "unknown",
+    "never",
+    "Promise",
+    "Record"
+  ],
+  "snippets": [
+    "interface ",
+    "type ",
+    "enum ",
+    "namespace ",
+    "function "
+  ]
+}

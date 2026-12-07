@@ -1,0 +1,23 @@
+{
+  "id": "toml",
+  "name": "TOML",
+  "scintillaLexer": "properties",
+  "extensions": [
+    ".toml"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\[([^\\]]+)\\]",
+  "keywords": [
+    "true",
+    "false"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "true ",
+    "false "
+  ]
+}

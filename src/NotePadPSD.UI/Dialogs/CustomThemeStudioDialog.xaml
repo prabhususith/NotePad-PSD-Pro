@@ -1,0 +1,88 @@
+<Window x:Class="NotePadPSD.UI.Dialogs.CustomThemeStudioDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Custom Theme Studio"
+        Width="820" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgPanel}"
+        Foreground="{DynamicResource FgPrimary}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource BgWindow}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Name:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="NameBox" Grid.Column="1" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="2" Text="Category:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="CategoryBox" Grid.Column="3" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="4" Text="Font:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="FontFamilyBox" Grid.Column="5" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="6" Text="Size:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="FontSizeBox" Grid.Column="7" Margin="0,0,10,0" />
+                <CheckBox x:Name="IsDarkCheck" Grid.Column="8" Content="Dark" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Background="{DynamicResource BgWindow}" BorderBrush="{DynamicResource BorderBrush}">
+            <TabItem Header="UI Colors">
+                <DataGrid x:Name="UiColorsGrid" AutoGenerateColumns="False" CanUserAddRows="False" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" RowBackground="{DynamicResource BgWindow}" AlternatingRowBackground="{DynamicResource BgPanel}" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Property" Binding="{Binding Name}" IsReadOnly="True" Width="220" />
+                        <DataGridTemplateColumn Header="Swatch" Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Width="48" Height="18" CornerRadius="2" BorderBrush="#666666" BorderThickness="1" Background="{Binding PreviewBrush}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Hex Color (#RRGGBB)" Binding="{Binding HexValue, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Syntax Token Colors">
+                <DataGrid x:Name="TokenColorsGrid" AutoGenerateColumns="False" CanUserAddRows="False" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" RowBackground="{DynamicResource BgWindow}" AlternatingRowBackground="{DynamicResource BgPanel}" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Token" Binding="{Binding Name}" IsReadOnly="True" Width="220" />
+                        <DataGridTemplateColumn Header="Swatch" Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Width="48" Height="18" CornerRadius="2" BorderBrush="#666666" BorderThickness="1" Background="{Binding PreviewBrush}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Hex Color (#RRGGBB)" Binding="{Binding HexValue, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="Import JSON..." Margin="0,0,6,0" Click="ImportJson_Click" />
+                <Button Content="Export JSON..." Margin="0,0,6,0" Click="ExportJson_Click" />
+                <Button Content="Import N++ XML..." Margin="0,0,6,0" Click="ImportXml_Click" />
+                <Button Content="Export N++ XML..." Click="ExportXml_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Preview" Width="85" Margin="0,0,8,0" Click="Preview_Click" />
+                <Button Content="Save Custom" Width="105" Margin="0,0,8,0" Click="SaveCustom_Click" />
+                <Button Content="Close" Width="80" IsCancel="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

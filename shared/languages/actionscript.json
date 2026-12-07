@@ -1,0 +1,42 @@
+{
+  "id": "actionscript",
+  "name": "ActionScript",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".as"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*function\\s+(\\w+)",
+  "keywords": [
+    "package",
+    "import",
+    "class",
+    "interface",
+    "function",
+    "var",
+    "const",
+    "return",
+    "if",
+    "else",
+    "for"
+  ],
+  "typeKeywords": [
+    "int",
+    "uint",
+    "Number",
+    "String",
+    "Boolean",
+    "void"
+  ],
+  "snippets": [
+    "package ",
+    "import ",
+    "class ",
+    "interface ",
+    "function "
+  ]
+}

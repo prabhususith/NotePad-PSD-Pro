@@ -1,0 +1,36 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "scintillaLexer": "erlang",
+  "extensions": [
+    ".erl",
+    ".hrl"
+  ],
+  "lineComment": "%",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^(\\w+)\\s*\\(",
+  "keywords": [
+    "-module",
+    "-export",
+    "-import",
+    "-record",
+    "case",
+    "of",
+    "end",
+    "if",
+    "receive",
+    "after",
+    "fun"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "-module ",
+    "-export ",
+    "-import ",
+    "-record ",
+    "case "
+  ]
+}

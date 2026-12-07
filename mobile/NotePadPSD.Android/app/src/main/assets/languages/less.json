@@ -1,0 +1,33 @@
+{
+  "id": "less",
+  "name": "LESS",
+  "scintillaLexer": "css",
+  "extensions": [
+    ".less"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*\\.([\\w-]+)\\s*\\(",
+  "keywords": [
+    "import",
+    "when",
+    "and",
+    "not"
+  ],
+  "typeKeywords": [
+    "color",
+    "background",
+    "display",
+    "margin",
+    "padding"
+  ],
+  "snippets": [
+    "import ",
+    "when ",
+    "and ",
+    "not "
+  ]
+}

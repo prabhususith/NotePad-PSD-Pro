@@ -1,0 +1,20 @@
+{
+  "id": "plaintext",
+  "name": "Plain Text",
+  "scintillaLexer": "null",
+  "extensions": [
+    ".txt",
+    ".log",
+    ".csv",
+    ".tsv"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [],
+  "typeKeywords": [],
+  "snippets": []
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "scintillaLexer": "ruby",
+  "extensions": [
+    ".rb",
+    ".rake",
+    ".gemspec"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "=begin",
+  "blockCommentEnd": "=end",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*def\\s+([\\w?!]+)",
+  "keywords": [
+    "def",
+    "end",
+    "class",
+    "module",
+    "if",
+    "elsif",
+    "else",
+    "unless",
+    "while",
+    "until",
+    "for",
+    "do",
+    "begin",
+    "rescue",
+    "ensure",
+    "return",
+    "yield",
+    "require"
+  ],
+  "typeKeywords": [
+    "true",
+    "false",
+    "nil",
+    "self"
+  ],
+  "snippets": [
+    "def ",
+    "end ",
+    "class ",
+    "module ",
+    "if "
+  ]
+}

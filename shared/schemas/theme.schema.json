@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NotePad PSD Pro Theme Schema",
+  "type": "object",
+  "required": ["id", "name", "category", "isDark", "ui", "tokens"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "type": "string" },
+    "isDark": { "type": "boolean" },
+    "author": { "type": "string" },
+    "fontFamily": { "type": "string" },
+    "fontSize": { "type": "integer", "minimum": 6, "maximum": 48 },
+    "ui": {
+      "type": "object",
+      "required": ["windowBackground", "foreground", "accent"],
+      "properties": {
+        "windowBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "panelBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "tabActiveBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "tabInactiveBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "statusBarBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "foreground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "mutedForeground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "border": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "gutterBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "gutterForeground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "activeLineBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "selectionBackground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "caret": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "whitespace": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "braceMatch": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["keyword", "string", "comment", "number"],
+      "properties": {
+        "keyword": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "controlKeyword": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "type": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "string": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "number": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "comment": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "operator": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "function": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "variable": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "constant": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "tag": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "attribute": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "regex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "error": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    }
+  }
+}

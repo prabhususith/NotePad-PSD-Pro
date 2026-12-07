@@ -1,0 +1,36 @@
+{
+  "id": "pug",
+  "name": "Pug / Jade",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".pug",
+    ".jade"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "doctype",
+    "html",
+    "head",
+    "body",
+    "block",
+    "extends",
+    "include",
+    "mixin",
+    "each",
+    "if",
+    "else"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "doctype ",
+    "html ",
+    "head ",
+    "body ",
+    "block "
+  ]
+}

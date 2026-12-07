@@ -1,0 +1,39 @@
+{
+  "id": "verilog",
+  "name": "Verilog",
+  "scintillaLexer": "verilog",
+  "extensions": [
+    ".v",
+    ".sv"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*module\\s+(\\w+)",
+  "keywords": [
+    "module",
+    "endmodule",
+    "input",
+    "output",
+    "inout",
+    "wire",
+    "reg",
+    "logic",
+    "always",
+    "begin",
+    "end",
+    "if",
+    "else",
+    "assign"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "module ",
+    "endmodule ",
+    "input ",
+    "output ",
+    "inout "
+  ]
+}

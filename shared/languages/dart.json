@@ -1,0 +1,53 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".dart"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*[\\w<>?]+\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "import",
+    "library",
+    "class",
+    "extends",
+    "implements",
+    "mixin",
+    "void",
+    "var",
+    "final",
+    "const",
+    "late",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "async",
+    "await"
+  ],
+  "typeKeywords": [
+    "int",
+    "double",
+    "bool",
+    "String",
+    "List",
+    "Map",
+    "Future",
+    "Widget"
+  ],
+  "snippets": [
+    "import ",
+    "library ",
+    "class ",
+    "extends ",
+    "implements "
+  ]
+}

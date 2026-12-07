@@ -1,0 +1,50 @@
+{
+  "id": "powershell",
+  "name": "PowerShell",
+  "scintillaLexer": "powershell",
+  "extensions": [
+    ".ps1",
+    ".psm1",
+    ".psd1"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "<#",
+  "blockCommentEnd": "#>",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*function\\s+([\\w-]+)",
+  "keywords": [
+    "function",
+    "param",
+    "begin",
+    "process",
+    "end",
+    "if",
+    "elseif",
+    "else",
+    "foreach",
+    "for",
+    "while",
+    "switch",
+    "return",
+    "try",
+    "catch",
+    "finally",
+    "throw"
+  ],
+  "typeKeywords": [
+    "string",
+    "int",
+    "bool",
+    "hashtable",
+    "array",
+    "void"
+  ],
+  "snippets": [
+    "function ",
+    "param ",
+    "begin ",
+    "process ",
+    "end "
+  ]
+}

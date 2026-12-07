@@ -1,0 +1,37 @@
+{
+  "id": "dockerfile",
+  "name": "Dockerfile",
+  "scintillaLexer": "bash",
+  "extensions": [
+    ".dockerfile",
+    "Dockerfile"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "FROM",
+    "RUN",
+    "CMD",
+    "LABEL",
+    "EXPOSE",
+    "ENV",
+    "ADD",
+    "COPY",
+    "ENTRYPOINT",
+    "VOLUME",
+    "WORKDIR",
+    "ARG"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "FROM ",
+    "RUN ",
+    "CMD ",
+    "LABEL ",
+    "EXPOSE "
+  ]
+}

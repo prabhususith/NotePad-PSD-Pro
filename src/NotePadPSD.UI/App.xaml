@@ -1,0 +1,52 @@
+<Application x:Class="NotePadPSD.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BgWindow" Color="#1E1E1E" />
+        <SolidColorBrush x:Key="BgPanel" Color="#252526" />
+        <SolidColorBrush x:Key="BgTabActive" Color="#1E1E1E" />
+        <SolidColorBrush x:Key="BgTabInactive" Color="#2D2D30" />
+        <SolidColorBrush x:Key="BgStatusBar" Color="#007ACC" />
+        <SolidColorBrush x:Key="FgPrimary" Color="#D4D4D4" />
+        <SolidColorBrush x:Key="FgMuted" Color="#858585" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#007ACC" />
+        <SolidColorBrush x:Key="BorderBrush" Color="#3F3F46" />
+        <SolidColorBrush x:Key="SelectionBrush" Color="#264F78" />
+
+        <Style TargetType="Menu">
+            <Setter Property="Background" Value="{DynamicResource BgPanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+        <Style TargetType="ToolBar">
+            <Setter Property="Background" Value="{DynamicResource BgPanel}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{DynamicResource BgWindow}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="CaretBrush" Value="{DynamicResource FgPrimary}" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource BgTabInactive}" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimary}" />
+        </Style>
+    </Application.Resources>
+</Application>

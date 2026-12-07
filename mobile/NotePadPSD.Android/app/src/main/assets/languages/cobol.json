@@ -1,0 +1,37 @@
+{
+  "id": "cobol",
+  "name": "COBOL",
+  "scintillaLexer": "cobol",
+  "extensions": [
+    ".cob",
+    ".cbl"
+  ],
+  "lineComment": "*",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "IDENTIFICATION",
+    "DIVISION",
+    "PROGRAM-ID",
+    "DATA",
+    "WORKING-STORAGE",
+    "PROCEDURE",
+    "MOVE",
+    "ADD",
+    "PERFORM",
+    "DISPLAY",
+    "STOP",
+    "RUN"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "IDENTIFICATION ",
+    "DIVISION ",
+    "PROGRAM-ID ",
+    "DATA ",
+    "WORKING-STORAGE "
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "racket",
+  "name": "Racket",
+  "scintillaLexer": "lisp",
+  "extensions": [
+    ".rkt"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "#|",
+  "blockCommentEnd": "|#",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\(define\\s+\\(?([\\w-]+)",
+  "keywords": [
+    "define",
+    "lambda",
+    "let",
+    "if",
+    "cond",
+    "require",
+    "provide",
+    "struct"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "define ",
+    "lambda ",
+    "let ",
+    "if ",
+    "cond "
+  ]
+}

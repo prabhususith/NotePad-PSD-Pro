@@ -1,0 +1,34 @@
+{
+  "id": "lisp",
+  "name": "Common Lisp",
+  "scintillaLexer": "lisp",
+  "extensions": [
+    ".lisp",
+    ".lsp",
+    ".cl"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "#|",
+  "blockCommentEnd": "|#",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\(defun\\s+([\\w-]+)",
+  "keywords": [
+    "defun",
+    "defvar",
+    "defparameter",
+    "let",
+    "lambda",
+    "if",
+    "cond",
+    "loop"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "defun ",
+    "defvar ",
+    "defparameter ",
+    "let ",
+    "lambda "
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "pascal",
+  "name": "Pascal",
+  "scintillaLexer": "pascal",
+  "extensions": [
+    ".pas",
+    ".pp",
+    ".dpr"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "{",
+  "blockCommentEnd": "}",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:procedure|function)\\s+(\\w+)",
+  "keywords": [
+    "program",
+    "unit",
+    "uses",
+    "var",
+    "const",
+    "type",
+    "begin",
+    "end",
+    "procedure",
+    "function",
+    "if",
+    "then",
+    "else",
+    "for",
+    "while"
+  ],
+  "typeKeywords": [
+    "Integer",
+    "String",
+    "Boolean",
+    "Real"
+  ],
+  "snippets": [
+    "program ",
+    "unit ",
+    "uses ",
+    "var ",
+    "const "
+  ]
+}

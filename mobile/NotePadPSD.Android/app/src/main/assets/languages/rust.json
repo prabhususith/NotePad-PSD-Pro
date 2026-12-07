@@ -1,0 +1,60 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "scintillaLexer": "rust",
+  "extensions": [
+    ".rs"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:pub\\s+)?(?:async\\s+)?fn\\s+(\\w+)",
+  "keywords": [
+    "fn",
+    "let",
+    "mut",
+    "const",
+    "static",
+    "struct",
+    "enum",
+    "impl",
+    "trait",
+    "pub",
+    "mod",
+    "use",
+    "crate",
+    "match",
+    "if",
+    "else",
+    "for",
+    "while",
+    "loop",
+    "return",
+    "async",
+    "await",
+    "where"
+  ],
+  "typeKeywords": [
+    "i32",
+    "i64",
+    "u32",
+    "u64",
+    "usize",
+    "f64",
+    "bool",
+    "String",
+    "str",
+    "Vec",
+    "Option",
+    "Result"
+  ],
+  "snippets": [
+    "fn ",
+    "let ",
+    "mut ",
+    "const ",
+    "static "
+  ]
+}

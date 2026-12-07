@@ -1,0 +1,34 @@
+{
+  "id": "coffeescript",
+  "name": "CoffeeScript",
+  "scintillaLexer": "coffeescript",
+  "extensions": [
+    ".coffee"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "###",
+  "blockCommentEnd": "###",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(\\w+)\\s*=\\s*\\(?.*?\\)?\\s*->",
+  "keywords": [
+    "if",
+    "else",
+    "unless",
+    "for",
+    "in",
+    "of",
+    "while",
+    "class",
+    "extends",
+    "return"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "if ",
+    "else ",
+    "unless ",
+    "for ",
+    "in "
+  ]
+}

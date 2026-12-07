@@ -1,0 +1,41 @@
+{
+  "id": "tsx",
+  "name": "TSX",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".tsx"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:export\\s+)?function\\s+(\\w+)\\s*\\(",
+  "keywords": [
+    "interface",
+    "type",
+    "function",
+    "const",
+    "let",
+    "return",
+    "if",
+    "else",
+    "import",
+    "export",
+    "default"
+  ],
+  "typeKeywords": [
+    "React",
+    "FC",
+    "string",
+    "number",
+    "boolean"
+  ],
+  "snippets": [
+    "interface ",
+    "type ",
+    "function ",
+    "const ",
+    "let "
+  ]
+}

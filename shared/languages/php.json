@@ -1,0 +1,52 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "scintillaLexer": "phpscript",
+  "extensions": [
+    ".php",
+    ".phtml"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:public|private|protected|static|\\s)*function\\s+(\\w+)",
+  "keywords": [
+    "php",
+    "namespace",
+    "use",
+    "class",
+    "interface",
+    "trait",
+    "function",
+    "return",
+    "if",
+    "elseif",
+    "else",
+    "foreach",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "try",
+    "catch",
+    "echo"
+  ],
+  "typeKeywords": [
+    "int",
+    "string",
+    "bool",
+    "array",
+    "float",
+    "void",
+    "mixed"
+  ],
+  "snippets": [
+    "php ",
+    "namespace ",
+    "use ",
+    "class ",
+    "interface "
+  ]
+}

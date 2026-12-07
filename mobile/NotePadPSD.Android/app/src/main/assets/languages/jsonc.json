@@ -1,0 +1,25 @@
+{
+  "id": "jsonc",
+  "name": "JSON with Comments",
+  "scintillaLexer": "json",
+  "extensions": [
+    ".jsonc"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "true",
+    "false",
+    "null"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "true ",
+    "false ",
+    "null "
+  ]
+}

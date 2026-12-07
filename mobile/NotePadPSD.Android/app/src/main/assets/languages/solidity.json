@@ -1,0 +1,50 @@
+{
+  "id": "solidity",
+  "name": "Solidity",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".sol"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*function\\s+(\\w+)",
+  "keywords": [
+    "pragma",
+    "solidity",
+    "contract",
+    "interface",
+    "library",
+    "function",
+    "modifier",
+    "event",
+    "struct",
+    "enum",
+    "mapping",
+    "public",
+    "private",
+    "external",
+    "internal",
+    "view",
+    "pure",
+    "payable",
+    "returns",
+    "return"
+  ],
+  "typeKeywords": [
+    "uint256",
+    "address",
+    "bool",
+    "string",
+    "bytes32"
+  ],
+  "snippets": [
+    "pragma ",
+    "solidity ",
+    "contract ",
+    "interface ",
+    "library "
+  ]
+}

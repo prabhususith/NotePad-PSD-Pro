@@ -1,0 +1,35 @@
+{
+  "id": "latex",
+  "name": "LaTeX",
+  "scintillaLexer": "latex",
+  "extensions": [
+    ".tex",
+    ".sty",
+    ".cls"
+  ],
+  "lineComment": "%",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "\\\\(?:sub)*section\\{([^}]+)\\}",
+  "keywords": [
+    "documentclass",
+    "usepackage",
+    "begin",
+    "end",
+    "section",
+    "subsection",
+    "caption",
+    "label",
+    "ref"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "documentclass ",
+    "usepackage ",
+    "begin ",
+    "end ",
+    "section "
+  ]
+}

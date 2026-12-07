@@ -1,0 +1,47 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".zig"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:pub\\s+)?fn\\s+(\\w+)",
+  "keywords": [
+    "const",
+    "var",
+    "fn",
+    "pub",
+    "struct",
+    "enum",
+    "union",
+    "if",
+    "else",
+    "while",
+    "for",
+    "switch",
+    "return",
+    "try",
+    "catch",
+    "defer"
+  ],
+  "typeKeywords": [
+    "u8",
+    "u32",
+    "usize",
+    "i32",
+    "bool",
+    "void"
+  ],
+  "snippets": [
+    "const ",
+    "var ",
+    "fn ",
+    "pub ",
+    "struct "
+  ]
+}

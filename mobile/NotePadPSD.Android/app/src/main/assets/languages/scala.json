@@ -1,0 +1,47 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".scala",
+    ".sc"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*def\\s+(\\w+)",
+  "keywords": [
+    "package",
+    "import",
+    "def",
+    "val",
+    "var",
+    "class",
+    "trait",
+    "object",
+    "case",
+    "match",
+    "if",
+    "else",
+    "for",
+    "yield",
+    "return"
+  ],
+  "typeKeywords": [
+    "Int",
+    "Long",
+    "Double",
+    "Boolean",
+    "String",
+    "Unit"
+  ],
+  "snippets": [
+    "package ",
+    "import ",
+    "def ",
+    "val ",
+    "var "
+  ]
+}

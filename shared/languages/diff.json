@@ -1,0 +1,18 @@
+{
+  "id": "diff",
+  "name": "Diff / Patch",
+  "scintillaLexer": "diff",
+  "extensions": [
+    ".diff",
+    ".patch"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^@@.*@@",
+  "keywords": [],
+  "typeKeywords": [],
+  "snippets": []
+}

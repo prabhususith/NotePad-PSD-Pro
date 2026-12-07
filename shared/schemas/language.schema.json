@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NotePad PSD Pro Language Schema",
+  "type": "object",
+  "required": ["id", "name", "scintillaLexer", "extensions"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "scintillaLexer": { "type": "string" },
+    "extensions": { "type": "array", "items": { "type": "string" } },
+    "lineComment": { "type": "string" },
+    "blockCommentStart": { "type": "string" },
+    "blockCommentEnd": { "type": "string" },
+    "foldStart": { "type": "string" },
+    "foldEnd": { "type": "string" },
+    "functionRegex": { "type": "string" },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "typeKeywords": { "type": "array", "items": { "type": "string" } },
+    "snippets": { "type": "array", "items": { "type": "string" } }
+  }
+}

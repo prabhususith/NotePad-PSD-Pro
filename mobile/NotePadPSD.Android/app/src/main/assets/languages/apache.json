@@ -1,0 +1,32 @@
+{
+  "id": "apache",
+  "name": "Apache Config",
+  "scintillaLexer": "apache",
+  "extensions": [
+    ".htaccess",
+    "httpd.conf"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*<(\\w+)",
+  "keywords": [
+    "VirtualHost",
+    "Directory",
+    "Location",
+    "ServerName",
+    "DocumentRoot",
+    "RewriteEngine",
+    "RewriteRule"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "VirtualHost ",
+    "Directory ",
+    "Location ",
+    "ServerName ",
+    "DocumentRoot "
+  ]
+}

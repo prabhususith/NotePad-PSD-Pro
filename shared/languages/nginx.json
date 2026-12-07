@@ -1,0 +1,34 @@
+{
+  "id": "nginx",
+  "name": "Nginx Config",
+  "scintillaLexer": "nginx",
+  "extensions": [
+    ".nginx",
+    "nginx.conf"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*location\\s+([^\\s{]+)",
+  "keywords": [
+    "http",
+    "server",
+    "location",
+    "listen",
+    "server_name",
+    "root",
+    "index",
+    "proxy_pass",
+    "upstream"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "http ",
+    "server ",
+    "location ",
+    "listen ",
+    "server_name "
+  ]
+}

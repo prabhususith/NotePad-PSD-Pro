@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>NotePadPSD.Features</RootNamespace>
+    <AssemblyName>NotePadPSD.Features</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DiffPlex" Version="1.7.2" />
+    <PackageReference Include="Markdig" Version="0.37.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NotePadPSD.Core\NotePadPSD.Core.csproj" />
+    <ProjectReference Include="..\NotePadPSD.Syntax\NotePadPSD.Syntax.csproj" />
+  </ItemGroup>
+</Project>

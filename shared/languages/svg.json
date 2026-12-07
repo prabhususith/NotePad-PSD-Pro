@@ -1,0 +1,40 @@
+{
+  "id": "svg",
+  "name": "SVG",
+  "scintillaLexer": "xml",
+  "extensions": [
+    ".svg"
+  ],
+  "lineComment": "",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "svg",
+    "path",
+    "rect",
+    "circle",
+    "line",
+    "polygon",
+    "g",
+    "defs"
+  ],
+  "typeKeywords": [
+    "viewBox",
+    "fill",
+    "stroke",
+    "d",
+    "cx",
+    "cy",
+    "r"
+  ],
+  "snippets": [
+    "svg ",
+    "path ",
+    "rect ",
+    "circle ",
+    "line "
+  ]
+}

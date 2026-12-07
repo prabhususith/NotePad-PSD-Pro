@@ -1,0 +1,32 @@
+{
+  "id": "scheme",
+  "name": "Scheme",
+  "scintillaLexer": "lisp",
+  "extensions": [
+    ".scm",
+    ".ss"
+  ],
+  "lineComment": ";",
+  "blockCommentStart": "#|",
+  "blockCommentEnd": "|#",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\(define\\s+\\(?([\\w-]+)",
+  "keywords": [
+    "define",
+    "lambda",
+    "let",
+    "if",
+    "cond",
+    "begin",
+    "quote"
+  ],
+  "typeKeywords": [],
+  "snippets": [
+    "define ",
+    "lambda ",
+    "let ",
+    "if ",
+    "cond "
+  ]
+}

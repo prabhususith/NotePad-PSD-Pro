@@ -1,0 +1,42 @@
+{
+  "id": "graphql",
+  "name": "GraphQL",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".graphql",
+    ".gql"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*(?:type|input|interface|enum|query|mutation)\\s+(\\w+)",
+  "keywords": [
+    "type",
+    "input",
+    "interface",
+    "union",
+    "enum",
+    "scalar",
+    "query",
+    "mutation",
+    "subscription",
+    "fragment",
+    "schema"
+  ],
+  "typeKeywords": [
+    "String",
+    "Int",
+    "Float",
+    "Boolean",
+    "ID"
+  ],
+  "snippets": [
+    "type ",
+    "input ",
+    "interface ",
+    "union ",
+    "enum "
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "fsharp",
+  "name": "F#",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".fs",
+    ".fsx",
+    ".fsi"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "(*",
+  "blockCommentEnd": "*)",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "^\\s*let\\s+(?:rec\\s+)?(\\w+)",
+  "keywords": [
+    "module",
+    "open",
+    "let",
+    "rec",
+    "in",
+    "type",
+    "match",
+    "with",
+    "if",
+    "then",
+    "elif",
+    "else",
+    "for",
+    "while",
+    "fun"
+  ],
+  "typeKeywords": [
+    "int",
+    "string",
+    "bool",
+    "float",
+    "unit",
+    "option"
+  ],
+  "snippets": [
+    "module ",
+    "open ",
+    "let ",
+    "rec ",
+    "in "
+  ]
+}
