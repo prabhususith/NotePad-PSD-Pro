@@ -30,5 +30,17 @@
     "unless ",
     "for ",
     "in "
+  ],
+  "functions": [
+    "if",
+    "else",
+    "unless",
+    "for",
+    "in",
+    "of",
+    "while",
+    "class",
+    "extends",
+    "return"
   ]
 }

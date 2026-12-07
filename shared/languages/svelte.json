@@ -1,0 +1,61 @@
+{
+  "id": "svelte",
+  "name": "Svelte",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".svelte"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "script",
+    "style",
+    "each",
+    "if",
+    "else",
+    "await",
+    "then",
+    "catch",
+    "export",
+    "let"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "<!DOCTYPE html>",
+    "<html>",
+    "<head>",
+    "<title>",
+    "<meta charset=\"UTF-8\">",
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+    "<link rel=\"stylesheet\" href=\"\">",
+    "<script src=\"\"></script>",
+    "<style>",
+    "<body>",
+    "<header>",
+    "<nav>",
+    "<main>",
+    "<section>",
+    "<article>",
+    "<aside>",
+    "<footer>",
+    "<h1>",
+    "<h2>",
+    "<h3>",
+    "onMount()",
+    "createEventDispatcher()",
+    "$derived()",
+    "$state()",
+    "$effect()"
+  ],
+  "snippets": [
+    "script ",
+    "style ",
+    "each ",
+    "if ",
+    "else "
+  ]
+}

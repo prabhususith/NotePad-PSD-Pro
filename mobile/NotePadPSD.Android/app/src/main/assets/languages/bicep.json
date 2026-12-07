@@ -1,0 +1,44 @@
+{
+  "id": "bicep",
+  "name": "Azure Bicep",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".bicep"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "param",
+    "var",
+    "resource",
+    "module",
+    "output",
+    "targetScope",
+    "existing"
+  ],
+  "typeKeywords": [
+    "string",
+    "int",
+    "bool",
+    "object",
+    "array"
+  ],
+  "functions": [
+    "resourceGroup()",
+    "subscription()",
+    "uniqueString()",
+    "concat()",
+    "format()"
+  ],
+  "snippets": [
+    "param ",
+    "var ",
+    "resource ",
+    "module ",
+    "output "
+  ]
+}

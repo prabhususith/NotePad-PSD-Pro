@@ -38,5 +38,18 @@
     "interface ",
     "union ",
     "enum "
+  ],
+  "functions": [
+    "type",
+    "input",
+    "interface",
+    "union",
+    "enum",
+    "scalar",
+    "query",
+    "mutation",
+    "subscription",
+    "fragment",
+    "schema"
   ]
 }

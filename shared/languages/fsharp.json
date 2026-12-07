@@ -44,5 +44,22 @@
     "let ",
     "rec ",
     "in "
+  ],
+  "functions": [
+    "module",
+    "open",
+    "let",
+    "rec",
+    "in",
+    "type",
+    "match",
+    "with",
+    "if",
+    "then",
+    "elif",
+    "else",
+    "for",
+    "while",
+    "fun"
   ]
 }

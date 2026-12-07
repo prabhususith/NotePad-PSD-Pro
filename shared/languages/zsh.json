@@ -1,0 +1,53 @@
+{
+  "id": "zsh",
+  "name": "Zsh Shell",
+  "scintillaLexer": "bash",
+  "extensions": [
+    ".zsh",
+    ".zshrc"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "if",
+    "then",
+    "else",
+    "fi",
+    "for",
+    "do",
+    "done",
+    "autoload",
+    "setopt",
+    "zstyle"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "echo",
+    "printf",
+    "read -r",
+    "grep -rn",
+    "awk",
+    "sed -i",
+    "find . -name",
+    "xargs",
+    "curl -sL",
+    "jq '.'",
+    "mkdir -p",
+    "chmod +x",
+    "export",
+    "source",
+    "trap",
+    "set -euo pipefail"
+  ],
+  "snippets": [
+    "if ",
+    "then ",
+    "else ",
+    "fi ",
+    "for "
+  ]
+}

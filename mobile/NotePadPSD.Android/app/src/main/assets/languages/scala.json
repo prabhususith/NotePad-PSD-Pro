@@ -43,5 +43,22 @@
     "def ",
     "val ",
     "var "
+  ],
+  "functions": [
+    "package",
+    "import",
+    "def",
+    "val",
+    "var",
+    "class",
+    "trait",
+    "object",
+    "case",
+    "match",
+    "if",
+    "else",
+    "for",
+    "yield",
+    "return"
   ]
 }

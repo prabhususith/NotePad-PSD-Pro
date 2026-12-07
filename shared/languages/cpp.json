@@ -65,5 +65,29 @@
     "namespace ",
     "class ",
     "struct "
+  ],
+  "functions": [
+    "std::cout",
+    "std::cerr",
+    "std::cin",
+    "std::endl",
+    "std::string",
+    "std::string_view",
+    "std::vector",
+    "std::map",
+    "std::unordered_map",
+    "std::set",
+    "std::optional",
+    "std::variant",
+    "std::unique_ptr",
+    "std::shared_ptr",
+    "std::make_unique()",
+    "std::make_shared()",
+    "std::sort()",
+    "std::find()",
+    "std::transform()",
+    "std::move()",
+    "std::getline()",
+    "printf()"
   ]
 }

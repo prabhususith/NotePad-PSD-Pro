@@ -31,5 +31,10 @@
     "version ",
     "encoding ",
     "xmlns "
+  ],
+  "functions": [
+    "version",
+    "encoding",
+    "xmlns"
   ]
 }

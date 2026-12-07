@@ -39,5 +39,19 @@
     "in ",
     "match ",
     "with "
+  ],
+  "functions": [
+    "let",
+    "rec",
+    "in",
+    "match",
+    "with",
+    "type",
+    "module",
+    "open",
+    "if",
+    "then",
+    "else",
+    "fun"
   ]
 }

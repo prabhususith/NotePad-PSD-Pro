@@ -1,0 +1,51 @@
+{
+  "id": "apex",
+  "name": "Salesforce Apex",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".cls",
+    ".trigger"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "public",
+    "private",
+    "global",
+    "class",
+    "trigger",
+    "on",
+    "before",
+    "after",
+    "insert",
+    "update"
+  ],
+  "typeKeywords": [
+    "Id",
+    "String",
+    "Integer",
+    "Boolean",
+    "List",
+    "Map",
+    "Set",
+    "SObject"
+  ],
+  "functions": [
+    "System.debug()",
+    "Database.insert()",
+    "Database.query()",
+    "Test.startTest()",
+    "Test.stopTest()"
+  ],
+  "snippets": [
+    "public ",
+    "private ",
+    "global ",
+    "class ",
+    "trigger "
+  ]
+}

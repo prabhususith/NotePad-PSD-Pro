@@ -43,5 +43,22 @@
     "fn ",
     "pub ",
     "struct "
+  ],
+  "functions": [
+    "const",
+    "var",
+    "fn",
+    "pub",
+    "struct",
+    "enum",
+    "union",
+    "if",
+    "else",
+    "while",
+    "for",
+    "switch",
+    "return",
+    "try",
+    "catch"
   ]
 }

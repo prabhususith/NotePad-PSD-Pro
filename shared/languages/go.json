@@ -49,5 +49,31 @@
     "func ",
     "type ",
     "struct "
+  ],
+  "functions": [
+    "fmt.Println()",
+    "fmt.Printf()",
+    "fmt.Sprintf()",
+    "fmt.Errorf()",
+    "errors.New()",
+    "errors.Is()",
+    "make()",
+    "len()",
+    "cap()",
+    "append()",
+    "copy()",
+    "delete()",
+    "close()",
+    "panic()",
+    "recover()",
+    "json.Marshal()",
+    "json.Unmarshal()",
+    "http.HandleFunc()",
+    "http.ListenAndServe()",
+    "context.Background()",
+    "context.WithTimeout()",
+    "sync.WaitGroup",
+    "strings.Split()",
+    "strings.Join()"
   ]
 }

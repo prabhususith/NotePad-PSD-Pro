@@ -40,5 +40,20 @@
     "package ",
     "body ",
     "procedure "
+  ],
+  "functions": [
+    "with",
+    "use",
+    "package",
+    "body",
+    "procedure",
+    "function",
+    "is",
+    "begin",
+    "end",
+    "if",
+    "then",
+    "else",
+    "loop"
   ]
 }

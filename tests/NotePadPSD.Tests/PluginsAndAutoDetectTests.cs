@@ -1,3 +1,5 @@
+using System.IO;
+using NotePadPSD.Editor;
 using NotePadPSD.Plugins;
 using NotePadPSD.Syntax;
 using Xunit;
@@ -47,5 +49,31 @@ public class PluginsAndAutoDetectTests
         Assert.Contains("print", LanguageAutoDetector.GetPredefinedFunctions("python"));
         Assert.Equal("Source Code", LanguageAutoDetector.GetDocumentType("csharp", "Program.cs"));
         Assert.Equal("Configuration / Data", LanguageAutoDetector.GetDocumentType("json", "config.json"));
+    }
+
+    [Fact]
+    public async Task SyntaxRegistry_Loads100PlusLanguages_AndIntelliSenseHtml5Css3()
+    {
+        string langsRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "shared", "languages"));
+        var reg = new SyntaxRegistry();
+        var langs = await reg.LoadLanguagesAsync(langsRoot);
+        Assert.True(langs.Count >= 100, $"Expected >= 100 languages, found {langs.Count}");
+
+        var html = reg.GetById("html");
+        Assert.NotNull(html);
+        Assert.Contains("<section>", html!.Functions);
+        Assert.Equal("</div>", IntelliSenseHelper.TryGetHtmlAutoCloseTag("<div class=\"box\">"));
+        Assert.Null(IntelliSenseHelper.TryGetHtmlAutoCloseTag("<br>"));
+        Assert.Null(IntelliSenseHelper.TryGetHtmlAutoCloseTag("<img src=\"a.png\">"));
+        Assert.Null(IntelliSenseHelper.TryGetHtmlAutoCloseTag("<input type=\"text\"/>"));
+
+        var css = reg.GetById("css");
+        Assert.NotNull(css);
+        var cssCompletions = IntelliSenseHelper.BuildCompletionList(css, string.Empty, "grid");
+        Assert.Contains(cssCompletions, c => c.Contains("grid-template-columns"));
+
+        var cs = reg.GetById("csharp");
+        var memberCompletions = IntelliSenseHelper.BuildCompletionList(cs, string.Empty, "Write", "Console");
+        Assert.Contains("WriteLine()", memberCompletions);
     }
 }

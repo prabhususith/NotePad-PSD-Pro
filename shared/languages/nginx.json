@@ -30,5 +30,16 @@
     "location ",
     "listen ",
     "server_name "
+  ],
+  "functions": [
+    "http",
+    "server",
+    "location",
+    "listen",
+    "server_name",
+    "root",
+    "index",
+    "proxy_pass",
+    "upstream"
   ]
 }

@@ -35,5 +35,21 @@
     "input ",
     "output ",
     "inout "
+  ],
+  "functions": [
+    "module",
+    "endmodule",
+    "input",
+    "output",
+    "inout",
+    "wire",
+    "reg",
+    "logic",
+    "always",
+    "begin",
+    "end",
+    "if",
+    "else",
+    "assign"
   ]
 }

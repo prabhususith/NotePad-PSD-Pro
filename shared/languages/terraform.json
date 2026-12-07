@@ -36,5 +36,15 @@
     "module ",
     "variable ",
     "output "
+  ],
+  "functions": [
+    "resource",
+    "data",
+    "module",
+    "variable",
+    "output",
+    "locals",
+    "provider",
+    "terraform"
   ]
 }

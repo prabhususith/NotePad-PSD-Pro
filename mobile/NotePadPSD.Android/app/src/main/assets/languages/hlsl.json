@@ -1,0 +1,47 @@
+{
+  "id": "hlsl",
+  "name": "HLSL Shader",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".hlsl",
+    ".fx"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "cbuffer",
+    "struct",
+    "return",
+    "if",
+    "else",
+    "for"
+  ],
+  "typeKeywords": [
+    "float2",
+    "float3",
+    "float4",
+    "float4x4",
+    "Texture2D",
+    "SamplerState"
+  ],
+  "functions": [
+    "Sample()",
+    "normalize()",
+    "dot()",
+    "cross()",
+    "lerp()",
+    "saturate()",
+    "mul()"
+  ],
+  "snippets": [
+    "cbuffer ",
+    "struct ",
+    "return ",
+    "if ",
+    "else "
+  ]
+}

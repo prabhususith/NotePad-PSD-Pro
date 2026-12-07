@@ -34,5 +34,16 @@
     "GLOBAL ",
     "EXTERN ",
     "mov "
+  ],
+  "functions": [
+    "BITS",
+    "SECTION",
+    "GLOBAL",
+    "EXTERN",
+    "mov",
+    "lea",
+    "call",
+    "ret",
+    "syscall"
   ]
 }

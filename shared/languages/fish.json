@@ -1,0 +1,41 @@
+{
+  "id": "fish",
+  "name": "Fish Shell",
+  "scintillaLexer": "bash",
+  "extensions": [
+    ".fish"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "function",
+    "end",
+    "set",
+    "if",
+    "else",
+    "for",
+    "in",
+    "switch",
+    "case"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "echo",
+    "set -gx",
+    "string match",
+    "math",
+    "status",
+    "abbr"
+  ],
+  "snippets": [
+    "function ",
+    "end ",
+    "set ",
+    "if ",
+    "else "
+  ]
+}

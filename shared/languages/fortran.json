@@ -41,5 +41,22 @@
     "function ",
     "module ",
     "use "
+  ],
+  "functions": [
+    "program",
+    "subroutine",
+    "function",
+    "module",
+    "use",
+    "implicit",
+    "none",
+    "integer",
+    "real",
+    "logical",
+    "character",
+    "if",
+    "then",
+    "else",
+    "endif"
   ]
 }

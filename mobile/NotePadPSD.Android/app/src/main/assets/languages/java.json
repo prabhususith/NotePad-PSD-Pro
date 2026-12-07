@@ -58,5 +58,26 @@
     "class ",
     "interface ",
     "enum "
+  ],
+  "functions": [
+    "System.out.println()",
+    "System.err.println()",
+    "String.format()",
+    "String.valueOf()",
+    "String.join()",
+    "Objects.requireNonNull()",
+    "Collections.sort()",
+    "Arrays.asList()",
+    "List.of()",
+    "Map.of()",
+    "Set.of()",
+    "Optional.ofNullable()",
+    "Files.readString()",
+    "Files.writeString()",
+    "Paths.get()",
+    "Stream.of()",
+    "collect(Collectors.toList())",
+    "CompletableFuture.supplyAsync()",
+    "Math.max()"
   ]
 }

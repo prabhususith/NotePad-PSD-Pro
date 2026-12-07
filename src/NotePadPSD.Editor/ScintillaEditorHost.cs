@@ -499,52 +499,42 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         var wordStart = _scintilla.WordStartPosition(pos, true);
         var prefix = _scintilla.GetTextRange(wordStart, pos - wordStart);
 
-        var candidates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if (_currentLanguage is not null)
+        // Detect qualifier before '.' or '::' (e.g. "Console." or "document.")
+        string? qualifier = null;
+        if (wordStart >= 2)
         {
-            foreach (var kw in _currentLanguage.Keywords) candidates.Add(kw);
-            foreach (var tk in _currentLanguage.TypeKeywords) candidates.Add(tk);
-            foreach (var sn in _currentLanguage.Snippets)
+            string beforeWord = _scintilla.GetTextRange(Math.Max(0, wordStart - 40), Math.Min(40, wordStart));
+            if (beforeWord.EndsWith(".", StringComparison.Ordinal) || beforeWord.EndsWith("::", StringComparison.Ordinal))
             {
-                string trimmed = sn.Trim();
-                if (!string.IsNullOrEmpty(trimmed)) candidates.Add(trimmed);
+                int sepLen = beforeWord.EndsWith("::", StringComparison.Ordinal) ? 2 : 1;
+                string head = beforeWord[..^sepLen];
+                var m = Regex.Match(head, @"([A-Za-z_][A-Za-z0-9_]*)$");
+                if (m.Success)
+                {
+                    qualifier = m.Groups[1].Value;
+                }
             }
-            foreach (var fn in LanguageAutoDetector.GetPredefinedFunctions(_currentLanguage.Id))
+            else if (beforeWord.EndsWith("<", StringComparison.Ordinal))
             {
-                candidates.Add(fn);
+                prefix = "<" + prefix;
             }
         }
 
+        var items = IntelliSenseHelper.BuildCompletionList(_currentLanguage, _scintilla.Text, prefix, qualifier);
         if (extraWords is not null)
         {
-            foreach (var w in extraWords)
-            {
-                if (!string.IsNullOrWhiteSpace(w))
-                {
-                    candidates.Add(w);
-                }
-            }
+            var merged = extraWords.Where(w => !string.IsNullOrWhiteSpace(w))
+                .Concat(items)
+                .Distinct(StringComparer.Ordinal)
+                .Take(80)
+                .ToList();
+            items = merged;
         }
 
-        if (_scintilla.TextLength < 512_000)
+        if (items.Count > 0)
         {
-            foreach (Match m in Regex.Matches(_scintilla.Text, @"\b[A-Za-z_][A-Za-z0-9_]{2,}\b"))
-            {
-                if (m.Index != wordStart)
-                {
-                    candidates.Add(m.Value);
-                }
-            }
-        }
-
-        var filtered = candidates
-            .Where(c => string.IsNullOrEmpty(prefix) || c.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
-            .OrderBy(c => c, StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        if (filtered.Count > 0)
-        {
-            _scintilla.AutoCShow(prefix.Length, string.Join(" ", filtered));
+            int lenEntered = prefix.StartsWith('<') ? prefix.Length - 1 : prefix.Length;
+            _scintilla.AutoCShow(Math.Max(0, lenEntered), string.Join("\n", items));
         }
     }
 
@@ -689,6 +679,11 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         _scintilla.TabWidth = 4;
         _scintilla.UseTabs = false;
         _scintilla.IndentationGuides = IndentView.LookBoth;
+        _scintilla.AutoCSeparator = '\n';
+        _scintilla.AutoCIgnoreCase = true;
+        _scintilla.AutoCMaxHeight = 12;
+        _scintilla.AutoCMaxWidth = 65;
+        _scintilla.AutoCDropRestOfWord = true;
 
         // Multi-cursor
         _scintilla.MultipleSelection = true;
@@ -770,11 +765,44 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         _scintilla.CharAdded += (_, e) =>
         {
             char ch = (char)e.Char;
-            if ((char.IsLetterOrDigit(ch) || ch == '_' || ch == '.') && !_scintilla.AutoCActive)
+            int pos = _scintilla.CurrentPosition;
+
+            // HTML5 / XML / JSX / Vue / Svelte / PHP tag auto-close on '>'
+            if (ch == '>' && IntelliSenseHelper.IsMarkupLanguage(_currentLanguage?.Id))
             {
-                int pos = _scintilla.CurrentPosition;
+                int lookback = Math.Min(256, pos);
+                string before = _scintilla.GetTextRange(pos - lookback, lookback);
+                string? closeTag = IntelliSenseHelper.TryGetHtmlAutoCloseTag(before);
+                if (closeTag is not null)
+                {
+                    _scintilla.InsertText(pos, closeTag);
+                    _scintilla.GotoPosition(pos);
+                    return;
+                }
+            }
+
+            // Auto-pair brackets and double quotes like VS Code
+            char? closing = ch switch
+            {
+                '(' => ')',
+                '{' => '}',
+                '[' => ']',
+                '"' => '"',
+                _ => null
+            };
+            if (closing.HasValue && _currentLanguage is not null && !string.Equals(_currentLanguage.Id, "plaintext", StringComparison.OrdinalIgnoreCase))
+            {
+                _scintilla.InsertText(pos, closing.Value.ToString());
+                _scintilla.GotoPosition(pos);
+            }
+
+            // VS Code-style auto-complete trigger
+            bool isCssOrHtml = _currentLanguage?.Id is "html" or "css" or "scss" or "less" or "vue" or "svelte";
+            if ((char.IsLetterOrDigit(ch) || ch == '_' || ch == '.' || ch == '<' || ch == '-' || ch == ':') && !_scintilla.AutoCActive)
+            {
                 int wordStart = _scintilla.WordStartPosition(pos, true);
-                if (pos - wordStart >= 2 || ch == '.')
+                int typedLen = pos - wordStart;
+                if (ch == '.' || ch == '<' || (isCssOrHtml && typedLen >= 1) || typedLen >= 2)
                 {
                     TriggerAutoComplete();
                 }

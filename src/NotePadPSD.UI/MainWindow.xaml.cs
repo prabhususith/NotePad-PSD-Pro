@@ -672,6 +672,10 @@ public partial class MainWindow : Window
         LanguageMenu.Items.Clear();
         var langs = _syntaxRegistry.Languages.OrderBy(l => l.Name, StringComparer.OrdinalIgnoreCase).ToList();
 
+        var pickerItem = new MenuItem { Header = $"_Select Programming Language ({langs.Count + 1} Languages)..." };
+        pickerItem.Click += StatusLanguageButton_Click;
+        LanguageMenu.Items.Add(pickerItem);
+
         var plainItem = new MenuItem { Header = "Plain Text", Tag = "plaintext" };
         plainItem.Click += (_, _) => ApplyLanguageToActiveTab("plaintext", "Plain Text", null);
         LanguageMenu.Items.Add(plainItem);
@@ -787,35 +791,26 @@ public partial class MainWindow : Window
 
     private void StatusLanguageButton_Click(object sender, RoutedEventArgs e)
     {
-        var menu = new ContextMenu();
-        var autoItem = new MenuItem { Header = "Auto-Detect While Typing", IsCheckable = true, IsChecked = _autoDetectLanguageEnabled };
-        autoItem.Click += (_, _) =>
+        string currentId = GetActiveTab()?.LanguageId ?? "plaintext";
+        var dlg = new LanguagePickerDialog(_syntaxRegistry.Languages, currentId, _autoDetectLanguageEnabled)
         {
-            _autoDetectLanguageEnabled = autoItem.IsChecked;
-            if (_autoDetectLanguageEnabled) TryAutoDetectActiveLanguage();
-            UpdateStatusBar();
+            Owner = this
         };
-        menu.Items.Add(autoItem);
-
-        var plain = new MenuItem { Header = "Plain Text" };
-        plain.Click += (_, _) => ApplyLanguageToActiveTab("plaintext", "Plain Text", null);
-        menu.Items.Add(plain);
-        menu.Items.Add(new Separator());
-
-        var langs = _syntaxRegistry.Languages.OrderBy(l => l.Name, StringComparer.OrdinalIgnoreCase).ToList();
-        foreach (var grp in langs.GroupBy(l => char.ToUpperInvariant(l.Name.FirstOrDefault('#'))).OrderBy(g => g.Key))
+        if (dlg.ShowDialog() == true)
         {
-            var grpItem = new MenuItem { Header = grp.Key.ToString() };
-            foreach (var lang in grp)
+            _autoDetectLanguageEnabled = dlg.AutoDetectEnabled;
+            if (dlg.SelectedLanguage is { } picked)
             {
-                var item = new MenuItem { Header = lang.Name };
-                item.Click += (_, _) => ApplyLanguageToActiveTab(lang.Id, lang.Name, lang);
-                grpItem.Items.Add(item);
+                ApplyLanguageToActiveTab(picked.Id, picked.Name, picked.Definition);
+                StatusMessageText.Text = $"Language set to {picked.Name}";
             }
-            menu.Items.Add(grpItem);
+            UpdateStatusBar();
         }
-        menu.PlacementTarget = StatusLanguageButton;
-        menu.IsOpen = true;
+        else
+        {
+            _autoDetectLanguageEnabled = dlg.AutoDetectEnabled;
+            UpdateStatusBar();
+        }
     }
 
     private void StatusDocTypeButton_Click(object sender, RoutedEventArgs e)

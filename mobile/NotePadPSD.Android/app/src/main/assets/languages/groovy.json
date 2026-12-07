@@ -41,5 +41,21 @@
     "interface ",
     "import ",
     "package "
+  ],
+  "functions": [
+    "def",
+    "class",
+    "interface",
+    "import",
+    "package",
+    "return",
+    "if",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "try",
+    "catch"
   ]
 }

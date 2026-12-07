@@ -26,5 +26,12 @@
     "fail ",
     "true ",
     "cut "
+  ],
+  "functions": [
+    "is",
+    "not",
+    "fail",
+    "true",
+    "cut"
   ]
 }

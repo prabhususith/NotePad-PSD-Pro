@@ -40,5 +40,22 @@
     "defp ",
     "do ",
     "end "
+  ],
+  "functions": [
+    "defmodule",
+    "def",
+    "defp",
+    "do",
+    "end",
+    "if",
+    "else",
+    "unless",
+    "case",
+    "cond",
+    "with",
+    "fn",
+    "alias",
+    "import",
+    "use"
   ]
 }

@@ -38,5 +38,18 @@
     "import ",
     "message ",
     "service "
+  ],
+  "functions": [
+    "syntax",
+    "package",
+    "import",
+    "message",
+    "service",
+    "rpc",
+    "returns",
+    "enum",
+    "repeated",
+    "optional",
+    "oneof"
   ]
 }

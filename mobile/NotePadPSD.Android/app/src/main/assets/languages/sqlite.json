@@ -1,0 +1,69 @@
+{
+  "id": "sqlite",
+  "name": "SQLite SQL",
+  "scintillaLexer": "sql",
+  "extensions": [
+    ".sqlite.sql"
+  ],
+  "lineComment": "--",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "SELECT",
+    "PRAGMA",
+    "VACUUM",
+    "AUTOINCREMENT",
+    "WITHOUT ROWID"
+  ],
+  "typeKeywords": [
+    "INTEGER",
+    "TEXT",
+    "REAL",
+    "BLOB"
+  ],
+  "functions": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "INNER JOIN",
+    "LEFT JOIN",
+    "RIGHT JOIN",
+    "FULL OUTER JOIN",
+    "GROUP BY",
+    "HAVING",
+    "ORDER BY",
+    "LIMIT",
+    "OFFSET",
+    "COUNT(*)",
+    "SUM()",
+    "AVG()",
+    "MIN()",
+    "MAX()",
+    "COALESCE()",
+    "NULLIF()",
+    "CAST()",
+    "CONVERT()",
+    "ROW_NUMBER() OVER()",
+    "RANK() OVER()",
+    "LOWER()",
+    "UPPER()",
+    "TRIM()",
+    "SUBSTRING()",
+    "CURRENT_TIMESTAMP",
+    "CASE WHEN THEN ELSE END",
+    "IFNULL()",
+    "TYPEOF()",
+    "JSON_EXTRACT()",
+    "LAST_INSERT_ROWID()"
+  ],
+  "snippets": [
+    "SELECT ",
+    "PRAGMA ",
+    "VACUUM ",
+    "AUTOINCREMENT ",
+    "WITHOUT ROWID "
+  ]
+}

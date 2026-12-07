@@ -26,5 +26,12 @@
     "each ",
     "with ",
     "unless "
+  ],
+  "functions": [
+    "if",
+    "else",
+    "each",
+    "with",
+    "unless"
   ]
 }

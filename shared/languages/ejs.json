@@ -23,5 +23,11 @@
     "else ",
     "for ",
     "include "
+  ],
+  "functions": [
+    "if",
+    "else",
+    "for",
+    "include"
   ]
 }

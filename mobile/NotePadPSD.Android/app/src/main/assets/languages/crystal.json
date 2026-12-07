@@ -37,5 +37,18 @@
     "class ",
     "struct ",
     "module "
+  ],
+  "functions": [
+    "def",
+    "end",
+    "class",
+    "struct",
+    "module",
+    "if",
+    "else",
+    "unless",
+    "while",
+    "return",
+    "require"
   ]
 }

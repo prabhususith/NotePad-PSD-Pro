@@ -1,0 +1,31 @@
+{
+  "id": "rst",
+  "name": "reStructuredText",
+  "scintillaLexer": "markdown",
+  "extensions": [
+    ".rst"
+  ],
+  "lineComment": "..",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    ".. code-block::",
+    ".. note::",
+    ".. warning::",
+    ".. toctree::"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    ".. code-block:: python",
+    ".. image::"
+  ],
+  "snippets": [
+    ".. code-block:: ",
+    ".. note:: ",
+    ".. warning:: ",
+    ".. toctree:: "
+  ]
+}

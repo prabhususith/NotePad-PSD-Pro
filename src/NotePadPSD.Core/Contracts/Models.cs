@@ -162,6 +162,7 @@ public class LanguageDefinition
     public string FunctionRegex { get; set; } = string.Empty;
     public List<string> Keywords { get; set; } = new();
     public List<string> TypeKeywords { get; set; } = new();
+    public List<string> Functions { get; set; } = new();
     public List<string> Snippets { get; set; } = new();
 }
 

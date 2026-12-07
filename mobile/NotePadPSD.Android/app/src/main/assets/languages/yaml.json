@@ -26,5 +26,12 @@
     "null ",
     "yes ",
     "no "
+  ],
+  "functions": [
+    "true",
+    "false",
+    "null",
+    "yes",
+    "no"
   ]
 }

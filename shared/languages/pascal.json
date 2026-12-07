@@ -42,5 +42,22 @@
     "uses ",
     "var ",
     "const "
+  ],
+  "functions": [
+    "program",
+    "unit",
+    "uses",
+    "var",
+    "const",
+    "type",
+    "begin",
+    "end",
+    "procedure",
+    "function",
+    "if",
+    "then",
+    "else",
+    "for",
+    "while"
   ]
 }

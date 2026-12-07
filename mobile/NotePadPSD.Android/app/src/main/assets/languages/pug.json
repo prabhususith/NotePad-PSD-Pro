@@ -32,5 +32,18 @@
     "head ",
     "body ",
     "block "
+  ],
+  "functions": [
+    "doctype",
+    "html",
+    "head",
+    "body",
+    "block",
+    "extends",
+    "include",
+    "mixin",
+    "each",
+    "if",
+    "else"
   ]
 }

@@ -36,5 +36,15 @@
     "rect ",
     "circle ",
     "line "
+  ],
+  "functions": [
+    "svg",
+    "path",
+    "rect",
+    "circle",
+    "line",
+    "polygon",
+    "g",
+    "defs"
   ]
 }

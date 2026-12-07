@@ -15,5 +15,6 @@
   "functionRegex": "^(#{1,6}\\s+.+)$",
   "keywords": [],
   "typeKeywords": [],
-  "snippets": []
+  "snippets": [],
+  "functions": []
 }

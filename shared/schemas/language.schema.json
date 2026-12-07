@@ -16,6 +16,7 @@
     "functionRegex": { "type": "string" },
     "keywords": { "type": "array", "items": { "type": "string" } },
     "typeKeywords": { "type": "array", "items": { "type": "string" } },
+    "functions": { "type": "array", "items": { "type": "string" } },
     "snippets": { "type": "array", "items": { "type": "string" } }
   }
 }

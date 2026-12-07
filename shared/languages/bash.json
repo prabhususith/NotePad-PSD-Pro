@@ -43,5 +43,23 @@
     "elif ",
     "else ",
     "fi "
+  ],
+  "functions": [
+    "echo",
+    "printf",
+    "read -r",
+    "grep -rn",
+    "awk",
+    "sed -i",
+    "find . -name",
+    "xargs",
+    "curl -sL",
+    "jq '.'",
+    "mkdir -p",
+    "chmod +x",
+    "export",
+    "source",
+    "trap",
+    "set -euo pipefail"
   ]
 }

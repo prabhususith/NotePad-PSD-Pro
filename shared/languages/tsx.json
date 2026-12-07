@@ -37,5 +37,18 @@
     "function ",
     "const ",
     "let "
+  ],
+  "functions": [
+    "interface",
+    "type",
+    "function",
+    "const",
+    "let",
+    "return",
+    "if",
+    "else",
+    "import",
+    "export",
+    "default"
   ]
 }

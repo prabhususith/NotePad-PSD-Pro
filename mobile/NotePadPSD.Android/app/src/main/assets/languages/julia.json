@@ -40,5 +40,21 @@
     "struct ",
     "mutable ",
     "module "
+  ],
+  "functions": [
+    "function",
+    "end",
+    "struct",
+    "mutable",
+    "module",
+    "using",
+    "import",
+    "if",
+    "elseif",
+    "else",
+    "for",
+    "while",
+    "return",
+    "const"
   ]
 }

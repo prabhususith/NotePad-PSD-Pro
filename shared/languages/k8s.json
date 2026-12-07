@@ -1,0 +1,46 @@
+{
+  "id": "k8s",
+  "name": "Kubernetes YAML",
+  "scintillaLexer": "yaml",
+  "extensions": [
+    ".k8s.yaml",
+    ".k8s.yml"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec",
+    "containers",
+    "replicas",
+    "selector",
+    "template"
+  ],
+  "typeKeywords": [
+    "Deployment",
+    "Service",
+    "Ingress",
+    "ConfigMap",
+    "Secret",
+    "Pod"
+  ],
+  "functions": [
+    "apiVersion: apps/v1",
+    "kind: Deployment",
+    "kind: Service",
+    "kubectl apply -f"
+  ],
+  "snippets": [
+    "apiVersion ",
+    "kind ",
+    "metadata ",
+    "spec ",
+    "containers "
+  ]
+}

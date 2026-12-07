@@ -37,5 +37,22 @@
     "our ",
     "local ",
     "use "
+  ],
+  "functions": [
+    "sub",
+    "my",
+    "our",
+    "local",
+    "use",
+    "require",
+    "package",
+    "if",
+    "elsif",
+    "else",
+    "unless",
+    "foreach",
+    "for",
+    "while",
+    "return"
   ]
 }

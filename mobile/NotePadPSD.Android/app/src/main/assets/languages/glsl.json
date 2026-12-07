@@ -1,0 +1,57 @@
+{
+  "id": "glsl",
+  "name": "GLSL Shader",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".glsl",
+    ".vert",
+    ".frag",
+    ".comp"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "uniform",
+    "in",
+    "out",
+    "layout",
+    "location",
+    "void",
+    "main",
+    "return",
+    "if",
+    "else",
+    "for"
+  ],
+  "typeKeywords": [
+    "vec2",
+    "vec3",
+    "vec4",
+    "mat3",
+    "mat4",
+    "float",
+    "int",
+    "sampler2D"
+  ],
+  "functions": [
+    "texture()",
+    "normalize()",
+    "dot()",
+    "cross()",
+    "mix()",
+    "clamp()",
+    "smoothstep()",
+    "length()"
+  ],
+  "snippets": [
+    "uniform ",
+    "in ",
+    "out ",
+    "layout ",
+    "location "
+  ]
+}

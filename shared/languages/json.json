@@ -22,5 +22,10 @@
     "true ",
     "false ",
     "null "
+  ],
+  "functions": [
+    "true",
+    "false",
+    "null"
   ]
 }

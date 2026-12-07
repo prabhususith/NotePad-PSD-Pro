@@ -31,5 +31,17 @@
     "add_executable ",
     "add_library ",
     "target_link_libraries "
+  ],
+  "functions": [
+    "cmake_minimum_required",
+    "project",
+    "add_executable",
+    "add_library",
+    "target_link_libraries",
+    "set",
+    "if",
+    "else",
+    "endif",
+    "foreach"
   ]
 }

@@ -46,5 +46,22 @@
     "where ",
     "let ",
     "in "
+  ],
+  "functions": [
+    "module",
+    "import",
+    "where",
+    "let",
+    "in",
+    "data",
+    "type",
+    "newtype",
+    "class",
+    "instance",
+    "deriving",
+    "if",
+    "then",
+    "else",
+    "case"
   ]
 }

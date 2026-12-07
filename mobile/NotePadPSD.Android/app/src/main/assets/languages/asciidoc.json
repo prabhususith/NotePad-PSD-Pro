@@ -1,0 +1,36 @@
+{
+  "id": "asciidoc",
+  "name": "AsciiDoc",
+  "scintillaLexer": "markdown",
+  "extensions": [
+    ".adoc",
+    ".asciidoc"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "////",
+  "blockCommentEnd": "////",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "= ",
+    "== ",
+    "=== ",
+    "[source]",
+    "ifdef::",
+    "endif::"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "include::[]",
+    "image::[]",
+    "link:[]"
+  ],
+  "snippets": [
+    "=  ",
+    "==  ",
+    "===  ",
+    "[source] ",
+    "ifdef:: "
+  ]
+}

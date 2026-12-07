@@ -48,5 +48,29 @@
     "use ",
     "class ",
     "interface "
+  ],
+  "functions": [
+    "echo",
+    "print_r()",
+    "var_dump()",
+    "strlen()",
+    "str_replace()",
+    "str_contains()",
+    "substr()",
+    "explode()",
+    "implode()",
+    "trim()",
+    "array_map()",
+    "array_filter()",
+    "array_merge()",
+    "array_keys()",
+    "json_encode()",
+    "json_decode()",
+    "isset()",
+    "empty()",
+    "count()",
+    "in_array()",
+    "preg_match()",
+    "header()"
   ]
 }

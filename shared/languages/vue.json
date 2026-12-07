@@ -1,0 +1,67 @@
+{
+  "id": "vue",
+  "name": "Vue.js SFC",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".vue"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "template",
+    "script",
+    "style",
+    "setup",
+    "ref",
+    "reactive",
+    "computed",
+    "watch",
+    "onMounted",
+    "defineProps",
+    "defineEmits"
+  ],
+  "typeKeywords": [
+    "Ref",
+    "ComputedRef"
+  ],
+  "functions": [
+    "<!DOCTYPE html>",
+    "<html>",
+    "<head>",
+    "<title>",
+    "<meta charset=\"UTF-8\">",
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+    "<link rel=\"stylesheet\" href=\"\">",
+    "<script src=\"\"></script>",
+    "<style>",
+    "<body>",
+    "<header>",
+    "<nav>",
+    "<main>",
+    "<section>",
+    "<article>",
+    "<aside>",
+    "<footer>",
+    "<h1>",
+    "<h2>",
+    "<h3>",
+    "defineProps()",
+    "defineEmits()",
+    "ref()",
+    "reactive()",
+    "computed()",
+    "watch()",
+    "onMounted()"
+  ],
+  "snippets": [
+    "template ",
+    "script ",
+    "style ",
+    "setup ",
+    "ref "
+  ]
+}

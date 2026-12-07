@@ -33,5 +33,14 @@
     "WHERE ",
     "LIMIT ",
     "AUTO_INCREMENT "
+  ],
+  "functions": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "LIMIT",
+    "AUTO_INCREMENT",
+    "ENGINE",
+    "CHARSET"
   ]
 }

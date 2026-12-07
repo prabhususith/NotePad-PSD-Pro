@@ -19,5 +19,9 @@
   "snippets": [
     "true ",
     "false "
+  ],
+  "functions": [
+    "true",
+    "false"
   ]
 }

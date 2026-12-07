@@ -1,0 +1,50 @@
+{
+  "id": "wgsl",
+  "name": "WGSL (WebGPU)",
+  "scintillaLexer": "rust",
+  "extensions": [
+    ".wgsl"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "fn",
+    "var",
+    "let",
+    "const",
+    "struct",
+    "@vertex",
+    "@fragment",
+    "@compute",
+    "@group",
+    "@binding"
+  ],
+  "typeKeywords": [
+    "f32",
+    "i32",
+    "u32",
+    "vec2",
+    "vec3",
+    "vec4",
+    "mat4x4"
+  ],
+  "functions": [
+    "normalize()",
+    "dot()",
+    "cross()",
+    "mix()",
+    "clamp()",
+    "textureSample()"
+  ],
+  "snippets": [
+    "fn ",
+    "var ",
+    "let ",
+    "const ",
+    "struct "
+  ]
+}

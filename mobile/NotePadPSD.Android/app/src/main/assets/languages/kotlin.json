@@ -50,5 +50,29 @@
     "fun ",
     "val ",
     "var "
+  ],
+  "functions": [
+    "println()",
+    "print()",
+    "listOf()",
+    "mutableListOf()",
+    "mapOf()",
+    "mutableMapOf()",
+    "setOf()",
+    "emptyList()",
+    "requireNotNull()",
+    "checkNotNull()",
+    "let {}",
+    "apply {}",
+    "also {}",
+    "run {}",
+    "with() {}",
+    "forEach {}",
+    "map {}",
+    "filter {}",
+    "firstOrNull()",
+    "launch {}",
+    "async {}",
+    "withContext() {}"
   ]
 }

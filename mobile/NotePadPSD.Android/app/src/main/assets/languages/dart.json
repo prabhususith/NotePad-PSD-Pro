@@ -49,5 +49,20 @@
     "class ",
     "extends ",
     "implements "
+  ],
+  "functions": [
+    "print()",
+    "Future.delayed()",
+    "Future.wait()",
+    "StreamBuilder()",
+    "StatefulWidget",
+    "StatelessWidget",
+    "setState(() {})",
+    "Scaffold()",
+    "AppBar()",
+    "Container()",
+    "Column()",
+    "Row()",
+    "Text()"
   ]
 }

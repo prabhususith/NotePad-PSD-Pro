@@ -33,5 +33,19 @@
     "PROGRAM-ID ",
     "DATA ",
     "WORKING-STORAGE "
+  ],
+  "functions": [
+    "IDENTIFICATION",
+    "DIVISION",
+    "PROGRAM-ID",
+    "DATA",
+    "WORKING-STORAGE",
+    "PROCEDURE",
+    "MOVE",
+    "ADD",
+    "PERFORM",
+    "DISPLAY",
+    "STOP",
+    "RUN"
   ]
 }

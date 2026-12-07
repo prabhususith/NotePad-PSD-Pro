@@ -31,5 +31,18 @@
     "if ",
     "elseif ",
     "else "
+  ],
+  "functions": [
+    "function",
+    "end",
+    "if",
+    "elseif",
+    "else",
+    "for",
+    "while",
+    "switch",
+    "case",
+    "return",
+    "break"
   ]
 }

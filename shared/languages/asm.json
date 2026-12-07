@@ -45,5 +45,21 @@
     "sub ",
     "mul ",
     "div "
+  ],
+  "functions": [
+    "mov",
+    "add",
+    "sub",
+    "mul",
+    "div",
+    "jmp",
+    "je",
+    "jne",
+    "call",
+    "ret",
+    "push",
+    "pop",
+    "section",
+    "global"
   ]
 }

@@ -32,5 +32,18 @@
     "if ",
     "else ",
     "for "
+  ],
+  "functions": [
+    "echo()",
+    "set",
+    "if",
+    "else",
+    "for",
+    "in",
+    "do",
+    "goto",
+    "call",
+    "exit",
+    "rem"
   ]
 }

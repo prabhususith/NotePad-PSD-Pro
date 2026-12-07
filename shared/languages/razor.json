@@ -29,5 +29,15 @@
     "inject ",
     "using ",
     "code "
+  ],
+  "functions": [
+    "page",
+    "model",
+    "inject",
+    "using",
+    "code",
+    "if",
+    "else",
+    "foreach"
   ]
 }

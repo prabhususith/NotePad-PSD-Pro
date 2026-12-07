@@ -46,5 +46,22 @@
     "contract ",
     "interface ",
     "library "
+  ],
+  "functions": [
+    "pragma",
+    "solidity",
+    "contract",
+    "interface",
+    "library",
+    "function",
+    "modifier",
+    "event",
+    "struct",
+    "enum",
+    "mapping",
+    "public",
+    "private",
+    "external",
+    "internal"
   ]
 }

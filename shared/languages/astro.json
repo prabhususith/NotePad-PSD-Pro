@@ -1,0 +1,54 @@
+{
+  "id": "astro",
+  "name": "Astro",
+  "scintillaLexer": "hypertext",
+  "extensions": [
+    ".astro"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "<!--",
+  "blockCommentEnd": "-->",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "Astro",
+    "props",
+    "slot",
+    "client:load",
+    "client:visible"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "<!DOCTYPE html>",
+    "<html>",
+    "<head>",
+    "<title>",
+    "<meta charset=\"UTF-8\">",
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+    "<link rel=\"stylesheet\" href=\"\">",
+    "<script src=\"\"></script>",
+    "<style>",
+    "<body>",
+    "<header>",
+    "<nav>",
+    "<main>",
+    "<section>",
+    "<article>",
+    "<aside>",
+    "<footer>",
+    "<h1>",
+    "<h2>",
+    "<h3>",
+    "Astro.props",
+    "Astro.glob()",
+    "Astro.redirect()"
+  ],
+  "snippets": [
+    "Astro ",
+    "props ",
+    "slot ",
+    "client:load ",
+    "client:visible "
+  ]
+}

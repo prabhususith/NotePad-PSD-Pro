@@ -1,0 +1,41 @@
+{
+  "id": "ansible",
+  "name": "Ansible YAML",
+  "scintillaLexer": "yaml",
+  "extensions": [
+    ".ansible.yml",
+    "playbook.yml"
+  ],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "hosts",
+    "tasks",
+    "vars",
+    "handlers",
+    "roles",
+    "become",
+    "when",
+    "loop",
+    "register"
+  ],
+  "typeKeywords": [],
+  "functions": [
+    "ansible.builtin.copy",
+    "ansible.builtin.shell",
+    "ansible.builtin.apt",
+    "ansible.builtin.service",
+    "debug:"
+  ],
+  "snippets": [
+    "hosts ",
+    "tasks ",
+    "vars ",
+    "handlers ",
+    "roles "
+  ]
+}

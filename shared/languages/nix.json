@@ -33,5 +33,16 @@
     "with ",
     "rec ",
     "inherit "
+  ],
+  "functions": [
+    "let",
+    "in",
+    "with",
+    "rec",
+    "inherit",
+    "if",
+    "then",
+    "else",
+    "import"
   ]
 }

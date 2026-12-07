@@ -38,5 +38,18 @@
     "def ",
     "fn ",
     "let "
+  ],
+  "functions": [
+    "ns",
+    "defn",
+    "def",
+    "fn",
+    "let",
+    "if",
+    "do",
+    "loop",
+    "recur",
+    "require",
+    "import"
   ]
 }

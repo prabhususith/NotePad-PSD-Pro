@@ -1,0 +1,44 @@
+{
+  "id": "cuda",
+  "name": "CUDA C++",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".cu",
+    ".cuh"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "__global__",
+    "__device__",
+    "__host__",
+    "__shared__",
+    "threadIdx",
+    "blockIdx",
+    "blockDim"
+  ],
+  "typeKeywords": [
+    "dim3",
+    "cudaError_t",
+    "float",
+    "int"
+  ],
+  "functions": [
+    "cudaMalloc()",
+    "cudaMemcpy()",
+    "cudaFree()",
+    "__syncthreads()",
+    "cudaDeviceSynchronize()"
+  ],
+  "snippets": [
+    "__global__ ",
+    "__device__ ",
+    "__host__ ",
+    "__shared__ ",
+    "threadIdx "
+  ]
+}

@@ -27,5 +27,14 @@
     "include ",
     "if ",
     "else "
+  ],
+  "functions": [
+    "block",
+    "extends",
+    "include",
+    "if",
+    "else",
+    "for",
+    "set"
   ]
 }

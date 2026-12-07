@@ -49,5 +49,20 @@
     "let ",
     "var ",
     "struct "
+  ],
+  "functions": [
+    "print()",
+    "debugPrint()",
+    "fatalError()",
+    "precondition()",
+    "assert()",
+    "DispatchQueue.main.async {}",
+    "JSONDecoder().decode()",
+    "JSONEncoder().encode()",
+    "URLSession.shared.dataTask()",
+    "map {}",
+    "compactMap {}",
+    "filter {}",
+    "reduce()"
   ]
 }

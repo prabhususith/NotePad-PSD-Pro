@@ -32,5 +32,18 @@
     "-import ",
     "-record ",
     "case "
+  ],
+  "functions": [
+    "-module",
+    "-export",
+    "-import",
+    "-record",
+    "case",
+    "of",
+    "end",
+    "if",
+    "receive",
+    "after",
+    "fun"
   ]
 }

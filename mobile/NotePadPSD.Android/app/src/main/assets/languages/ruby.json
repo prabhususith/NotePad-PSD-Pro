@@ -45,5 +45,22 @@
     "class ",
     "module ",
     "if "
+  ],
+  "functions": [
+    "puts",
+    "print",
+    "p",
+    "gets",
+    "each do |x|",
+    "map {}",
+    "select {}",
+    "reject {}",
+    "reduce()",
+    "attr_accessor",
+    "attr_reader",
+    "require",
+    "require_relative",
+    "File.read()",
+    "JSON.parse()"
   ]
 }

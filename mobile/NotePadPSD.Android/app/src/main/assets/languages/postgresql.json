@@ -35,5 +35,15 @@
     "WHERE ",
     "RETURNING ",
     "ILIKE "
+  ],
+  "functions": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "RETURNING",
+    "ILIKE",
+    "JSONB",
+    "LATERAL",
+    "WITH"
   ]
 }

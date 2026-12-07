@@ -40,5 +40,20 @@
     "Sub ",
     "Function ",
     "End "
+  ],
+  "functions": [
+    "Module",
+    "Class",
+    "Sub",
+    "Function",
+    "End",
+    "Dim",
+    "As",
+    "If",
+    "Then",
+    "Else",
+    "For",
+    "Next",
+    "Return"
   ]
 }

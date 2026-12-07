@@ -33,5 +33,19 @@
     "CMD ",
     "LABEL ",
     "EXPOSE "
+  ],
+  "functions": [
+    "FROM",
+    "RUN",
+    "CMD",
+    "LABEL",
+    "EXPOSE",
+    "ENV",
+    "ADD",
+    "COPY",
+    "ENTRYPOINT",
+    "VOLUME",
+    "WORKDIR",
+    "ARG"
   ]
 }

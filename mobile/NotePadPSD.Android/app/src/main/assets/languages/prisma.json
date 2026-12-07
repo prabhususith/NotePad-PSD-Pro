@@ -1,0 +1,48 @@
+{
+  "id": "prisma",
+  "name": "Prisma Schema",
+  "scintillaLexer": "cpp",
+  "extensions": [
+    ".prisma"
+  ],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "foldStart": "{",
+  "foldEnd": "}",
+  "functionRegex": "",
+  "keywords": [
+    "model",
+    "enum",
+    "datasource",
+    "generator",
+    "relation",
+    "id",
+    "unique",
+    "default",
+    "map"
+  ],
+  "typeKeywords": [
+    "String",
+    "Int",
+    "Float",
+    "Boolean",
+    "DateTime",
+    "Json"
+  ],
+  "functions": [
+    "@id",
+    "@default(autoincrement())",
+    "@default(uuid())",
+    "@default(now())",
+    "@updatedAt",
+    "@relation()"
+  ],
+  "snippets": [
+    "model ",
+    "enum ",
+    "datasource ",
+    "generator ",
+    "relation "
+  ]
+}

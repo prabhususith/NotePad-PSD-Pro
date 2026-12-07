@@ -58,5 +58,25 @@
     "enum ",
     "namespace ",
     "function "
+  ],
+  "functions": [
+    "console.log()",
+    "console.error()",
+    "document.querySelector()",
+    "fetch()",
+    "JSON.parse()",
+    "JSON.stringify()",
+    "Object.keys()",
+    "Object.entries()",
+    "Promise.all()",
+    "Array.from()",
+    "Partial<T>",
+    "Required<T>",
+    "Readonly<T>",
+    "Record<K, V>",
+    "Pick<T, K>",
+    "Omit<T, K>",
+    "ReturnType<T>",
+    "Parameters<T>"
   ]
 }

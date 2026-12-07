@@ -37,5 +37,17 @@
     "implementation ",
     "end ",
     "property "
+  ],
+  "functions": [
+    "import",
+    "interface",
+    "implementation",
+    "end",
+    "property",
+    "synthesize",
+    "if",
+    "else",
+    "for",
+    "return"
   ]
 }

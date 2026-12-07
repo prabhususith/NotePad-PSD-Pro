@@ -46,5 +46,25 @@
     "begin ",
     "process ",
     "end "
+  ],
+  "functions": [
+    "Write-Host",
+    "Write-Output",
+    "Write-Warning",
+    "Write-Error",
+    "Get-Content",
+    "Set-Content",
+    "Get-ChildItem",
+    "Select-String",
+    "Where-Object",
+    "ForEach-Object",
+    "Sort-Object",
+    "Measure-Object",
+    "Invoke-RestMethod",
+    "ConvertTo-Json",
+    "ConvertFrom-Json",
+    "Test-Path",
+    "New-Item",
+    "Join-Path"
   ]
 }

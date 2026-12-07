@@ -41,5 +41,22 @@
     "end ",
     "if ",
     "then "
+  ],
+  "functions": [
+    "function",
+    "local",
+    "end",
+    "if",
+    "then",
+    "elseif",
+    "else",
+    "for",
+    "in",
+    "do",
+    "while",
+    "repeat",
+    "until",
+    "return",
+    "and"
   ]
 }

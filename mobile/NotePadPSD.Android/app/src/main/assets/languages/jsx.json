@@ -35,5 +35,18 @@
     "let ",
     "return ",
     "if "
+  ],
+  "functions": [
+    "function",
+    "const",
+    "let",
+    "return",
+    "if",
+    "else",
+    "import",
+    "export",
+    "default",
+    "class",
+    "extends"
   ]
 }

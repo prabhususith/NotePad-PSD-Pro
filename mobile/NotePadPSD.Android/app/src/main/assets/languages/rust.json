@@ -56,5 +56,30 @@
     "mut ",
     "const ",
     "static "
+  ],
+  "functions": [
+    "println!()",
+    "eprintln!()",
+    "format!()",
+    "vec![]",
+    "panic!()",
+    "assert_eq!()",
+    "dbg!()",
+    "String::from()",
+    "String::new()",
+    "Vec::new()",
+    "HashMap::new()",
+    "BTreeMap::new()",
+    "Option::Some()",
+    "Option::None",
+    "Result::Ok()",
+    "Result::Err()",
+    "unwrap_or_default()",
+    "iter()",
+    "into_iter()",
+    "map()",
+    "filter()",
+    "collect()",
+    "std::fs::read_to_string()"
   ]
 }

@@ -28,5 +28,15 @@
     "let ",
     "if ",
     "cond "
+  ],
+  "functions": [
+    "define",
+    "lambda",
+    "let",
+    "if",
+    "cond",
+    "require",
+    "provide",
+    "struct"
   ]
 }

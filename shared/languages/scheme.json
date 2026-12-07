@@ -28,5 +28,14 @@
     "let ",
     "if ",
     "cond "
+  ],
+  "functions": [
+    "define",
+    "lambda",
+    "let",
+    "if",
+    "cond",
+    "begin",
+    "quote"
   ]
 }

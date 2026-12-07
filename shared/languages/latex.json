@@ -31,5 +31,16 @@
     "begin ",
     "end ",
     "section "
+  ],
+  "functions": [
+    "documentclass",
+    "usepackage",
+    "begin",
+    "end",
+    "section",
+    "subsection",
+    "caption",
+    "label",
+    "ref"
   ]
 }

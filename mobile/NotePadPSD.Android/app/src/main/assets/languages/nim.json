@@ -41,5 +41,21 @@
     "method ",
     "type ",
     "var "
+  ],
+  "functions": [
+    "proc",
+    "func",
+    "method",
+    "type",
+    "var",
+    "let",
+    "const",
+    "if",
+    "elif",
+    "else",
+    "for",
+    "while",
+    "return",
+    "import"
   ]
 }

@@ -28,5 +28,14 @@
     "Location ",
     "ServerName ",
     "DocumentRoot "
+  ],
+  "functions": [
+    "VirtualHost",
+    "Directory",
+    "Location",
+    "ServerName",
+    "DocumentRoot",
+    "RewriteEngine",
+    "RewriteRule"
   ]
 }
