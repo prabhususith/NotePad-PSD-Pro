@@ -125,4 +125,46 @@ public static class IntelliSenseHelper
         if (!string.IsNullOrWhiteSpace(value))
             set.Add(value);
     }
+
+    /// <summary>
+    /// Detects whether text predominantly uses tabs or 2/4-space indentation.
+    /// </summary>
+    public static (bool UseTabs, int IndentSize) DetectIndentation(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return (false, 4);
+
+        int tabLines = 0;
+        int twoSpaceLines = 0;
+        int fourSpaceLines = 0;
+        int inspected = 0;
+
+        foreach (string rawLine in text.Split('\n'))
+        {
+            if (inspected >= 250) break;
+            if (rawLine.Length == 0) continue;
+
+            if (rawLine[0] == '\t')
+            {
+                tabLines++;
+                inspected++;
+            }
+            else if (rawLine[0] == ' ')
+            {
+                int spaces = 0;
+                while (spaces < rawLine.Length && rawLine[spaces] == ' ')
+                    spaces++;
+                if (spaces == 2) twoSpaceLines++;
+                else if (spaces >= 4 && spaces % 4 == 0) fourSpaceLines++;
+                else if (spaces % 2 == 0) twoSpaceLines++;
+                inspected++;
+            }
+        }
+
+        if (tabLines > twoSpaceLines && tabLines > fourSpaceLines)
+            return (true, 4);
+        if (twoSpaceLines > fourSpaceLines)
+            return (false, 2);
+        return (false, 4);
+    }
 }

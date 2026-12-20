@@ -69,6 +69,25 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
 
     public string SelectedText => _scintilla.SelectedText;
 
+    public bool UseTabs
+    {
+        get => _scintilla.UseTabs;
+        set => _scintilla.UseTabs = value;
+    }
+
+    public int TabWidth
+    {
+        get => _scintilla.TabWidth;
+        set => _scintilla.TabWidth = Math.Clamp(value, 1, 16);
+    }
+
+    public void DetectAndApplyIndentation()
+    {
+        var (useTabs, size) = IntelliSenseHelper.DetectIndentation(_scintilla.Text);
+        _scintilla.UseTabs = useTabs;
+        _scintilla.TabWidth = size;
+    }
+
     public int CurrentLine => _scintilla.CurrentLine + 1;
 
     public int CurrentColumn => _scintilla.GetColumn(_scintilla.CurrentPosition) + 1;
@@ -779,6 +798,15 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
                     _scintilla.GotoPosition(pos);
                     return;
                 }
+            }
+
+            // Smart bracket/quote skip-over: if user types closing char matching next char, consume duplicate
+            if (ch is ')' or '}' or ']' or '"' && pos < _scintilla.TextLength && _scintilla.GetCharAt(pos) == ch)
+            {
+                // Remove the just-typed duplicate and advance past the existing closing char
+                _scintilla.DeleteRange(pos - 1, 1);
+                _scintilla.GotoPosition(pos);
+                return;
             }
 
             // Auto-pair brackets and double quotes like VS Code

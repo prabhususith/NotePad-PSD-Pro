@@ -225,6 +225,16 @@
                 <Separator />
             </MenuItem>
 
+            <MenuItem Header="Pro _Tools">
+                <MenuItem Header="_Regex &amp; JSONPath Lab..." InputGestureText="Ctrl+Alt+X" Click="Menu_RegexLab_Click" />
+                <MenuItem Header="_Developer Inspector (JWT / Time / Color / Base)..." Click="Menu_DevInspector_Click" />
+                <MenuItem Header="CSV / TSV _Table Viewer &amp; Converter..." Click="Menu_CsvViewer_Click" />
+                <MenuItem Header="Code _Snippets Library..." InputGestureText="Ctrl+Alt+Space" Click="Menu_Snippets_Click" />
+                <Separator />
+                <MenuItem Header="Integrated _Terminal" InputGestureText="Ctrl+`" Click="Menu_IntegratedTerminal_Click" />
+                <MenuItem Header="Auto-Detect _Indentation" Click="Menu_DetectIndent_Click" />
+            </MenuItem>
+
             <MenuItem x:Name="ThemesMenu" Header="_Themes">
                 <MenuItem Header="_Theme Browser (1,050+ Themes)..." InputGestureText="Ctrl+Shift+T" Click="Menu_ThemeBrowser_Click" />
                 <MenuItem Header="Custom Theme _Studio..." Click="Menu_ThemeStudio_Click" />
@@ -322,6 +332,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                     </Grid>
                 </ItemsPanelTemplate>
@@ -337,29 +348,34 @@
                 <TextBlock x:Name="StatusLengthText" Text="Length: 0  Lines: 1" />
             </StatusBarItem>
             <StatusBarItem Grid.Column="3" Margin="4,0">
+                <Button x:Name="StatusIndentButton" Style="{StaticResource StatusBtnStyle}" Click="StatusIndentButton_Click" ToolTip="Click to configure Indentation (Spaces / Tabs)">
+                    <TextBlock x:Name="StatusIndentText" Text="Spaces: 4" />
+                </Button>
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="4" Margin="4,0">
                 <Button x:Name="StatusEolButton" Style="{StaticResource StatusBtnStyle}" Click="StatusEolButton_Click" ToolTip="Click to convert EOL (CRLF / LF / CR)">
                     <TextBlock x:Name="StatusEolText" Text="CRLF" />
                 </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="4" Margin="4,0">
+            <StatusBarItem Grid.Column="5" Margin="4,0">
                 <Button x:Name="StatusEncodingButton" Style="{StaticResource StatusBtnStyle}" Click="StatusEncodingButton_Click" ToolTip="Click to select Encoding">
                     <TextBlock x:Name="StatusEncodingText" Text="UTF-8" />
                 </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="5" Margin="4,0">
+            <StatusBarItem Grid.Column="6" Margin="4,0">
                 <Button x:Name="StatusDocTypeButton" Style="{StaticResource StatusBtnStyle}" Click="StatusDocTypeButton_Click" ToolTip="Select Document / Text Type">
                     <TextBlock x:Name="StatusDocTypeText" Text="Plain Text" />
                 </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="6" Margin="4,0">
+            <StatusBarItem Grid.Column="7" Margin="4,0">
                 <Button x:Name="StatusLanguageButton" Style="{StaticResource StatusBtnStyle}" Click="StatusLanguageButton_Click" ToolTip="Select Programming Language (Auto-detect enabled)">
                     <TextBlock x:Name="StatusLanguageText" Text="Plain Text (Auto)" FontWeight="SemiBold" />
                 </Button>
             </StatusBarItem>
-            <StatusBarItem Grid.Column="7" Margin="6,0">
+            <StatusBarItem Grid.Column="8" Margin="6,0">
                 <TextBlock x:Name="StatusGitBranchText" Text="" />
             </StatusBarItem>
-            <StatusBarItem Grid.Column="8" Margin="6,0,0,0">
+            <StatusBarItem Grid.Column="9" Margin="6,0,0,0">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock x:Name="StatusThemeText" Text="Theme: Dark" Margin="0,0,10,0" VerticalAlignment="Center" />
                     <Border Background="#22000000" CornerRadius="2" Padding="5,1">
@@ -616,6 +632,25 @@
                         </TabItem>
                         <TabItem Header="Output">
                             <TextBox x:Name="OutputLogBox" IsReadOnly="True" FontFamily="Consolas" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+                        </TabItem>
+                        <TabItem Header="Terminal">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBox x:Name="TerminalOutputBox" Grid.Row="0" IsReadOnly="True" FontFamily="Consolas" FontSize="11.5" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+                                <Grid Grid.Row="1" Background="{DynamicResource BgPanel}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="PS&gt;" FontFamily="Consolas" FontWeight="Bold" Margin="8,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" />
+                                    <TextBox x:Name="TerminalInputBox" Grid.Column="1" FontFamily="Consolas" BorderThickness="0" KeyDown="TerminalInputBox_KeyDown" ToolTip="Type PowerShell command and press Enter (Up/Down for history)" />
+                                    <Button Grid.Column="2" Content="Clear" Padding="8,2" Margin="4,2" Click="TerminalClear_Click" />
+                                </Grid>
+                            </Grid>
                         </TabItem>
                     </TabControl>
                 </Grid>

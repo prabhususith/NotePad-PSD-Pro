@@ -219,5 +219,13 @@ public sealed class ShortcutRegistry
         Add("window.nextTab", "Window", "Next Tab", Key.Tab, ModifierKeys.Control);
         Add("window.prevTab", "Window", "Previous Tab", Key.Tab, ModifierKeys.Control | ModifierKeys.Shift);
         Add("window.shortcutMapper", "Window", "Shortcut Mapper", Key.K, ModifierKeys.Control | ModifierKeys.Alt);
+
+        // Pro Tools
+        Add("tools.regexLab", "Pro Tools", "Regex & JSONPath Lab", Key.X, ModifierKeys.Control | ModifierKeys.Alt);
+        Add("tools.devInspector", "Pro Tools", "Developer Inspector (JWT / Time / Color / Base)", Key.None);
+        Add("tools.csvViewer", "Pro Tools", "CSV / TSV Table Viewer & Converter", Key.None);
+        Add("tools.snippets", "Pro Tools", "Code Snippets Library", Key.Space, ModifierKeys.Control | ModifierKeys.Alt);
+        Add("tools.terminal", "Pro Tools", "Integrated Terminal", Key.Oem3, ModifierKeys.Control);
+        Add("tools.detectIndent", "Pro Tools", "Auto-Detect Indentation", Key.None);
     }
 }

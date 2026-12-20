@@ -22,6 +22,7 @@ using NotePadPSD.Core.Macros;
 using NotePadPSD.Core.Search;
 using NotePadPSD.Core.Text;
 using NotePadPSD.Editor;
+using NotePadPSD.Features;
 using NotePadPSD.Plugins;
 using NotePadPSD.Syntax;
 using NotePadPSD.UI.Dialogs;
@@ -58,6 +59,8 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<TabDocument> _secondaryTabs = new();
     private readonly ObservableCollection<string> _clipboardHistory = new();
     private readonly List<ThemeIndexEntry> _themeIndex = new();
+    private readonly List<string> _terminalHistory = new();
+    private int _terminalHistoryIndex = -1;
 
     private AppSettings _settings = new();
     private ThemeDefinition _activeTheme = new();
@@ -353,6 +356,7 @@ public partial class MainWindow : Window
 
         if (tab is not null)
         {
+            StatusIndentText.Text = $"{(editor.UseTabs ? "Tabs" : "Spaces")}: {editor.TabWidth}";
             StatusEolText.Text = tab.EolMode.ToString();
             StatusEncodingText.Text = tab.EncodingDisplayName;
             StatusDocTypeText.Text = _docTypeOverride ?? LanguageAutoDetector.GetDocumentType(tab.LanguageId, tab.FilePath);
@@ -540,6 +544,8 @@ public partial class MainWindow : Window
 
             AddRecentFile(fullPath);
             SelectTab(tab);
+            GetActiveEditor().DetectAndApplyIndentation();
+            UpdateStatusBar();
             SetStatus($"Opened {fullPath}");
         }
         catch (Exception ex)
@@ -1306,6 +1312,13 @@ public partial class MainWindow : Window
         _shortcutRegistry.RegisterHandler("window.nextTab", () => CycleTab(1));
         _shortcutRegistry.RegisterHandler("window.prevTab", () => CycleTab(-1));
         _shortcutRegistry.RegisterHandler("window.shortcutMapper", () => Menu_ShortcutMapper_Click(this, new RoutedEventArgs()));
+
+        _shortcutRegistry.RegisterHandler("tools.regexLab", () => Menu_RegexLab_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.devInspector", () => Menu_DevInspector_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.csvViewer", () => Menu_CsvViewer_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.snippets", () => Menu_Snippets_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.terminal", () => Menu_IntegratedTerminal_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.detectIndent", () => Menu_DetectIndent_Click(this, new RoutedEventArgs()));
     }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -2122,6 +2135,175 @@ public partial class MainWindow : Window
     {
         var dlg = new AboutDialog(_configResolver.IsPortable, _activeTheme.IsDark) { Owner = this };
         dlg.ShowDialog();
+    }
+
+    // --- Pro Tools & Integrated Terminal ---
+
+    private void Menu_RegexLab_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new RegexJsonPathDialog(() => GetActiveEditor().Text) { Owner = this };
+        dlg.Show();
+    }
+
+    private void Menu_DevInspector_Click(object sender, RoutedEventArgs e)
+    {
+        string seed = GetActiveEditor().SelectedText;
+        if (string.IsNullOrWhiteSpace(seed))
+            seed = GetActiveEditor().Text.Length <= 2048 ? GetActiveEditor().Text : string.Empty;
+        var dlg = new DevToolsDialog(seed) { Owner = this };
+        dlg.Show();
+    }
+
+    private void Menu_CsvViewer_Click(object sender, RoutedEventArgs e)
+    {
+        string text = GetActiveEditor().Text;
+        var dlg = new CsvTableDialog(text, (title, content, langId) =>
+        {
+            var tab = CreateNewTab(_activeViewIndex);
+            tab.Title = title;
+            tab.Content = content;
+            var langDef = _syntaxRegistry.GetById(langId);
+            if (langDef is not null)
+            {
+                tab.LanguageId = langDef.Id;
+                tab.LanguageDisplayName = langDef.Name;
+            }
+            SelectTab(tab);
+        })
+        {
+            Owner = this
+        };
+        dlg.Show();
+    }
+
+    private void Menu_Snippets_Click(object sender, RoutedEventArgs e)
+    {
+        string langId = GetActiveTab()?.LanguageId ?? "plaintext";
+        var dlg = new SnippetsDialog(langId) { Owner = this };
+        if (dlg.ShowDialog() == true && dlg.SelectedSnippet is { } snippet)
+        {
+            var editor = GetActiveEditor();
+            int pos = editor.CurrentOffset;
+            int lineIdx = editor.Scintilla.LineFromPosition(pos);
+            string lineText = editor.Scintilla.Lines[lineIdx].Text;
+            string indent = new string(lineText.TakeWhile(c => c == ' ' || c == '\t').ToArray());
+            string eol = GetActiveTab()?.EolMode == EolMode.LF ? "\n" : "\r\n";
+
+            var expanded = SnippetEngine.Expand(snippet, indent, eol);
+            editor.Scintilla.ReplaceSelection(expanded.ExpandedText);
+            editor.Scintilla.GotoPosition(pos + expanded.CaretOffset);
+            editor.Scintilla.Focus();
+        }
+    }
+
+    private void Menu_IntegratedTerminal_Click(object sender, RoutedEventArgs e)
+    {
+        ShowBottomPanel(2);
+        TerminalInputBox.Focus();
+    }
+
+    private void Menu_DetectIndent_Click(object sender, RoutedEventArgs e)
+    {
+        var editor = GetActiveEditor();
+        editor.DetectAndApplyIndentation();
+        UpdateStatusBar();
+        SetStatus($"Detected indentation: {(editor.UseTabs ? "Tabs" : "Spaces")} ({editor.TabWidth})");
+    }
+
+    private void StatusIndentButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        void AddOpt(string label, bool useTabs, int width)
+        {
+            var item = new MenuItem { Header = label };
+            item.Click += (_, _) =>
+            {
+                var editor = GetActiveEditor();
+                editor.UseTabs = useTabs;
+                editor.TabWidth = width;
+                UpdateStatusBar();
+            };
+            menu.Items.Add(item);
+        }
+        AddOpt("Spaces: 2", false, 2);
+        AddOpt("Spaces: 4", false, 4);
+        AddOpt("Tabs: 4", true, 4);
+        menu.Items.Add(new Separator());
+        var detectItem = new MenuItem { Header = "Auto-Detect from Document" };
+        detectItem.Click += Menu_DetectIndent_Click;
+        menu.Items.Add(detectItem);
+        menu.PlacementTarget = StatusIndentButton;
+        menu.IsOpen = true;
+    }
+
+    private void TerminalClear_Click(object sender, RoutedEventArgs e) => TerminalOutputBox.Clear();
+
+    private async void TerminalInputBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Up && _terminalHistory.Count > 0)
+        {
+            _terminalHistoryIndex = Math.Max(0, _terminalHistoryIndex - 1);
+            TerminalInputBox.Text = _terminalHistory[_terminalHistoryIndex];
+            TerminalInputBox.CaretIndex = TerminalInputBox.Text.Length;
+            e.Handled = true;
+            return;
+        }
+        if (e.Key == Key.Down && _terminalHistory.Count > 0)
+        {
+            _terminalHistoryIndex = Math.Min(_terminalHistory.Count, _terminalHistoryIndex + 1);
+            TerminalInputBox.Text = _terminalHistoryIndex < _terminalHistory.Count ? _terminalHistory[_terminalHistoryIndex] : string.Empty;
+            TerminalInputBox.CaretIndex = TerminalInputBox.Text.Length;
+            e.Handled = true;
+            return;
+        }
+        if (e.Key != Key.Enter)
+            return;
+
+        string cmd = TerminalInputBox.Text.Trim();
+        if (string.IsNullOrEmpty(cmd))
+            return;
+
+        _terminalHistory.Add(cmd);
+        _terminalHistoryIndex = _terminalHistory.Count;
+        TerminalInputBox.Clear();
+
+        string workDir = AppContext.BaseDirectory;
+        var activeFile = GetActiveTab()?.FilePath;
+        if (!string.IsNullOrWhiteSpace(activeFile))
+        {
+            workDir = Path.GetDirectoryName(activeFile) ?? workDir;
+        }
+
+        TerminalOutputBox.AppendText($"PS {workDir}> {cmd}\n");
+        TerminalOutputBox.ScrollToEnd();
+
+        try
+        {
+            string output = await Task.Run(() =>
+            {
+                var psi = new ProcessStartInfo("powershell.exe", $"-NoProfile -Command \"{cmd.Replace("\"", "\\\"")}\"")
+                {
+                    WorkingDirectory = workDir,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                using var proc = Process.Start(psi);
+                if (proc is null) return "Failed to start PowerShell.";
+                string stdout = proc.StandardOutput.ReadToEnd();
+                string stderr = proc.StandardError.ReadToEnd();
+                proc.WaitForExit(15000);
+                return stdout + (string.IsNullOrEmpty(stderr) ? string.Empty : "\n[STDERR]\n" + stderr);
+            });
+            TerminalOutputBox.AppendText(output + "\n");
+        }
+        catch (Exception ex)
+        {
+            TerminalOutputBox.AppendText($"Error: {ex.Message}\n");
+        }
+        TerminalOutputBox.ScrollToEnd();
+        e.Handled = true;
     }
 
     // --- Tab Strip & Context Menu Handlers ---
