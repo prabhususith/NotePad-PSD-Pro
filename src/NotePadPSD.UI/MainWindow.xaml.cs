@@ -522,6 +522,33 @@ public partial class MainWindow : Window
 
         try
         {
+            if (Path.GetExtension(fullPath).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
+            {
+                var pdfResult = await Task.Run(() => new PdfDocumentService().ExtractFromFile(fullPath));
+                var currentPdf = GetActiveTab();
+                bool reusePdf = currentPdf is not null && !currentPdf.IsDirty && string.IsNullOrEmpty(currentPdf.FilePath) && string.IsNullOrEmpty(currentPdf.Content);
+                var pdfTab = reusePdf ? currentPdf! : CreateNewTab(_activeViewIndex);
+
+                pdfTab.FilePath = fullPath;
+                pdfTab.Content = pdfResult.Success
+                    ? pdfResult.ExtractedText
+                    : $"Failed to extract PDF text: {pdfResult.ErrorMessage}";
+                pdfTab.Encoding = new UTF8Encoding(false);
+                pdfTab.EolMode = EolMode.LF;
+                pdfTab.IsReadOnly = true;
+                pdfTab.IsDirty = false;
+                pdfTab.LanguageId = "plaintext";
+                pdfTab.LanguageDisplayName = "PDF Text";
+
+                AddRecentFile(fullPath);
+                SelectTab(pdfTab);
+                UpdateStatusBar();
+                SetStatus(pdfResult.Success
+                    ? $"Extracted PDF ({pdfResult.PageCount} page(s)): {fullPath}"
+                    : $"PDF error: {pdfResult.ErrorMessage}");
+                return;
+            }
+
             var loaded = await _fileEngine.OpenFileAsync(fullPath);
             var lang = _syntaxRegistry.DetectByExtension(fullPath);
 
@@ -1319,6 +1346,11 @@ public partial class MainWindow : Window
         _shortcutRegistry.RegisterHandler("tools.snippets", () => Menu_Snippets_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.terminal", () => Menu_IntegratedTerminal_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.detectIndent", () => Menu_DetectIndent_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.restClient", () => Menu_RestClient_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.quickOpen", () => Menu_QuickOpen_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.goToSymbol", () => Menu_GoToSymbol_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("edit.selectNextOccurrence", () => Menu_SelectNextOccurrence_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("edit.selectAllOccurrences", () => Menu_SelectAllOccurrences_Click(this, new RoutedEventArgs()));
     }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -2208,6 +2240,128 @@ public partial class MainWindow : Window
         editor.DetectAndApplyIndentation();
         UpdateStatusBar();
         SetStatus($"Detected indentation: {(editor.UseTabs ? "Tabs" : "Spaces")} ({editor.TabWidth})");
+    }
+
+    private void Menu_SelectNextOccurrence_Click(object sender, RoutedEventArgs e)
+    {
+        int count = GetActiveEditor().SelectNextOccurrence();
+        if (count > 0) SetStatus($"Multi-cursor selections: {count}");
+    }
+
+    private void Menu_SelectAllOccurrences_Click(object sender, RoutedEventArgs e)
+    {
+        int count = GetActiveEditor().SelectAllOccurrences();
+        if (count > 0) SetStatus($"Selected all {count} occurrence(s)");
+    }
+
+    private void Menu_RestClient_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new RestClientDialog(
+            () => GetActiveEditor().Text,
+            (title, content, langId) =>
+            {
+                var tab = CreateNewTab(_activeViewIndex);
+                tab.Title = title;
+                tab.Content = content;
+                var langDef = _syntaxRegistry.GetById(langId);
+                if (langDef is not null)
+                {
+                    tab.LanguageId = langDef.Id;
+                    tab.LanguageDisplayName = langDef.Name;
+                }
+                SelectTab(tab);
+            })
+        {
+            Owner = this
+        };
+        dlg.Show();
+    }
+
+    private async void Menu_QuickOpen_Click(object sender, RoutedEventArgs e)
+    {
+        var entries = new List<QuickOpenEntry>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var tab in _allTabs.Where(t => !string.IsNullOrWhiteSpace(t.FilePath)))
+        {
+            if (seen.Add(tab.FilePath!))
+                entries.Add(new QuickOpenEntry(Path.GetFileName(tab.FilePath!), tab.FilePath!, tab.FilePath!));
+        }
+
+        string? rootDir = null;
+        if (WorkspaceTree.Items.Count > 0 && WorkspaceTree.Items[0] is TreeViewItem rootItem && rootItem.Tag is string wsPath && Directory.Exists(wsPath))
+        {
+            rootDir = wsPath;
+        }
+        if (string.IsNullOrWhiteSpace(rootDir))
+        {
+            var activeFile = GetActiveTab()?.FilePath;
+            if (!string.IsNullOrWhiteSpace(activeFile))
+                rootDir = Path.GetDirectoryName(activeFile);
+        }
+
+        if (!string.IsNullOrWhiteSpace(rootDir) && Directory.Exists(rootDir))
+        {
+            var fuzzy = new FuzzyWorkspaceSearch();
+            var files = await Task.Run(() => fuzzy.EnumerateWorkspaceFiles(rootDir, 4000));
+            foreach (var f in files)
+            {
+                if (seen.Add(f))
+                {
+                    string rel = Path.GetRelativePath(rootDir, f);
+                    entries.Add(new QuickOpenEntry(Path.GetFileName(f), rel, f));
+                }
+            }
+        }
+
+        foreach (var recent in _settings.RecentFiles)
+        {
+            if (File.Exists(recent) && seen.Add(recent))
+                entries.Add(new QuickOpenEntry(Path.GetFileName(recent), recent, recent));
+        }
+
+        var dlg = new QuickOpenDialog("Quick Open File (Ctrl+P)", entries) { Owner = this };
+        if (dlg.ShowDialog() == true && dlg.SelectedEntry is { } picked)
+        {
+            await OpenFilePathAsync(picked.Payload);
+        }
+    }
+
+    private void Menu_GoToSymbol_Click(object sender, RoutedEventArgs e)
+    {
+        var tab = GetActiveTab();
+        var editor = GetActiveEditor();
+        var lang = _syntaxRegistry.GetById(tab?.LanguageId ?? "plaintext");
+        var symbols = lang is not null && !string.IsNullOrWhiteSpace(lang.FunctionRegex)
+            ? _syntaxRegistry.ExtractFunctions(editor.Text, lang)
+            : ExtractFallbackSymbols(editor.Text);
+
+        var entries = symbols
+            .Select(s => new QuickOpenEntry(s.Name, $"Line {s.LineNumber}", s.Name, s.LineNumber))
+            .ToList();
+
+        var dlg = new QuickOpenDialog("Go to Symbol (Ctrl+Shift+G)", entries) { Owner = this };
+        if (dlg.ShowDialog() == true && dlg.SelectedEntry is { LineNumber: > 0 } picked)
+        {
+            editor.GoToLine(picked.LineNumber);
+            editor.Scintilla.Focus();
+        }
+    }
+
+    private static IReadOnlyList<(string Name, int LineNumber)> ExtractFallbackSymbols(string text)
+    {
+        var list = new List<(string Name, int LineNumber)>();
+        var lines = text.Replace("\r\n", "\n").Split('\n');
+        for (int i = 0; i < lines.Length && list.Count < 1000; i++)
+        {
+            var m = Regex.Match(lines[i], @"^\s*(?:#{1,6}\s+(.+)|(?:public|private|internal|protected|async|static|\s)*(?:class|interface|record|struct|enum|def|func|fn|function)\s+([A-Za-z_]\w*))");
+            if (m.Success)
+            {
+                string sym = !string.IsNullOrEmpty(m.Groups[1].Value) ? m.Groups[1].Value.Trim() : m.Groups[2].Value;
+                list.Add((sym, i + 1));
+            }
+        }
+        return list;
     }
 
     private void StatusIndentButton_Click(object sender, RoutedEventArgs e)

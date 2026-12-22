@@ -37,8 +37,18 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_goto_symbol"
+        android:title="Go to Symbol"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_tools"
         android:title="Tools &amp; Formatters"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_rest_client"
+        android:title="REST Client"
         app:showAsAction="never" />
 
     <item

@@ -109,4 +109,26 @@ public class ProFeaturesTests
         Assert.Equal((false, 4), IntelliSenseHelper.DetectIndentation("if (x)\n{\n    y();\n    z();\n}\n"));
         Assert.Equal((true, 4), IntelliSenseHelper.DetectIndentation("func main() {\n\tfmt.Println()\n\treturn\n}\n"));
     }
+
+    [Fact]
+    public void RestClientAndFuzzySearch_WorkCleanly()
+    {
+        var rest = new RestClientService();
+        const string httpSnippet = "POST https://api.example.com/v1/items\nAuthorization: Bearer abc\nContent-Type: application/json\n\n{\"name\":\"psd\"}";
+        var spec = rest.ParseHttpSnippet(httpSnippet);
+        Assert.Equal("POST", spec.Method);
+        Assert.Equal("https://api.example.com/v1/items", spec.Url);
+        Assert.Equal("Bearer abc", spec.Headers["Authorization"]);
+        Assert.Contains("\"name\":\"psd\"", spec.Body);
+
+        var items = new[] { "src/NotePadPSD.UI/MainWindow.xaml.cs", "src/NotePadPSD.Core/IO/FileEngine.cs", "README.md" };
+        var fuzzy = new FuzzyWorkspaceSearch();
+        var hits = fuzzy.Search("mwcs", items, x => x);
+        Assert.NotEmpty(hits);
+        Assert.Equal("src/NotePadPSD.UI/MainWindow.xaml.cs", hits[0].Item);
+
+        var pdfSvc = new PdfDocumentService();
+        var missingPdf = pdfSvc.ExtractFromFile("nonexistent_file_12345.pdf");
+        Assert.False(missingPdf.Success);
+    }
 }

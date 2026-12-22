@@ -23,6 +23,7 @@ import com.google.android.material.tabs.TabLayout
 import com.psdtechnologies.notepadpsd.core.BufferMode
 import com.psdtechnologies.notepadpsd.core.ChunkedFileBuffer
 import com.psdtechnologies.notepadpsd.core.EditorTheme
+import com.psdtechnologies.notepadpsd.core.PdfInspector
 import com.psdtechnologies.notepadpsd.core.ThemeAndSyntaxRepository
 import com.psdtechnologies.notepadpsd.databinding.ActivityMainBinding
 import com.psdtechnologies.notepadpsd.ui.AboutDialog
@@ -32,6 +33,8 @@ import com.psdtechnologies.notepadpsd.ui.FindReplaceSheet
 import com.psdtechnologies.notepadpsd.ui.HexViewerDialog
 import com.psdtechnologies.notepadpsd.ui.LanguageAndEncodingDialog
 import com.psdtechnologies.notepadpsd.ui.MarkdownPreviewDialog
+import com.psdtechnologies.notepadpsd.ui.RestClientSheet
+import com.psdtechnologies.notepadpsd.ui.SymbolOutlineDialog
 import com.psdtechnologies.notepadpsd.ui.TabManager
 import com.psdtechnologies.notepadpsd.ui.ThemeBrowserSheet
 import com.psdtechnologies.notepadpsd.ui.ToolsAndFormatterSheet
@@ -186,8 +189,16 @@ class MainActivity : AppCompatActivity() {
                 showGoToLineDialog()
                 true
             }
+            R.id.action_goto_symbol -> {
+                showSymbolOutlineDialog()
+                true
+            }
             R.id.action_tools -> {
                 showToolsSheet()
+                true
+            }
+            R.id.action_rest_client -> {
+                showRestClientSheet()
                 true
             }
             R.id.action_themes -> {
@@ -431,19 +442,41 @@ class MainActivity : AppCompatActivity() {
     private fun openUriInNewTab(uri: Uri) {
         val displayName = resolveDisplayName(uri) ?: "OpenedFile.txt"
         val cacheFile = tabManager.createCacheFileForUri(displayName)
+        val isPdfCandidate = displayName.endsWith(".pdf", ignoreCase = true) ||
+            contentResolver.getType(uri)?.equals("application/pdf", ignoreCase = true) == true
 
         Toast.makeText(this, "Opening $displayName...", Toast.LENGTH_SHORT).show()
         lifecycleScope.launch(Dispatchers.IO) {
             try {
                 copyUriToFile(uri, cacheFile)
                 val buffer = ChunkedFileBuffer()
-                buffer.open(cacheFile)
-                val detectedLang = repo.findLanguageForFileName(displayName)
+                var tabUri: Uri? = uri
+                var detectedLang = repo.findLanguageForFileName(displayName)
+                var pdfPageNotice: String? = null
+
+                if (isPdfCandidate) {
+                    val pdfBytes = readFileUpTo(cacheFile, 16 * 1024 * 1024)
+                    val pdfResult = PdfInspector.extractTextAndMetadata(pdfBytes)
+                    if (pdfResult.isPdf) {
+                        val extracted = pdfResult.extractedText.ifBlank {
+                            "[PDF: ${pdfResult.pageCountEstimate} page(s) - no extractable text found]"
+                        }
+                        cacheFile.writeText(extracted, Charsets.UTF_8)
+                        buffer.open(cacheFile)
+                        tabUri = null
+                        detectedLang = null
+                        pdfPageNotice = "PDF inspected: ${pdfResult.pageCountEstimate} page(s)"
+                    } else {
+                        buffer.open(cacheFile)
+                    }
+                } else {
+                    buffer.open(cacheFile)
+                }
 
                 withContext(Dispatchers.Main) {
                     val tab = EditorTab(
                         title = displayName,
-                        uri = uri,
+                        uri = tabUri,
                         cachedFile = cacheFile,
                         buffer = buffer,
                         language = detectedLang
@@ -452,6 +485,9 @@ class MainActivity : AppCompatActivity() {
                     tabManager.selectTab(tabManager.tabs.lastIndex)
                     rebuildTabStrip()
                     bindActiveTabToEditor()
+                    if (pdfPageNotice != null) {
+                        Toast.makeText(this@MainActivity, pdfPageNotice, Toast.LENGTH_SHORT).show()
+                    }
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
@@ -601,6 +637,34 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         ).show()
+    }
+
+    private fun showSymbolOutlineDialog() {
+        val tab = tabManager.activeTab
+        SymbolOutlineDialog.show(this, tab.buffer, tab.language) { lineIndex ->
+            layoutManager.scrollToPositionWithOffset(lineIndex, 40)
+            tab.activeLine = lineIndex
+            tab.activeColumn = 0
+            updateStatusBar()
+        }
+    }
+
+    private fun showRestClientSheet() {
+        RestClientSheet(this, lifecycleScope).show()
+    }
+
+    private fun readFileUpTo(file: File, maxBytes: Int): ByteArray {
+        val len = minOf(file.length(), maxBytes.toLong()).toInt().coerceAtLeast(0)
+        val out = ByteArray(len)
+        file.inputStream().use { input ->
+            var offset = 0
+            while (offset < len) {
+                val read = input.read(out, offset, len - offset)
+                if (read <= 0) break
+                offset += read
+            }
+            return if (offset == len) out else out.copyOf(offset)
+        }
     }
 
     private fun showThemeBrowser() {

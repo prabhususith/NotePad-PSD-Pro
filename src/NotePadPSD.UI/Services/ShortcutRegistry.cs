@@ -227,5 +227,10 @@ public sealed class ShortcutRegistry
         Add("tools.snippets", "Pro Tools", "Code Snippets Library", Key.Space, ModifierKeys.Control | ModifierKeys.Alt);
         Add("tools.terminal", "Pro Tools", "Integrated Terminal", Key.Oem3, ModifierKeys.Control);
         Add("tools.detectIndent", "Pro Tools", "Auto-Detect Indentation", Key.None);
+        Add("tools.restClient", "Pro Tools", "HTTP / REST Client Playground", Key.H, ModifierKeys.Control | ModifierKeys.Alt);
+        Add("tools.quickOpen", "Pro Tools", "Quick Open Workspace File", Key.P, ModifierKeys.Control);
+        Add("tools.goToSymbol", "Pro Tools", "Go to Symbol in Document", Key.G, ModifierKeys.Control | ModifierKeys.Shift);
+        Add("edit.selectNextOccurrence", "Edit", "Select Next Occurrence (Multi-Cursor)", Key.J, ModifierKeys.Alt);
+        Add("edit.selectAllOccurrences", "Edit", "Select All Occurrences", Key.J, ModifierKeys.Control | ModifierKeys.Shift | ModifierKeys.Alt);
     }
 }

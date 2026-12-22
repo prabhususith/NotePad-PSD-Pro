@@ -82,6 +82,8 @@
                 <MenuItem Header="Move Line Do_wn" InputGestureText="Alt+Down" Click="Menu_MoveLineDown_Click" />
                 <MenuItem Header="Toggle Line Co_mment" InputGestureText="Ctrl+/" Click="Menu_ToggleComment_Click" />
                 <MenuItem Header="Colu_mn Editor..." InputGestureText="Alt+C" Click="Menu_ColumnEditor_Click" />
+                <MenuItem Header="Select _Next Occurrence" InputGestureText="Alt+J" Click="Menu_SelectNextOccurrence_Click" />
+                <MenuItem Header="Select All Occ_urrences" InputGestureText="Ctrl+Shift+Alt+J" Click="Menu_SelectAllOccurrences_Click" />
                 <Separator />
                 <MenuItem Header="Convert Ca_se">
                     <MenuItem Header="UPPERCASE" InputGestureText="Ctrl+Shift+U" Click="Menu_CaseUpper_Click" />
@@ -226,6 +228,10 @@
             </MenuItem>
 
             <MenuItem Header="Pro _Tools">
+                <MenuItem Header="Quick _Open Workspace File..." InputGestureText="Ctrl+P" Click="Menu_QuickOpen_Click" />
+                <MenuItem Header="_Go to Symbol..." InputGestureText="Ctrl+Shift+G" Click="Menu_GoToSymbol_Click" />
+                <MenuItem Header="_HTTP / REST Client..." InputGestureText="Ctrl+Alt+H" Click="Menu_RestClient_Click" />
+                <Separator />
                 <MenuItem Header="_Regex &amp; JSONPath Lab..." InputGestureText="Ctrl+Alt+X" Click="Menu_RegexLab_Click" />
                 <MenuItem Header="_Developer Inspector (JWT / Time / Color / Base)..." Click="Menu_DevInspector_Click" />
                 <MenuItem Header="CSV / TSV _Table Viewer &amp; Converter..." Click="Menu_CsvViewer_Click" />

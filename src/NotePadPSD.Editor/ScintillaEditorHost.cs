@@ -296,6 +296,126 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         }
     }
 
+    public int SelectNextOccurrence()
+    {
+        if (string.IsNullOrEmpty(_scintilla.SelectedText))
+        {
+            return TrySelectWordAtCaret() ? 1 : 0;
+        }
+
+        var target = _scintilla.SelectedText;
+        var lastSelection = _scintilla.Selections[_scintilla.Selections.Count - 1];
+        var searchFrom = lastSelection.End;
+
+        _scintilla.SearchFlags = SearchFlags.MatchCase;
+
+        if (TryFindNextUnselected(target, searchFrom, _scintilla.TextLength, out var matchStart, out var matchEnd) ||
+            (searchFrom > 0 && TryFindNextUnselected(target, 0, searchFrom, out matchStart, out matchEnd)))
+        {
+            _scintilla.AddSelection(matchEnd, matchStart);
+            _scintilla.ScrollCaret();
+        }
+
+        return _scintilla.Selections.Count;
+    }
+
+    public int SelectAllOccurrences()
+    {
+        if (string.IsNullOrEmpty(_scintilla.SelectedText) && !TrySelectWordAtCaret())
+        {
+            return 0;
+        }
+
+        var target = _scintilla.SelectedText;
+        if (string.IsNullOrEmpty(target))
+        {
+            return _scintilla.Selections.Count;
+        }
+
+        const int maxSelections = 500;
+        _scintilla.SearchFlags = SearchFlags.MatchCase;
+        _scintilla.TargetStart = 0;
+        _scintilla.TargetEnd = _scintilla.TextLength;
+
+        while (_scintilla.Selections.Count < maxSelections && _scintilla.SearchInTarget(target) != -1)
+        {
+            var matchStart = _scintilla.TargetStart;
+            var matchEnd = _scintilla.TargetEnd;
+
+            if (!IsRangeSelected(matchStart, matchEnd))
+            {
+                _scintilla.AddSelection(matchEnd, matchStart);
+            }
+
+            if (matchEnd <= matchStart)
+            {
+                break;
+            }
+
+            _scintilla.TargetStart = matchEnd;
+            _scintilla.TargetEnd = _scintilla.TextLength;
+        }
+
+        return _scintilla.Selections.Count;
+    }
+
+    private bool TrySelectWordAtCaret()
+    {
+        var pos = _scintilla.CurrentPosition;
+        var wordStart = _scintilla.WordStartPosition(pos, true);
+        var wordEnd = _scintilla.WordEndPosition(pos, true);
+        if (wordEnd <= wordStart)
+        {
+            return false;
+        }
+
+        _scintilla.SetSelection(wordStart, wordEnd);
+        return true;
+    }
+
+    private bool TryFindNextUnselected(string target, int rangeStart, int rangeEnd, out int matchStart, out int matchEnd)
+    {
+        _scintilla.TargetStart = rangeStart;
+        _scintilla.TargetEnd = rangeEnd;
+
+        while (_scintilla.SearchInTarget(target) != -1)
+        {
+            matchStart = _scintilla.TargetStart;
+            matchEnd = _scintilla.TargetEnd;
+
+            if (!IsRangeSelected(matchStart, matchEnd))
+            {
+                return true;
+            }
+
+            if (matchEnd <= matchStart)
+            {
+                break;
+            }
+
+            _scintilla.TargetStart = matchEnd;
+            _scintilla.TargetEnd = rangeEnd;
+        }
+
+        matchStart = -1;
+        matchEnd = -1;
+        return false;
+    }
+
+    private bool IsRangeSelected(int start, int end)
+    {
+        for (var i = 0; i < _scintilla.Selections.Count; i++)
+        {
+            var sel = _scintilla.Selections[i];
+            if (sel.Start == start && sel.End == end)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void ToggleBookmark(int? lineNumber = null)
     {
         var lineIndex = lineNumber.HasValue
