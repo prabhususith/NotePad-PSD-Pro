@@ -49,6 +49,7 @@ public partial class MainWindow : Window
     private readonly PluginHost _pluginHost = new();
     private readonly ShortcutRegistry _shortcutRegistry = new();
     private readonly FileMonitorService _fileMonitor = new();
+    private readonly SingleInstanceRouter _instanceRouter = new();
     private readonly DispatcherTimer _autoSaveTimer = new();
     private readonly DispatcherTimer _langDetectTimer = new();
     private bool _autoDetectLanguageEnabled = true;
@@ -102,6 +103,7 @@ public partial class MainWindow : Window
         RegisterShortcuts();
         WireEditorEvents();
         SetupAutoSaveTimer();
+        StartSingleInstanceListener();
 
         Loaded += MainWindow_Loaded;
     }
@@ -143,6 +145,7 @@ public partial class MainWindow : Window
 
         string themesRoot = ResolveSharedPath("themes", _configResolver.ThemesDirectory);
         string languagesRoot = ResolveSharedPath("languages", Path.Combine(AppContext.BaseDirectory, "languages"));
+        ExplorerContextMenuItem.IsChecked = ShellIntegrationService.IsContextMenuEnabled();
 
         var themesTask = Task.Run(() => _themeRegistry.LoadIndexAsync(themesRoot));
         var langsTask = Task.Run(() => _syntaxRegistry.LoadLanguagesAsync(languagesRoot));
@@ -202,6 +205,9 @@ public partial class MainWindow : Window
 
     private void WireEditorEvents()
     {
+        PrimaryEditor.ShortcutInterceptor = InterceptEditorShortcut;
+        SecondaryEditor.ShortcutInterceptor = InterceptEditorShortcut;
+
         PrimaryEditor.TextChanged += (_, _) => OnEditorTextChanged(0);
         SecondaryEditor.TextChanged += (_, _) => OnEditorTextChanged(1);
 
@@ -234,6 +240,42 @@ public partial class MainWindow : Window
         _autoSaveTimer.Interval = TimeSpan.FromSeconds(15);
         _autoSaveTimer.Tick += async (_, _) => await BackupDirtyTabsAsync();
         _autoSaveTimer.Start();
+    }
+
+    private void StartSingleInstanceListener()
+    {
+        _instanceRouter.StartListening(
+            candidateFile =>
+            {
+                return Dispatcher.Invoke(() =>
+                {
+                    var openPaths = new List<string>();
+                    foreach (var tab in _allTabs)
+                    {
+                        if (!string.IsNullOrWhiteSpace(tab.FilePath))
+                            openPaths.Add(tab.FilePath);
+                    }
+                    if (WorkspaceTree.Items.Count > 0 &&
+                        WorkspaceTree.Items[0] is TreeViewItem root &&
+                        root.Tag is string wsDir)
+                    {
+                        openPaths.Add(wsDir);
+                    }
+                    return SingleInstanceRouter.PathsShareProjectOrFolder(candidateFile, openPaths);
+                });
+            },
+            filePath =>
+            {
+                Dispatcher.Invoke(async () =>
+                {
+                    if (WindowState == WindowState.Minimized)
+                        WindowState = WindowState.Normal;
+                    Activate();
+                    Topmost = true;
+                    Topmost = AlwaysOnTopMenuItem.IsChecked;
+                    await OpenFilePathAsync(filePath);
+                });
+            });
     }
 
     private async Task BackupDirtyTabsAsync()
@@ -1060,14 +1102,17 @@ public partial class MainWindow : Window
 
     private void RefreshDocMap()
     {
-        var lines = GetActiveEditor().Text.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
-        DocMapListBox.ItemsSource = lines.Take(2000).ToList();
+        PixelMinimapImage.Source = PixelMinimapRenderer.Render(GetActiveEditor().Text, _activeTheme);
     }
 
-    private void DocMapListBox_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    private void PixelMinimapImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (DocMapListBox.SelectedIndex >= 0)
-            GetActiveEditor().GoToLine(DocMapListBox.SelectedIndex + 1);
+        if (PixelMinimapImage.ActualHeight <= 0)
+            return;
+        double ratio = Math.Clamp(e.GetPosition(PixelMinimapImage).Y / PixelMinimapImage.ActualHeight, 0.0, 1.0);
+        int targetLine = Math.Max(1, (int)Math.Round(ratio * Math.Max(1, GetActiveEditor().LineCount)));
+        GetActiveEditor().GoToLine(targetLine);
+        GetActiveEditor().Scintilla.Focus();
     }
 
     private void RefreshMarkdownPreview()
@@ -1349,8 +1394,20 @@ public partial class MainWindow : Window
         _shortcutRegistry.RegisterHandler("tools.restClient", () => Menu_RestClient_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.quickOpen", () => Menu_QuickOpen_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.goToSymbol", () => Menu_GoToSymbol_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("search.incremental", () => Menu_IncrementalSearch_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.sftp", () => Menu_SftpExplorer_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("file.print", () => Menu_Print_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("edit.selectNextOccurrence", () => Menu_SelectNextOccurrence_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("edit.selectAllOccurrences", () => Menu_SelectAllOccurrences_Click(this, new RoutedEventArgs()));
+    }
+
+    private bool InterceptEditorShortcut(Key key, ModifierKeys modifiers)
+    {
+        var match = _shortcutRegistry.MatchGesture(key, modifiers);
+        if (match is null)
+            return false;
+
+        return _shortcutRegistry.TryExecute(match.CommandId);
     }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -1359,6 +1416,12 @@ public partial class MainWindow : Window
         var match = _shortcutRegistry.MatchGesture(key, Keyboard.Modifiers);
         if (match is not null)
         {
+            if (Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase &&
+                match.CommandId is "edit.undo" or "edit.redo" or "edit.cut" or "edit.copy" or "edit.paste" or "edit.selectAll")
+            {
+                return;
+            }
+
             if (_shortcutRegistry.TryExecute(match.CommandId))
             {
                 e.Handled = true;
@@ -2320,10 +2383,35 @@ public partial class MainWindow : Window
                 entries.Add(new QuickOpenEntry(Path.GetFileName(recent), recent, recent));
         }
 
-        var dlg = new QuickOpenDialog("Quick Open File (Ctrl+P)", entries) { Owner = this };
-        if (dlg.ShowDialog() == true && dlg.SelectedEntry is { } picked)
+        var dlg = new QuickOpenDialog("Quick Open (file@symbol:line)", entries) { Owner = this };
+        if (dlg.ShowDialog() == true)
         {
-            await OpenFilePathAsync(picked.Payload);
+            if (dlg.SelectedEntry is { } picked)
+            {
+                await OpenFilePathAsync(picked.Payload);
+            }
+
+            var q = dlg.ParsedQuery;
+            if (!string.IsNullOrEmpty(q.SymbolQuery))
+            {
+                var editor = GetActiveEditor();
+                var tab = GetActiveTab();
+                var lang = _syntaxRegistry.GetById(tab?.LanguageId ?? "plaintext");
+                var symbols = lang is not null && !string.IsNullOrWhiteSpace(lang.FunctionRegex)
+                    ? _syntaxRegistry.ExtractFunctions(editor.Text, lang)
+                    : ExtractFallbackSymbols(editor.Text);
+                var symHit = symbols.FirstOrDefault(s => s.Name.Contains(q.SymbolQuery, StringComparison.OrdinalIgnoreCase));
+                if (symHit.LineNumber > 0)
+                {
+                    editor.GoToLine(symHit.LineNumber);
+                    editor.Scintilla.Focus();
+                }
+            }
+            else if (q.LineNumber is > 0)
+            {
+                GetActiveEditor().GoToLine(q.LineNumber.Value);
+                GetActiveEditor().Scintilla.Focus();
+            }
         }
     }
 
@@ -2459,6 +2547,188 @@ public partial class MainWindow : Window
         TerminalOutputBox.ScrollToEnd();
         e.Handled = true;
     }
+
+    // --- Incremental Search, Print, Shell Integration & SFTP ---
+
+    private void Menu_IncrementalSearch_Click(object sender, RoutedEventArgs e)
+    {
+        IncrementalSearchBorder.Visibility = Visibility.Visible;
+        IncrementalSearchBox.Focus();
+        IncrementalSearchBox.SelectAll();
+    }
+
+    private void IncrementalSearchBox_TextChanged(object sender, TextChangedEventArgs e) => RunIncrementalSearch(forward: true, fromStart: true);
+
+    private void IncrementalSearchBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            bool reverse = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+            RunIncrementalSearch(forward: !reverse, fromStart: false);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            IncrementalClose_Click(sender, e);
+            e.Handled = true;
+        }
+    }
+
+    private void IncrementalNext_Click(object sender, RoutedEventArgs e) => RunIncrementalSearch(forward: true, fromStart: false);
+    private void IncrementalPrev_Click(object sender, RoutedEventArgs e) => RunIncrementalSearch(forward: false, fromStart: false);
+
+    private void IncrementalClose_Click(object sender, RoutedEventArgs e)
+    {
+        IncrementalSearchBorder.Visibility = Visibility.Collapsed;
+        GetActiveEditor().Scintilla.Focus();
+    }
+
+    private void RunIncrementalSearch(bool forward, bool fromStart)
+    {
+        string term = IncrementalSearchBox.Text;
+        var sci = GetActiveEditor().Scintilla;
+        if (string.IsNullOrEmpty(term))
+        {
+            IncrementalStatusText.Text = string.Empty;
+            return;
+        }
+
+        sci.SearchFlags = ScintillaNET.SearchFlags.None;
+        int startPos = fromStart
+            ? 0
+            : (forward ? Math.Max(sci.CurrentPosition, sci.SelectionEnd) : Math.Max(0, sci.SelectionStart - 1));
+
+        sci.TargetStart = forward ? startPos : startPos;
+        sci.TargetEnd = forward ? sci.TextLength : 0;
+        int found = sci.SearchInTarget(term);
+        if (found < 0)
+        {
+            sci.TargetStart = forward ? 0 : sci.TextLength;
+            sci.TargetEnd = forward ? sci.TextLength : 0;
+            found = sci.SearchInTarget(term);
+        }
+
+        if (found >= 0)
+        {
+            sci.SetSelection(sci.TargetEnd, sci.TargetStart);
+            sci.ScrollCaret();
+            int line = sci.LineFromPosition(found) + 1;
+            IncrementalStatusText.Text = $"Line {line}";
+        }
+        else
+        {
+            IncrementalStatusText.Text = "No matches";
+        }
+    }
+
+    private void Menu_Print_Click(object sender, RoutedEventArgs e)
+    {
+        var tab = GetActiveTab();
+        string title = tab?.Title ?? "Untitled";
+        new DocumentPrintService().Print(title, GetActiveEditor().Text, _activeTheme.FontFamily, Math.Max(8f, _activeTheme.FontSize));
+    }
+
+    private void Menu_PrintPreview_Click(object sender, RoutedEventArgs e)
+    {
+        var tab = GetActiveTab();
+        string title = tab?.Title ?? "Untitled";
+        new DocumentPrintService().ShowPrintPreview(title, GetActiveEditor().Text, _activeTheme.FontFamily, Math.Max(8f, _activeTheme.FontSize));
+    }
+
+    private void Menu_ToggleExplorerContext_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (ExplorerContextMenuItem.IsChecked)
+            {
+                string exePath = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "NotePadPSD.exe");
+                ShellIntegrationService.EnableContextMenu(exePath);
+                SetStatus("Enabled Windows Explorer 'Edit with NotePad PSD Pro' menu.");
+            }
+            else
+            {
+                ShellIntegrationService.DisableContextMenu();
+                SetStatus("Disabled Windows Explorer context menu.");
+            }
+        }
+        catch (Exception ex)
+        {
+            ExplorerContextMenuItem.IsChecked = ShellIntegrationService.IsContextMenuEnabled();
+            MessageBox.Show(this, $"Shell integration error:\n{ex.Message}", "Explorer Context Menu", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private readonly SftpClientService _sftpService = new();
+    private SftpConnectionInfo? _lastSftpConn;
+
+    private void Menu_SftpExplorer_Click(object sender, RoutedEventArgs e) => ShowLeftPanel(5);
+
+    private async void SftpConnect_Click(object sender, RoutedEventArgs e)
+    {
+        int port = int.TryParse(SftpPortBox.Text.Trim(), out int p) ? p : 22;
+        var conn = new SftpConnectionInfo(SftpHostBox.Text.Trim(), port, SftpUserBox.Text.Trim(), SftpPassBox.Password, SftpPathBox.Text.Trim());
+        if (!SftpClientService.ValidateConnectionInfo(conn, out string? err))
+        {
+            SftpStatusText.Text = err ?? "Invalid settings";
+            return;
+        }
+        _lastSftpConn = conn;
+        await LoadSftpDirectoryAsync(conn.InitialPath);
+    }
+
+    private async Task LoadSftpDirectoryAsync(string path)
+    {
+        if (_lastSftpConn is null) return;
+        SftpStatusText.Text = $"Loading {path}...";
+        try
+        {
+            var items = await _sftpService.ListDirectoryAsync(_lastSftpConn, path);
+            SftpPathBox.Text = path;
+            SftpFilesList.ItemsSource = items.Select(i => new SftpListEntry(i.IsDirectory ? $"[DIR] {i.Name}" : i.Name, i)).ToList();
+            SftpFilesList.DisplayMemberPath = nameof(SftpListEntry.Display);
+            SftpStatusText.Text = $"{items.Count} item(s) in {path}";
+        }
+        catch (Exception ex)
+        {
+            SftpStatusText.Text = $"SFTP error: {ex.Message}";
+        }
+    }
+
+    private async void SftpFilesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (_lastSftpConn is null || SftpFilesList.SelectedItem is not SftpListEntry entry)
+            return;
+
+        if (entry.Item.IsDirectory)
+        {
+            await LoadSftpDirectoryAsync(entry.Item.FullPath);
+            return;
+        }
+
+        SftpStatusText.Text = $"Downloading {entry.Item.Name}...";
+        try
+        {
+            string content = await _sftpService.ReadFileTextAsync(_lastSftpConn, entry.Item.FullPath);
+            var tab = CreateNewTab(_activeViewIndex);
+            tab.Title = entry.Item.Name;
+            tab.Content = content;
+            var lang = _syntaxRegistry.DetectByExtension(entry.Item.Name);
+            if (lang is not null)
+            {
+                tab.LanguageId = lang.Id;
+                tab.LanguageDisplayName = lang.Name;
+            }
+            tab.IsDirty = false;
+            SelectTab(tab);
+            SftpStatusText.Text = $"Opened {entry.Item.FullPath}";
+        }
+        catch (Exception ex)
+        {
+            SftpStatusText.Text = $"Download error: {ex.Message}";
+        }
+    }
+
+    private sealed record SftpListEntry(string Display, SftpRemoteItem Item);
 
     // --- Tab Strip & Context Menu Handlers ---
 

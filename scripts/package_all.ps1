@@ -9,13 +9,13 @@ New-Item -ItemType Directory -Force -Path $Dist, "$Dist\apk", "$Dist\installer",
 Write-Host "[1/5] Publishing Windows win-x64 single-file..."
 dotnet publish $UiProj -c Release -r win-x64 --self-contained true `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-    -p:EnableCompressionInSingleFile=false -o "$Dist\single-x64"
+    -p:EnableCompressionInSingleFile=false -p:PublishReadyToRun=true -o "$Dist\single-x64"
 if ($LASTEXITCODE -ne 0) { throw "win-x64 single-file publish failed" }
 Copy-Item "$Dist\single-x64\NotePadPSD.exe" "$Dist\NotePadPSD.exe" -Force
 
 Write-Host "[2/5] Packaging Windows Portable win-x64..."
 dotnet publish $UiProj -c Release -r win-x64 --self-contained true `
-    -p:PublishSingleFile=false -o "$Dist\portable-x64"
+    -p:PublishSingleFile=false -p:PublishReadyToRun=true -o "$Dist\portable-x64"
 if ($LASTEXITCODE -ne 0) { throw "win-x64 portable publish failed" }
 "<NotePadPSD><Portable>true</Portable></NotePadPSD>" | Out-File -FilePath "$Dist\portable-x64\doLocalConf.xml" -Encoding UTF8
 Copy-Item $SharedDir "$Dist\portable-x64\shared" -Recurse -Force
@@ -26,7 +26,7 @@ Compress-Archive -Path "$Dist\portable-x64\*" -DestinationPath $ZipX64 -Compress
 
 Write-Host "[3/5] Packaging Windows Portable win-arm64..."
 dotnet publish $UiProj -c Release -r win-arm64 --self-contained true `
-    -p:PublishSingleFile=false -o "$Dist\portable-arm64"
+    -p:PublishSingleFile=false -p:PublishReadyToRun=true -o "$Dist\portable-arm64"
 if ($LASTEXITCODE -ne 0) { throw "win-arm64 portable publish failed" }
 "<NotePadPSD><Portable>true</Portable></NotePadPSD>" | Out-File -FilePath "$Dist\portable-arm64\doLocalConf.xml" -Encoding UTF8
 Copy-Item $SharedDir "$Dist\portable-arm64\shared" -Recurse -Force

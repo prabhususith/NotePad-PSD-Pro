@@ -8,6 +8,7 @@
     <PackageReference Include="DiffPlex" Version="1.7.2" />
     <PackageReference Include="Markdig" Version="0.37.0" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NotePadPSD.Core\NotePadPSD.Core.csproj" />

@@ -230,6 +230,9 @@ public sealed class ShortcutRegistry
         Add("tools.restClient", "Pro Tools", "HTTP / REST Client Playground", Key.H, ModifierKeys.Control | ModifierKeys.Alt);
         Add("tools.quickOpen", "Pro Tools", "Quick Open Workspace File", Key.P, ModifierKeys.Control);
         Add("tools.goToSymbol", "Pro Tools", "Go to Symbol in Document", Key.G, ModifierKeys.Control | ModifierKeys.Shift);
+        Add("search.incremental", "Search", "Incremental Search Bar", Key.I, ModifierKeys.Control | ModifierKeys.Alt);
+        Add("tools.sftp", "Pro Tools", "SFTP Remote Explorer", Key.None);
+        Add("file.print", "File", "Print Document", Key.None);
         Add("edit.selectNextOccurrence", "Edit", "Select Next Occurrence (Multi-Cursor)", Key.J, ModifierKeys.Alt);
         Add("edit.selectAllOccurrences", "Edit", "Select All Occurrences", Key.J, ModifierKeys.Control | ModifierKeys.Shift | ModifierKeys.Alt);
     }

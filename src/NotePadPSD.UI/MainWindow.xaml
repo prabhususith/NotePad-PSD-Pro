@@ -61,6 +61,9 @@
                 <MenuItem Header="Save A_ll" InputGestureText="Ctrl+Alt+S" Click="Menu_SaveAll_Click" />
                 <MenuItem Header="_Reload from Disk" InputGestureText="Ctrl+Alt+R" Click="Menu_Reload_Click" />
                 <Separator />
+                <MenuItem Header="_Print..." Click="Menu_Print_Click" />
+                <MenuItem Header="Print Pre_view..." Click="Menu_PrintPreview_Click" />
+                <Separator />
                 <MenuItem Header="_Close Tab" InputGestureText="Ctrl+W" Click="Menu_CloseTab_Click" />
                 <MenuItem Header="Close _All Tabs" InputGestureText="Ctrl+Shift+W" Click="Menu_CloseAll_Click" />
                 <Separator />
@@ -128,6 +131,7 @@
 
             <MenuItem Header="_Search">
                 <MenuItem Header="_Find..." InputGestureText="Ctrl+F" Click="Menu_Find_Click" />
+                <MenuItem Header="_Incremental Search" InputGestureText="Ctrl+Alt+I" Click="Menu_IncrementalSearch_Click" />
                 <MenuItem Header="_Replace..." InputGestureText="Ctrl+H" Click="Menu_Replace_Click" />
                 <MenuItem Header="Find in _Files..." InputGestureText="Ctrl+Shift+F" Click="Menu_FindInFiles_Click" />
                 <MenuItem Header="Find _Next" InputGestureText="F3" Click="Menu_FindNext_Click" />
@@ -238,7 +242,10 @@
                 <MenuItem Header="Code _Snippets Library..." InputGestureText="Ctrl+Alt+Space" Click="Menu_Snippets_Click" />
                 <Separator />
                 <MenuItem Header="Integrated _Terminal" InputGestureText="Ctrl+`" Click="Menu_IntegratedTerminal_Click" />
+                <MenuItem Header="_SFTP Remote Explorer" Click="Menu_SftpExplorer_Click" />
                 <MenuItem Header="Auto-Detect _Indentation" Click="Menu_DetectIndent_Click" />
+                <Separator />
+                <MenuItem x:Name="ExplorerContextMenuItem" Header="Windows Explorer: Edit with NotePad PSD Pro" IsCheckable="True" Click="Menu_ToggleExplorerContext_Click" />
             </MenuItem>
 
             <MenuItem x:Name="ThemesMenu" Header="_Themes">
@@ -435,6 +442,43 @@
                             <TabItem Header="Chars">
                                 <ListBox x:Name="CharacterPanelBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" FontFamily="Consolas" DisplayMemberPath="Display" MouseDoubleClick="CharacterPanelBox_MouseDoubleClick" />
                             </TabItem>
+                            <TabItem Header="SFTP">
+                                <Grid Margin="4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0">
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="52" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="SftpHostBox" Grid.Column="0" ToolTip="SFTP Host" Text="localhost" Margin="0,0,4,0" />
+                                            <TextBox x:Name="SftpPortBox" Grid.Column="1" ToolTip="Port" Text="22" />
+                                        </Grid>
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="SftpUserBox" Grid.Column="0" ToolTip="Username" Margin="0,0,4,0" />
+                                            <PasswordBox x:Name="SftpPassBox" Grid.Column="1" ToolTip="Password" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderBrush="{DynamicResource BorderBrush}" Padding="4,3" />
+                                        </Grid>
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="SftpPathBox" Grid.Column="0" Text="/" ToolTip="Remote Path" Margin="0,0,4,0" />
+                                            <Button Grid.Column="1" Content="Connect" Padding="8,3" Click="SftpConnect_Click" />
+                                        </Grid>
+                                    </StackPanel>
+                                    <TextBlock x:Name="SftpStatusText" Grid.Row="1" Text="Not connected" Foreground="{DynamicResource FgMuted}" FontSize="11" Margin="0,2,0,4" TextTrimming="CharacterEllipsis" />
+                                    <ListBox x:Name="SftpFilesList" Grid.Row="2" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" MouseDoubleClick="SftpFilesList_MouseDoubleClick" />
+                                </Grid>
+                            </TabItem>
                         </TabControl>
                     </Grid>
                 </Border>
@@ -454,6 +498,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
                         <ListBox x:Name="PrimaryTabStrip"
@@ -498,6 +543,17 @@
                         </ListBox>
 
                         <editor:ScintillaEditorHost x:Name="PrimaryEditor" Grid.Row="1" GotFocus="PrimaryEditor_GotFocus" />
+
+                        <Border x:Name="IncrementalSearchBorder" Grid.Row="2" Background="{DynamicResource BgPanel}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="6,4" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Incremental Search:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource FgMuted}" />
+                                <TextBox x:Name="IncrementalSearchBox" Width="240" FontFamily="Consolas" TextChanged="IncrementalSearchBox_TextChanged" KeyDown="IncrementalSearchBox_KeyDown" />
+                                <Button Content="Prev" Margin="6,0,0,0" Padding="8,2" Click="IncrementalPrev_Click" />
+                                <Button Content="Next" Margin="4,0,0,0" Padding="8,2" Click="IncrementalNext_Click" />
+                                <TextBlock x:Name="IncrementalStatusText" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource FgMuted}" />
+                                <Button Content="x" Margin="10,0,0,0" Padding="6,2" Click="IncrementalClose_Click" />
+                            </StackPanel>
+                        </Border>
                     </Grid>
 
                     <GridSplitter x:Name="SplitViewSplitter" Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" Visibility="Collapsed" />
@@ -572,7 +628,9 @@
                                 <TreeView x:Name="JsonTreeView" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgPrimary}" BorderThickness="0" />
                             </TabItem>
                             <TabItem Header="Doc Map">
-                                <ListBox x:Name="DocMapListBox" Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgMuted}" BorderThickness="0" FontFamily="Consolas" FontSize="8" MouseDoubleClick="DocMapListBox_MouseDoubleClick" />
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="{DynamicResource BgWindow}">
+                                    <Image x:Name="PixelMinimapImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Top" Cursor="Hand" MouseLeftButtonDown="PixelMinimapImage_MouseLeftButtonDown" ToolTip="Click anywhere on minimap to jump to line" />
+                                </ScrollViewer>
                             </TabItem>
                             <TabItem Header="Markdown">
                                 <WebBrowser x:Name="MarkdownBrowser" />

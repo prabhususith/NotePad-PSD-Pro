@@ -1,6 +1,9 @@
 using System.Drawing;
 using System.Text.RegularExpressions;
+using System.Windows.Forms;
 using System.Windows.Forms.Integration;
+using System.Windows.Input;
+using WinFormsKeys = System.Windows.Forms.Keys;
 using NotePadPSD.Core.Contracts;
 using NotePadPSD.Syntax;
 using ScintillaNET;
@@ -31,18 +34,61 @@ public sealed class ScintillaEditorHost : WpfUserControl, IMacroTarget
         Color.FromArgb(255, 235, 59)   // Token 5 (Indicator 12): Yellow
     };
 
-    private readonly Scintilla _scintilla;
+    private static bool TryInterceptKey(WinFormsKeys keyData, Func<Key, ModifierKeys, bool>? interceptor)
+    {
+        if (interceptor is null)
+            return false;
+
+        WinFormsKeys keyCode = keyData & WinFormsKeys.KeyCode;
+        if (keyCode == WinFormsKeys.None ||
+            keyCode == WinFormsKeys.ControlKey ||
+            keyCode == WinFormsKeys.ShiftKey ||
+            keyCode == WinFormsKeys.Menu)
+        {
+            return false;
+        }
+
+        ModifierKeys mods = ModifierKeys.None;
+        if ((keyData & WinFormsKeys.Control) == WinFormsKeys.Control) mods |= ModifierKeys.Control;
+        if ((keyData & WinFormsKeys.Shift) == WinFormsKeys.Shift) mods |= ModifierKeys.Shift;
+        if ((keyData & WinFormsKeys.Alt) == WinFormsKeys.Alt) mods |= ModifierKeys.Alt;
+
+        Key wpfKey = KeyInterop.KeyFromVirtualKey((int)keyCode);
+        return wpfKey != Key.None && interceptor(wpfKey, mods);
+    }
+
+    private sealed class InterceptingScintilla : Scintilla
+    {
+        public Func<Key, ModifierKeys, bool>? ShortcutInterceptor { get; set; }
+
+        protected override bool ProcessCmdKey(ref Message msg, WinFormsKeys keyData)
+        {
+            if (TryInterceptKey(keyData, ShortcutInterceptor))
+            {
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+    }
+
+    private readonly InterceptingScintilla _scintilla;
     private readonly WindowsFormsHost _host;
     private int _maxLineNumberCharLength;
     private int _lastBracePos = -1;
     private ThemeDefinition _currentTheme = new();
     private LanguageDefinition? _currentLanguage;
 
+    public Func<Key, ModifierKeys, bool>? ShortcutInterceptor
+    {
+        get => _scintilla.ShortcutInterceptor;
+        set => _scintilla.ShortcutInterceptor = value;
+    }
+
     public ScintillaEditorHost()
     {
-        _scintilla = new Scintilla
+        _scintilla = new InterceptingScintilla
         {
-            Dock = System.Windows.Forms.DockStyle.Fill,
+            Dock = DockStyle.Fill,
             BorderStyle = ScintillaNET.BorderStyle.None
         };
 

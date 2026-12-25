@@ -1,6 +1,10 @@
 using System.Text;
+using System.Windows.Input;
+using NotePadPSD.Core.Contracts;
 using NotePadPSD.Editor;
 using NotePadPSD.Features;
+using NotePadPSD.UI.Dialogs;
+using NotePadPSD.UI.Services;
 using Xunit;
 
 namespace NotePadPSD.Tests;
@@ -130,5 +134,40 @@ public class ProFeaturesTests
         var pdfSvc = new PdfDocumentService();
         var missingPdf = pdfSvc.ExtractFromFile("nonexistent_file_12345.pdf");
         Assert.False(missingPdf.Success);
+    }
+
+    [Fact]
+    public void Shortcuts_GotoAnything_Minimap_Print_Sftp_And_Shell_Work()
+    {
+        var reg = new ShortcutRegistry();
+        Assert.Equal("file.save", reg.MatchGesture(Key.S, ModifierKeys.Control)?.CommandId);
+        Assert.Equal("file.saveAs", reg.MatchGesture(Key.S, ModifierKeys.Control | ModifierKeys.Shift)?.CommandId);
+        Assert.Equal("file.saveAll", reg.MatchGesture(Key.S, ModifierKeys.Control | ModifierKeys.Alt)?.CommandId);
+        Assert.Equal("search.incremental", reg.MatchGesture(Key.I, ModifierKeys.Control | ModifierKeys.Alt)?.CommandId);
+        Assert.Equal("tools.quickOpen", reg.MatchGesture(Key.P, ModifierKeys.Control)?.CommandId);
+
+        var parsed = QuickOpenDialog.ParseGotoQuery("MainWindow@SaveTab:550");
+        Assert.Equal("MainWindow", parsed.FileQuery);
+        Assert.Equal("SaveTab", parsed.SymbolQuery);
+        Assert.Equal(550, parsed.LineNumber);
+
+        var bmp = PixelMinimapRenderer.Render("using System;\n// comment\npublic class App {}\n", new ThemeDefinition(), 120);
+        Assert.Equal(120, bmp.PixelWidth);
+        Assert.True(bmp.PixelHeight >= 120);
+
+        var pages = DocumentPrintService.PaginateLines("line1\nline2\nline3\nline4\nline5", 2, true);
+        Assert.Equal(3, pages.Count);
+        Assert.Contains("1 | line1", pages[0]);
+
+        Assert.False(SftpClientService.ValidateConnectionInfo(new SftpConnectionInfo("", 22, "u", "p"), out _));
+        Assert.True(SftpClientService.ValidateConnectionInfo(new SftpConnectionInfo("host", 22, "u", "p"), out _));
+        Assert.Contains("\"%1\"", ShellIntegrationService.BuildLaunchCommand(@"C:\Tools\NotePadPSD.exe"));
+
+        Assert.True(SingleInstanceRouter.PathsShareProjectOrFolder(
+            @"P:\Projects\App\src\Program.cs",
+            new[] { @"P:\Projects\App\README.md" }));
+        Assert.False(SingleInstanceRouter.PathsShareProjectOrFolder(
+            @"P:\Projects\OtherApp\main.py",
+            new[] { @"P:\Projects\App\README.md" }));
     }
 }

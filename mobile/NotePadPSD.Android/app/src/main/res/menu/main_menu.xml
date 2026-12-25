@@ -47,6 +47,26 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_regex_jsonpath"
+        android:title="Regex &amp; JSONPath Lab"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_dev_tools"
+        android:title="Developer Inspector"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_csv_table"
+        android:title="CSV / TSV Table"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_snippets"
+        android:title="Code Snippets"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_rest_client"
         android:title="REST Client"
         app:showAsAction="never" />

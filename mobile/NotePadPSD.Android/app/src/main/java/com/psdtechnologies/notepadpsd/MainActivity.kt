@@ -27,13 +27,17 @@ import com.psdtechnologies.notepadpsd.core.PdfInspector
 import com.psdtechnologies.notepadpsd.core.ThemeAndSyntaxRepository
 import com.psdtechnologies.notepadpsd.databinding.ActivityMainBinding
 import com.psdtechnologies.notepadpsd.ui.AboutDialog
+import com.psdtechnologies.notepadpsd.ui.CsvTableDialog
+import com.psdtechnologies.notepadpsd.ui.DevToolsSheet
 import com.psdtechnologies.notepadpsd.ui.DiffCompareDialog
 import com.psdtechnologies.notepadpsd.ui.EditorTab
 import com.psdtechnologies.notepadpsd.ui.FindReplaceSheet
 import com.psdtechnologies.notepadpsd.ui.HexViewerDialog
 import com.psdtechnologies.notepadpsd.ui.LanguageAndEncodingDialog
 import com.psdtechnologies.notepadpsd.ui.MarkdownPreviewDialog
+import com.psdtechnologies.notepadpsd.ui.RegexJsonPathSheet
 import com.psdtechnologies.notepadpsd.ui.RestClientSheet
+import com.psdtechnologies.notepadpsd.ui.SnippetsDialog
 import com.psdtechnologies.notepadpsd.ui.SymbolOutlineDialog
 import com.psdtechnologies.notepadpsd.ui.TabManager
 import com.psdtechnologies.notepadpsd.ui.ThemeBrowserSheet
@@ -195,6 +199,22 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.action_tools -> {
                 showToolsSheet()
+                true
+            }
+            R.id.action_regex_jsonpath -> {
+                showRegexJsonPathSheet()
+                true
+            }
+            R.id.action_dev_tools -> {
+                showDevToolsSheet()
+                true
+            }
+            R.id.action_csv_table -> {
+                showCsvTableDialog()
+                true
+            }
+            R.id.action_snippets -> {
+                showSnippetsDialog()
                 true
             }
             R.id.action_rest_client -> {
@@ -651,6 +671,54 @@ class MainActivity : AppCompatActivity() {
 
     private fun showRestClientSheet() {
         RestClientSheet(this, lifecycleScope).show()
+    }
+
+    private fun showRegexJsonPathSheet() {
+        RegexJsonPathSheet(
+            context = this,
+            bufferProvider = { tabManager.activeTab.buffer },
+            onApplyReplacedText = { updatedText, count ->
+                val tab = tabManager.activeTab
+                if (tab.buffer.mode == BufferMode.IN_MEMORY) {
+                    tab.buffer.replaceAllText(updatedText)
+                    editorAdapter.notifyDataSetChanged()
+                    refreshActiveTabTitle()
+                    updateStatusBar()
+                    Toast.makeText(this, "Replaced $count match(es)", Toast.LENGTH_SHORT).show()
+                }
+            }
+        ).show()
+    }
+
+    private fun showDevToolsSheet() {
+        DevToolsSheet(this) { tabManager.activeTab.buffer }.show()
+    }
+
+    private fun showCsvTableDialog() {
+        CsvTableDialog(
+            context = this,
+            bufferProvider = { tabManager.activeTab.buffer },
+            onExportToNewTab = { title, content ->
+                tabManager.activeTab.scrollLine = layoutManager.findFirstVisibleItemPosition().coerceAtLeast(0)
+                val lang = repo.findLanguageForFileName(title)
+                val newTab = tabManager.createNewTab(title = title, language = lang)
+                newTab.buffer.replaceAllText(content)
+                rebuildTabStrip()
+                bindActiveTabToEditor()
+                Toast.makeText(this, "Exported to $title", Toast.LENGTH_SHORT).show()
+            }
+        ).show()
+    }
+
+    private fun showSnippetsDialog() {
+        val activeLangId = tabManager.activeTab.language?.id
+        SnippetsDialog(this, activeLangId) { expansion ->
+            if (tabManager.activeTab.buffer.isReadOnly) {
+                Toast.makeText(this, "Read-only streaming mode", Toast.LENGTH_SHORT).show()
+            } else {
+                editorAdapter.insertSnippetAtActiveCursor(expansion)
+            }
+        }.show()
     }
 
     private fun readFileUpTo(file: File, maxBytes: Int): ByteArray {

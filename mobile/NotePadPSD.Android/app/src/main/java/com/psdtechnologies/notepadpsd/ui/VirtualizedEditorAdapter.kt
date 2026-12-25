@@ -18,6 +18,7 @@ import com.psdtechnologies.notepadpsd.core.ChunkedFileBuffer
 import com.psdtechnologies.notepadpsd.core.EditorTheme
 import com.psdtechnologies.notepadpsd.core.LanguageDefinition
 import com.psdtechnologies.notepadpsd.core.SearchMatch
+import com.psdtechnologies.notepadpsd.core.SnippetExpansion
 import com.psdtechnologies.notepadpsd.core.ThemeAndSyntaxRepository
 
 /**
@@ -35,6 +36,42 @@ class VirtualizedEditorAdapter(
 
     companion object {
         private const val MAX_HIGHLIGHT_LINE_LENGTH = 2000
+
+        private val VOID_HTML_TAGS = hashSetOf(
+            "area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr"
+        )
+
+        private val MARKUP_LANGUAGE_IDS = hashSetOf(
+            "html", "xml", "xaml", "svg", "vue", "svelte", "astro",
+            "jsx", "tsx", "php", "razor", "ejs", "handlebars", "twig"
+        )
+
+        private val TAG_NAME_REGEX = Regex("^[A-Za-z_][\\w:.-]*$")
+
+        fun tryGetHtmlAutoCloseTag(languageId: String?, textBeforeCaret: String): String? {
+            if (languageId.isNullOrBlank() || languageId.lowercase() !in MARKUP_LANGUAGE_IDS) {
+                return null
+            }
+            if (!textBeforeCaret.endsWith(">")) return null
+            if (textBeforeCaret.endsWith("/>") ||
+                textBeforeCaret.endsWith("-->") ||
+                textBeforeCaret.endsWith("?>")
+            ) {
+                return null
+            }
+            val lt = textBeforeCaret.lastIndexOf('<')
+            if (lt < 0) return null
+            val inside = textBeforeCaret.substring(lt + 1, textBeforeCaret.length - 1).trim()
+            if (inside.isEmpty() || inside.startsWith("/") || inside.startsWith("!") || inside.startsWith("?")) {
+                return null
+            }
+            val spaceIdx = inside.indexOfFirst { it == ' ' || it == '\t' || it == '\r' || it == '\n' }
+            val tagName = if (spaceIdx > 0) inside.substring(0, spaceIdx) else inside
+            if (!TAG_NAME_REGEX.matches(tagName)) return null
+            if (tagName.lowercase() in VOID_HTML_TAGS) return null
+            return "</$tagName>"
+        }
     }
 
     private var theme: EditorTheme? = null
@@ -126,9 +163,11 @@ class VirtualizedEditorAdapter(
         val lineIdx = activeLineIndex.coerceIn(0, buffer.lineCount - 1)
         val line = buffer.getLine(lineIdx)
         val col = activeColumn.coerceIn(0, line.length)
+        val beforeCaret = line.substring(0, col) + symbol
+        val closingTag = if (symbol == ">") tryGetHtmlAutoCloseTag(language?.id, beforeCaret) else null
         val updated = buildString {
-            append(line, 0, col)
-            append(symbol)
+            append(beforeCaret)
+            if (closingTag != null) append(closingTag)
             append(line, col, line.length)
         }
         buffer.setLine(lineIdx, updated)
@@ -138,6 +177,58 @@ class VirtualizedEditorAdapter(
         notifyItemChanged(lineIdx)
         onContentModified(lineIdx)
         onCursorChanged(lineIdx, activeColumn)
+    }
+
+    fun insertSnippetAtActiveCursor(expansion: SnippetExpansion) {
+        if (buffer.isReadOnly || buffer.lineCount == 0) return
+        val lineIdx = activeLineIndex.coerceIn(0, buffer.lineCount - 1)
+        val line = buffer.getLine(lineIdx)
+        val col = activeColumn.coerceIn(0, line.length)
+        val before = line.substring(0, col)
+        val after = line.substring(col)
+
+        val snippetLines = expansion.expandedText.replace("\r\n", "\n").split('\n')
+        if (snippetLines.size == 1) {
+            val updated = before + snippetLines[0] + after
+            buffer.setLine(lineIdx, updated)
+            activeColumn = col + expansion.caretOffset
+            pendingFocusLine = lineIdx
+            pendingFocusCol = activeColumn
+            notifyItemChanged(lineIdx)
+            onContentModified(lineIdx)
+            onCursorChanged(lineIdx, activeColumn)
+            return
+        }
+
+        buffer.setLine(lineIdx, before + snippetLines[0])
+        for (i in 1 until snippetLines.lastIndex) {
+            buffer.insertLine(lineIdx + i, snippetLines[i])
+        }
+        buffer.insertLine(lineIdx + snippetLines.lastIndex, snippetLines.last() + after)
+
+        // Map caretOffset back to (targetLine, targetCol)
+        var remaining = expansion.caretOffset
+        var targetLine = lineIdx
+        var targetCol = col
+        for (i in snippetLines.indices) {
+            val segLen = snippetLines[i].length
+            if (remaining <= segLen) {
+                targetLine = lineIdx + i
+                targetCol = if (i == 0) col + remaining else remaining
+                break
+            }
+            remaining -= (segLen + 1) // +1 for '\n'
+            if (i == snippetLines.lastIndex) {
+                targetLine = lineIdx + i
+                targetCol = snippetLines[i].length
+            }
+        }
+
+        activeLineIndex = targetLine
+        activeColumn = targetCol
+        notifyDataSetChanged()
+        onContentModified(lineIdx)
+        onRequestFocusLine(targetLine, targetCol)
     }
 
     override fun getItemCount(): Int = buffer.lineCount
@@ -160,15 +251,43 @@ class VirtualizedEditorAdapter(
 
         private var boundLineIndex: Int = -1
         private var isBinding: Boolean = false
+        private var lastInsertedGtCol: Int = -1
 
         private val watcher = object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                lastInsertedGtCol = if (!isBinding && !buffer.isReadOnly && before == 0 && count == 1 &&
+                    s != null && start in s.indices && s[start] == '>'
+                ) {
+                    start + 1
+                } else {
+                    -1
+                }
+            }
 
             override fun afterTextChanged(s: Editable?) {
                 if (isBinding || buffer.isReadOnly || s == null) return
                 val pos = boundLineIndex
                 if (pos !in 0 until buffer.lineCount) return
+
+                val gtCol = lastInsertedGtCol
+                lastInsertedGtCol = -1
+                if (gtCol in 1..s.length) {
+                    val closingTag = tryGetHtmlAutoCloseTag(language?.id, s.substring(0, gtCol))
+                    if (closingTag != null) {
+                        isBinding = true
+                        s.insert(gtCol, closingTag)
+                        etLineContent.setSelection(gtCol)
+                        buffer.setLine(pos, s.toString())
+                        applySyntaxSpans(s, pos)
+                        isBinding = false
+                        activeLineIndex = pos
+                        activeColumn = gtCol
+                        onContentModified(pos)
+                        onCursorChanged(pos, gtCol)
+                        return
+                    }
+                }
 
                 val textStr = s.toString()
                 val newlineIdx = textStr.indexOf('\n')
