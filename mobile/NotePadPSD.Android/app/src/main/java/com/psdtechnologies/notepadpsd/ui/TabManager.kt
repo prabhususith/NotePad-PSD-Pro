@@ -25,7 +25,8 @@ data class EditorTab(
     var language: LanguageDefinition? = null,
     var scrollLine: Int = 0,
     var activeLine: Int = 0,
-    var activeColumn: Int = 0
+    var activeColumn: Int = 0,
+    val bookmarks: MutableSet<Int> = mutableSetOf()
 )
 
 /**
@@ -120,6 +121,7 @@ class TabManager(private val context: Context) {
                 put("isDirty", tab.buffer.isDirty)
                 put("activeLine", tab.activeLine)
                 put("activeColumn", tab.activeColumn)
+                put("bookmarks", JSONArray(tab.bookmarks.sorted()))
                 put("isActive", idx == activeIndex)
             }
             manifest.put(meta)
@@ -190,6 +192,14 @@ class TabManager(private val context: Context) {
                     buffer.newEmpty(encoding, eol)
                 }
 
+                val restoredBookmarks = mutableSetOf<Int>()
+                val bmArr = obj.optJSONArray("bookmarks")
+                if (bmArr != null) {
+                    for (b in 0 until bmArr.length()) {
+                        restoredBookmarks.add(bmArr.optInt(b, -1))
+                    }
+                    restoredBookmarks.remove(-1)
+                }
                 val tab = EditorTab(
                     id = id,
                     title = title,
@@ -198,7 +208,8 @@ class TabManager(private val context: Context) {
                     buffer = buffer,
                     language = language,
                     activeLine = obj.optInt("activeLine", 0),
-                    activeColumn = obj.optInt("activeColumn", 0)
+                    activeColumn = obj.optInt("activeColumn", 0),
+                    bookmarks = restoredBookmarks
                 )
                 tabs.add(tab)
                 if (isActive) {

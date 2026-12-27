@@ -9,7 +9,10 @@ import android.text.InputType
 import android.view.KeyEvent
 import android.view.Menu
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -23,18 +26,26 @@ import com.google.android.material.tabs.TabLayout
 import com.psdtechnologies.notepadpsd.core.BufferMode
 import com.psdtechnologies.notepadpsd.core.ChunkedFileBuffer
 import com.psdtechnologies.notepadpsd.core.EditorTheme
+import com.psdtechnologies.notepadpsd.core.FormatterEngine
+import com.psdtechnologies.notepadpsd.core.MobileMacroEngine
 import com.psdtechnologies.notepadpsd.core.PdfInspector
 import com.psdtechnologies.notepadpsd.core.ThemeAndSyntaxRepository
 import com.psdtechnologies.notepadpsd.databinding.ActivityMainBinding
 import com.psdtechnologies.notepadpsd.ui.AboutDialog
+import com.psdtechnologies.notepadpsd.ui.CommandPaletteDialog
 import com.psdtechnologies.notepadpsd.ui.CsvTableDialog
+import com.psdtechnologies.notepadpsd.ui.CustomThemeStudioDialog
+import com.psdtechnologies.notepadpsd.ui.DataConverterAnalyticsDialog
 import com.psdtechnologies.notepadpsd.ui.DevToolsSheet
 import com.psdtechnologies.notepadpsd.ui.DiffCompareDialog
 import com.psdtechnologies.notepadpsd.ui.EditorTab
 import com.psdtechnologies.notepadpsd.ui.FindReplaceSheet
 import com.psdtechnologies.notepadpsd.ui.HexViewerDialog
 import com.psdtechnologies.notepadpsd.ui.LanguageAndEncodingDialog
+import com.psdtechnologies.notepadpsd.ui.MacroAndBookmarksDialog
 import com.psdtechnologies.notepadpsd.ui.MarkdownPreviewDialog
+import com.psdtechnologies.notepadpsd.ui.PaletteAction
+import com.psdtechnologies.notepadpsd.ui.PluginManagerDialog
 import com.psdtechnologies.notepadpsd.ui.RegexJsonPathSheet
 import com.psdtechnologies.notepadpsd.ui.RestClientSheet
 import com.psdtechnologies.notepadpsd.ui.SnippetsDialog
@@ -68,6 +79,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var editorAdapter: VirtualizedEditorAdapter
     private lateinit var layoutManager: LinearLayoutManager
 
+    private val macroEngine = MobileMacroEngine()
     private var activeTheme: EditorTheme? = null
     private var suppressTabCallbacks = false
 
@@ -129,6 +141,7 @@ class MainActivity : AppCompatActivity() {
         binding.editorRecyclerView.adapter = editorAdapter
         binding.editorRecyclerView.itemAnimator = null
 
+        setupEmptyEditorTapToKeyboard()
         setupTabBar()
         setupQuickSymbolBar()
         loadInitialTheme()
@@ -239,6 +252,26 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.action_markdown_preview -> {
                 MarkdownPreviewDialog.show(this, tabManager.activeTab.buffer, activeTheme)
+                true
+            }
+            R.id.action_command_palette -> {
+                showCommandPalette()
+                true
+            }
+            R.id.action_plugin_manager -> {
+                showPluginManager()
+                true
+            }
+            R.id.action_custom_theme_studio -> {
+                showCustomThemeStudio()
+                true
+            }
+            R.id.action_data_converter_analytics -> {
+                showDataConverterAnalytics()
+                true
+            }
+            R.id.action_macros_bookmarks -> {
+                showMacrosAndBookmarks()
                 true
             }
             R.id.action_close_tab -> {
@@ -762,5 +795,158 @@ class MainActivity : AppCompatActivity() {
             refreshActiveTabTitle()
             updateStatusBar()
         }
+    }
+
+    private fun setupEmptyEditorTapToKeyboard() {
+        val touchSlop = ViewConfiguration.get(this).scaledTouchSlop
+        var downX = 0f
+        var downY = 0f
+
+        binding.editorRecyclerView.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.x
+                    downY = event.y
+                }
+                MotionEvent.ACTION_UP -> {
+                    val dx = kotlin.math.abs(event.x - downX)
+                    val dy = kotlin.math.abs(event.y - downY)
+                    val child = binding.editorRecyclerView.findChildViewUnder(event.x, event.y)
+                    if (child == null && dx <= touchSlop && dy <= touchSlop) {
+                        focusLastLineAndShowKeyboard()
+                    }
+                }
+            }
+            false
+        }
+    }
+
+    private fun focusLastLineAndShowKeyboard() {
+        val tab = tabManager.activeTab
+        if (tab.buffer.isReadOnly || tab.buffer.lineCount == 0) return
+
+        val lastLine = (tab.buffer.lineCount - 1).coerceAtLeast(0)
+        val lastCol = tab.buffer.getLine(lastLine).length
+        tab.activeLine = lastLine
+        tab.activeColumn = lastCol
+        layoutManager.scrollToPosition(lastLine)
+        editorAdapter.requestFocusAt(lastLine, lastCol)
+
+        binding.editorRecyclerView.post {
+            val vh = binding.editorRecyclerView.findViewHolderForAdapterPosition(lastLine)
+            val target = vh?.itemView?.findViewById<View>(R.id.etLineContent) ?: binding.editorRecyclerView
+            target.requestFocus()
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            imm?.showSoftInput(target, InputMethodManager.SHOW_IMPLICIT)
+        }
+    }
+
+    private fun applyFullTextUpdate(updatedText: String, notification: String) {
+        val tab = tabManager.activeTab
+        if (tab.buffer.mode == BufferMode.IN_MEMORY) {
+            tab.buffer.replaceAllText(updatedText)
+            editorAdapter.notifyDataSetChanged()
+            refreshActiveTabTitle()
+            updateStatusBar()
+            Toast.makeText(this, notification, Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Read-only streaming mode", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showCommandPalette() {
+        val actions = listOf(
+            PaletteAction("save", "Save", "File") { saveActiveTab() },
+            PaletteAction("open", "Open", "File") { openFilePicker() },
+            PaletteAction("themes", "Themes (1,050+)", "Appearance") { showThemeBrowser() },
+            PaletteAction("languages", "Languages & Encoding", "Editor") { showLanguageEncodingDialog() },
+            PaletteAction("find_replace", "Find & Replace", "Search") { showFindReplaceSheet() },
+            PaletteAction("prettier", "JSON / Code Prettier", "Format") {
+                val tab = tabManager.activeTab
+                if (tab.buffer.isReadOnly) {
+                    Toast.makeText(this, "Read-only streaming mode", Toast.LENGTH_SHORT).show()
+                } else {
+                    val raw = tab.buffer.getAllText()
+                    val formatted = runCatching { FormatterEngine.formatJson(raw) }
+                        .getOrElse { FormatterEngine.formatXmlOrHtml(raw) }
+                    applyFullTextUpdate(formatted, "Formatted document")
+                }
+            },
+            PaletteAction("regex_jsonpath", "Regex & JSONPath Lab", "Search") { showRegexJsonPathSheet() },
+            PaletteAction("dev_inspector", "Dev Inspector", "Tools") { showDevToolsSheet() },
+            PaletteAction("csv_table", "CSV Table", "Data") { showCsvTableDialog() },
+            PaletteAction("snippets", "Snippets", "Editor") { showSnippetsDialog() },
+            PaletteAction("rest_client", "REST Client", "Network") { showRestClientSheet() },
+            PaletteAction("symbol_outline", "Symbol Outline", "Navigate") { showSymbolOutlineDialog() },
+            PaletteAction("data_converter", "Data Converter & Analytics", "Data") { showDataConverterAnalytics() },
+            PaletteAction("plugin_manager", "Plugin Manager (100 Plugins)", "Plugins") { showPluginManager() },
+            PaletteAction("custom_theme", "Custom Theme Studio", "Appearance") { showCustomThemeStudio() },
+            PaletteAction("macros", "Macros", "Automation") { showMacrosAndBookmarks() },
+            PaletteAction("bookmarks", "Bookmarks", "Navigate") { showMacrosAndBookmarks() },
+            PaletteAction("hex_viewer", "Hex Viewer", "Inspect") { HexViewerDialog.show(this, tabManager.activeTab.buffer) },
+            PaletteAction("diff_compare", "Diff Compare", "Compare") { DiffCompareDialog.show(this, tabManager.activeTab, tabManager.tabs) },
+            PaletteAction("markdown_preview", "Markdown Preview", "Preview") { MarkdownPreviewDialog.show(this, tabManager.activeTab.buffer, activeTheme) }
+        )
+        CommandPaletteDialog.show(this, actions)
+    }
+
+    private fun showPluginManager() {
+        PluginManagerDialog.show(
+            context = this,
+            bufferProvider = { tabManager.activeTab.buffer },
+            onApplyText = { newText, notification ->
+                applyFullTextUpdate(newText, notification)
+            }
+        )
+    }
+
+    private fun showCustomThemeStudio() {
+        CustomThemeStudioDialog.show(
+            context = this,
+            currentTheme = activeTheme,
+            onApplyTheme = { customTheme ->
+                applyTheme(customTheme)
+            },
+            onExportJson = { themeName, jsonText ->
+                tabManager.activeTab.scrollLine = layoutManager.findFirstVisibleItemPosition().coerceAtLeast(0)
+                val lang = repo.findLanguageForFileName("theme.json")
+                val newTab = tabManager.createNewTab(title = "$themeName.json", language = lang)
+                newTab.buffer.replaceAllText(jsonText)
+                rebuildTabStrip()
+                bindActiveTabToEditor()
+                Toast.makeText(this, "Theme JSON copied & opened in tab", Toast.LENGTH_SHORT).show()
+            }
+        )
+    }
+
+    private fun showDataConverterAnalytics() {
+        DataConverterAnalyticsDialog.show(
+            context = this,
+            bufferProvider = { tabManager.activeTab.buffer },
+            onApplyText = { newText, label ->
+                applyFullTextUpdate(newText, label)
+            }
+        )
+    }
+
+    private fun showMacrosAndBookmarks() {
+        val tab = tabManager.activeTab
+        MacroAndBookmarksDialog.show(
+            context = this,
+            macroEngine = macroEngine,
+            bufferProvider = { tabManager.activeTab.buffer },
+            activeLineProvider = { tabManager.activeTab.activeLine },
+            bookmarks = tab.bookmarks,
+            onApplyMacroText = { newText, label ->
+                applyFullTextUpdate(newText, label)
+            },
+            onJumpToLine = { lineIndex ->
+                val safeLine = lineIndex.coerceIn(0, (tab.buffer.lineCount - 1).coerceAtLeast(0))
+                layoutManager.scrollToPositionWithOffset(safeLine, 40)
+                tab.activeLine = safeLine
+                tab.activeColumn = 0
+                updateStatusBar()
+            }
+        )
     }
 }

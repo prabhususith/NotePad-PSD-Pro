@@ -1,41 +1,47 @@
-# NotePad PSD Pro - Release, Mobile Parity & Verification Report
+# NotePad PSD Pro - Top 100 R&D, Full PC & Mobile Parity & Verification Report
 
 Product: NotePad PSD Pro v1.0.0
 Author: Prabhu Kannan (PSD Technologies)
 Support Email: prabhukannanmail@gmail.com
-Date: 2026-12-25
+Date: 2026-12-27
 
 ## 1. Test Results
 
 - **Windows xUnit Suite** (`dotnet test NotePadPSD.sln --no-restore`):
-  - **Total: 45 | Passed: 45 | Failed: 0 | Skipped: 0**
+  - **Total: 54 | Passed: 54 | Failed: 0 | Skipped: 0**
 - **Android JUnit 4 Release Suite** (`gradle testReleaseUnitTest --no-daemon`):
-  - **Total: 33 | Passed: 33 | Failed: 0 | Skipped: 0** (`BUILD SUCCESSFUL`)
+  - **Total: 41 | Passed: 41 | Failed: 0 | Skipped: 0** (`BUILD SUCCESSFUL`)
   - `EncodingAndChunkedBufferTest`: 8 passed
   - `SearchAndFormatterTest`: 12 passed
   - `PdfAndRestTest`: 4 passed
   - `ProToolsParityTest`: 9 passed
+  - `MobileParityEnginesTest`: 8 passed
 
-## 2. PC vs Android APK Feature Parity & Verification Table
+## 2. PC vs Android APK Full Parity & Verification Table
 
-| Feature | Windows PC (`NotePadPSD.exe`) | Android APK (`NotePadPSD-Pro-RedmiNote4.apk`) | Verification |
+| Feature | Windows PC (`NotePadPSD.exe`) | Android APK (`NotePadPSD-Pro-RedmiNote4.apk`) | Status |
 | --- | --- | --- | --- |
-| Multi-Tab Editor & Auto-Backup | Yes (WPF + Scintilla 5) | Yes (`TabManager` + `cacheDir/autosave_tabs`) | Verified |
-| Large-File Streaming Engine | Yes (`MemoryMappedFile` + `LargeFileReader`, 105MB stress tested) | Yes (`ChunkedFileBuffer` 64KB pass + 4MB LRU cache, Redmi Note 4) | Verified |
-| 108 Languages & Auto-Detect | Yes (`SyntaxRegistry` + `LanguageAutoDetector`) | Yes (`ThemeAndSyntaxRepository` + 108 bundled JSONs) | Verified |
-| 1,050+ Themes & Custom Studio | Yes (`ThemeRegistry` + `CustomThemeStudioDialog`) | Yes (`ThemeBrowserSheet` lazy-loaded via `themes.index.json`) | Verified |
-| Find & Replace (Normal/Extended/Regex) | Yes (`SearchEngine` + `FindReplaceDialog` + Inline `Ctrl+Alt+I`) | Yes (`SearchEngine` + `FindReplaceSheet`) | Verified |
-| HTML5 Auto-Close & Code Snippets | Yes (`IntelliSenseHelper` + `SnippetEngine`) | Yes (`VirtualizedEditorAdapter` + `SnippetLibrary` + `SnippetsDialog`) | Verified |
-| JSON Beautifier & Tree Viewer | Yes (`FormatterService` + `JsonTreeService`) | Yes (`FormatterEngine` + `ToolsAndFormatterSheet`) | Verified |
-| Code Prettier & Line/Hash Tools | Yes (24+ languages, Sort, Dedup, Case, Base64, URL, MD5/SHA) | Yes (Brace/XML/SQL Prettier, Sort, Dedup, Case, Base64, URL, MD5/SHA-256) | Verified |
-| Native PDF Text & Metadata Extraction | Yes (`PdfDocumentService` via `PdfPig 0.1.16`) | Yes (`PdfInspector` with `FlateDecode` bounded 4MB) | Verified |
-| HTTP / REST Client Playground | Yes (`RestClientService` + `RestClientDialog`) | Yes (`RestClientSheet` via `HttpURLConnection`) | Verified |
-| Go to Symbol Outline | Yes (`QuickOpenDialog` `Ctrl+Shift+G` + `file@symbol:line`) | Yes (`SymbolOutlineDialog`) | Verified |
-| Regex & JSONPath Lab | Yes (`RegexAndJsonPathService` + `RegexJsonPathDialog`) | Yes (`RegexAndJsonPath` + `RegexJsonPathSheet`) | Verified |
-| Developer Inspector (JWT/Time/Color/Base) | Yes (`DeveloperToolsService` + `DevToolsDialog`) | Yes (`DeveloperTools` + `DevToolsSheet`) | Verified |
-| CSV / TSV Table Viewer & Export | Yes (`CsvTableService` + `CsvTableDialog`) | Yes (`CsvTableEngine` + `CsvTableDialog`) | Verified |
-| Hex Viewer, Diff Compare, Markdown Preview | Yes (Dockable Pro Panels) | Yes (`HexViewerDialog`, `DiffCompareDialog`, `MarkdownPreviewDialog`) | Verified |
-| Encoding & EOL Converter | Yes (UTF-8/BOM/UTF-16/ANSI, CRLF/LF/CR) | Yes (`EncodingAndEol`, SAF support) | Verified |
+| Native Soft Keyboard / Input | Scintilla 5 + Win32 `ProcessCmdKey` fix | `InputMethodManager.showSoftInput` on row & empty-area tap | Verified |
+| Multi-Tab Editor & Auto-Backup | WPF + Scintilla 5 (`TabDocument`) | `TabManager` + `cacheDir/autosave_tabs` | Verified |
+| Large-File Streaming Engine | `MemoryMappedFile` + `LargeFileReader` (105MB tested) | `ChunkedFileBuffer` (64KB pass + 4MB LRU, Redmi Note 4) | Verified |
+| 108 Languages & Auto-Detect | `SyntaxRegistry` + `LanguageAutoDetector` | `ThemeAndSyntaxRepository` (108 JSONs) | Verified |
+| 1,050+ Themes & Custom Studio | `ThemeRegistry` + `CustomThemeStudioDialog` | `ThemeBrowserSheet` + `CustomThemeStudioDialog` | Verified |
+| Top 100 Built-in Plugins Pack | `BuiltInPluginsPack` + `PluginManagerDialog` | `BuiltInPluginsCatalog` (100 plugins) + `PluginManagerDialog` | Verified |
+| Command Palette | `CommandPaletteDialog` (`Ctrl+Shift+P`) | `CommandPaletteDialog` (20 searchable actions) | Verified |
+| Bookmarks | Scintilla Bookmarks (`Ctrl+F2` / `F2`) | `EditorTab.bookmarks` + `MacroAndBookmarksDialog` | Verified |
+| Macro Recorder & Playback | `MacroEngine` (Record/Play N/Until EOF/Save) | `MobileMacroEngine` + `MacroAndBookmarksDialog` | Verified |
+| Data Converter & XPath Lab | `DataConverterAndAnalyticsService` (`Ctrl+Alt+D`) | `DataConverterAndAnalytics` + `DataConverterAnalyticsDialog` | Verified |
+| Document Analytics (Entropy/Reading Time) | `AnalyzeDocument` (Word freq, Entropy, Reading time) | `DataConverterAndAnalytics.analyzeDocument` | Verified |
+| Find & Replace (Normal/Extended/Regex) | `SearchEngine` + `FindReplaceDialog` + Inline `Ctrl+Alt+I` | `SearchEngine` + `FindReplaceSheet` | Verified |
+| HTML5 Auto-Close & Code Snippets | `IntelliSenseHelper` + `SnippetEngine` | `VirtualizedEditorAdapter` + `SnippetLibrary` + `SnippetsDialog` | Verified |
+| JSON Beautifier & Code Prettier | `FormatterService` + `JsonTreeService` | `FormatterEngine` + `ToolsAndFormatterSheet` | Verified |
+| Native PDF Text & Metadata | `PdfDocumentService` (`PdfPig 0.1.16`) | `PdfInspector` (`FlateDecode`, 4MB bounded) | Verified |
+| HTTP / REST Client | `RestClientService` + `RestClientDialog` | `RestClientSheet` (`HttpURLConnection`) | Verified |
+| Go to Symbol Outline | `QuickOpenDialog` (`Ctrl+Shift+G` / `file@symbol:line`) | `SymbolOutlineDialog` | Verified |
+| Regex & JSONPath Lab | `RegexAndJsonPathService` + `RegexJsonPathDialog` | `RegexAndJsonPath` + `RegexJsonPathSheet` | Verified |
+| Developer Inspector (JWT/Time/Color/Base) | `DeveloperToolsService` + `DevToolsDialog` | `DeveloperTools` + `DevToolsSheet` | Verified |
+| CSV / TSV Table Viewer & Export | `CsvTableService` + `CsvTableDialog` | `CsvTableEngine` + `CsvTableDialog` | Verified |
+| Hex Viewer, Diff Compare, Markdown | Dockable Pro Panels | `HexViewerDialog`, `DiffCompareDialog`, `MarkdownPreviewDialog` | Verified |
 
 ## 3. Binary & Package Verification
 

@@ -1,0 +1,120 @@
+<Window x:Class="NotePadPSD.UI.Dialogs.DataConverterAnalyticsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Data Converter, XPath &amp; Document Analytics - NotePad PSD Pro"
+        Icon="../Assets/notepad_psd.ico"
+        Width="820" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgWindow}"
+        Foreground="{DynamicResource FgPrimary}">
+    <TabControl Margin="8">
+        <TabItem Header="JSON / YAML / XML &amp; XPath">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                    <TextBlock Text="Convert Active Document:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold" />
+                    <Button Content="JSON -&gt; XML" Margin="0,0,6,0" Padding="10,4" Click="JsonToXml_Click" />
+                    <Button Content="XML -&gt; JSON" Margin="0,0,6,0" Padding="10,4" Click="XmlToJson_Click" />
+                    <Button Content="JSON -&gt; YAML" Margin="0,0,6,0" Padding="10,4" Click="JsonToYaml_Click" />
+                    <Button Content="YAML -&gt; JSON" Padding="10,4" Click="YamlToJson_Click" />
+                </WrapPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="XPath:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="XPathBox" Grid.Column="1" FontFamily="Consolas" Text="//*" VerticalContentAlignment="Center" />
+                    <Button Grid.Column="2" Content="Evaluate XPath" Margin="8,0,0,0" Padding="10,4" Click="EvaluateXPath_Click" />
+                </Grid>
+
+                <TextBox x:Name="OutputBox"
+                         Grid.Row="2"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         FontFamily="Consolas"
+                         TextWrapping="NoWrap"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto" />
+
+                <DockPanel Grid.Row="3" Margin="0,8,0,0">
+                    <Button DockPanel.Dock="Right" Content="Open Output in New Tab" Padding="12,4" Click="OpenOutputInNewTab_Click" />
+                    <TextBlock x:Name="ConverterStatusText" VerticalAlignment="Center" Foreground="{DynamicResource FgMuted}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Document Analytics">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <Button DockPanel.Dock="Right" Content="Refresh Analytics" Padding="10,4" Click="RefreshAnalytics_Click" />
+                    <TextBlock Text="Active Document Metrics" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+                </DockPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Lines:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="LinesText" Grid.Row="0" Grid.Column="1" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Non-Empty Lines:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="NonEmptyLinesText" Grid.Row="1" Grid.Column="1" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Words:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="WordsText" Grid.Row="2" Grid.Column="1" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Unique Words:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="UniqueWordsText" Grid.Row="3" Grid.Column="1" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Characters:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="CharactersText" Grid.Row="4" Grid.Column="1" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Bytes:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="BytesText" Grid.Row="0" Grid.Column="3" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Longest Line:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="LongestLineText" Grid.Row="1" Grid.Column="3" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="Avg Line Length:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="AvgLineLengthText" Grid.Row="2" Grid.Column="3" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="Reading Time:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ReadingTimeText" Grid.Row="3" Grid.Column="3" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="2" Text="Shannon Entropy:" Foreground="{DynamicResource FgMuted}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ShannonEntropyText" Grid.Row="4" Grid.Column="3" FontFamily="Consolas" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </Grid>
+
+                <TextBlock Grid.Row="2" Text="Top 10 Frequent Words" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <ListBox x:Name="TopWordsList" Grid.Row="3" FontFamily="Consolas" />
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

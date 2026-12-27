@@ -97,6 +97,31 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_command_palette"
+        android:title="Command Palette"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_plugin_manager"
+        android:title="Plugin Manager (100 Plugins)"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_custom_theme_studio"
+        android:title="Custom Theme Studio"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_data_converter_analytics"
+        android:title="Data Converter, XPath &amp; Analytics"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_macros_bookmarks"
+        android:title="Macros &amp; Bookmarks"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_close_tab"
         android:title="Close Tab"
         app:showAsAction="never" />

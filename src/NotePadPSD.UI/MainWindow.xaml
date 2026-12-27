@@ -237,6 +237,7 @@
                 <MenuItem Header="_HTTP / REST Client..." InputGestureText="Ctrl+Alt+H" Click="Menu_RestClient_Click" />
                 <Separator />
                 <MenuItem Header="_Regex &amp; JSONPath Lab..." InputGestureText="Ctrl+Alt+X" Click="Menu_RegexLab_Click" />
+                <MenuItem Header="_Data Converter, XPath &amp; Document Analytics..." InputGestureText="Ctrl+Alt+D" Click="Menu_DataConverter_Click" />
                 <MenuItem Header="_Developer Inspector (JWT / Time / Color / Base)..." Click="Menu_DevInspector_Click" />
                 <MenuItem Header="CSV / TSV _Table Viewer &amp; Converter..." Click="Menu_CsvViewer_Click" />
                 <MenuItem Header="Code _Snippets Library..." InputGestureText="Ctrl+Alt+Space" Click="Menu_Snippets_Click" />

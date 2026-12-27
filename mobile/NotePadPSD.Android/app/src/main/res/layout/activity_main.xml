@@ -77,6 +77,9 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
+        android:descendantFocusability="afterDescendants"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
         android:scrollbars="vertical" />
 
     <HorizontalScrollView

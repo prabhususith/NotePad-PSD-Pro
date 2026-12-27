@@ -1386,6 +1386,7 @@ public partial class MainWindow : Window
         _shortcutRegistry.RegisterHandler("window.shortcutMapper", () => Menu_ShortcutMapper_Click(this, new RoutedEventArgs()));
 
         _shortcutRegistry.RegisterHandler("tools.regexLab", () => Menu_RegexLab_Click(this, new RoutedEventArgs()));
+        _shortcutRegistry.RegisterHandler("tools.dataConverter", () => Menu_DataConverter_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.devInspector", () => Menu_DevInspector_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.csvViewer", () => Menu_CsvViewer_Click(this, new RoutedEventArgs()));
         _shortcutRegistry.RegisterHandler("tools.snippets", () => Menu_Snippets_Click(this, new RoutedEventArgs()));
@@ -2237,6 +2238,29 @@ public partial class MainWindow : Window
     private void Menu_RegexLab_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new RegexJsonPathDialog(() => GetActiveEditor().Text) { Owner = this };
+        dlg.Show();
+    }
+
+    private void Menu_DataConverter_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new DataConverterAnalyticsDialog(
+            () => GetActiveEditor().Text,
+            (title, content, langId) =>
+            {
+                var tab = CreateNewTab(_activeViewIndex);
+                tab.Title = title;
+                tab.Content = content;
+                var langDef = _syntaxRegistry.GetById(langId);
+                if (langDef is not null)
+                {
+                    tab.LanguageId = langDef.Id;
+                    tab.LanguageDisplayName = langDef.Name;
+                }
+                SelectTab(tab);
+            })
+        {
+            Owner = this
+        };
         dlg.Show();
     }
 

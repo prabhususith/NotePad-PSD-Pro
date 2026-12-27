@@ -222,6 +222,7 @@ public sealed class ShortcutRegistry
 
         // Pro Tools
         Add("tools.regexLab", "Pro Tools", "Regex & JSONPath Lab", Key.X, ModifierKeys.Control | ModifierKeys.Alt);
+        Add("tools.dataConverter", "Pro Tools", "Data Converter, XPath & Document Analytics", Key.D, ModifierKeys.Control | ModifierKeys.Alt);
         Add("tools.devInspector", "Pro Tools", "Developer Inspector (JWT / Time / Color / Base)", Key.None);
         Add("tools.csvViewer", "Pro Tools", "CSV / TSV Table Viewer & Converter", Key.None);
         Add("tools.snippets", "Pro Tools", "Code Snippets Library", Key.Space, ModifierKeys.Control | ModifierKeys.Alt);

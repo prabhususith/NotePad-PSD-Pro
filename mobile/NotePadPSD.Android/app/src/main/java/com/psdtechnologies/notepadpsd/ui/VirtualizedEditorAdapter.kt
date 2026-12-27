@@ -1,5 +1,6 @@
 package com.psdtechnologies.notepadpsd.ui
 
+import android.content.Context
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -10,6 +11,7 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -327,6 +329,9 @@ class VirtualizedEditorAdapter(
                     activeLineIndex = boundLineIndex
                     activeColumn = etLineContent.selectionStart.coerceAtLeast(0)
                     onCursorChanged(activeLineIndex, activeColumn)
+                    if (!buffer.isReadOnly) {
+                        showSoftKeyboard(etLineContent)
+                    }
                 }
             }
 
@@ -335,6 +340,22 @@ class VirtualizedEditorAdapter(
                     activeLineIndex = boundLineIndex
                     activeColumn = etLineContent.selectionStart.coerceAtLeast(0)
                     onCursorChanged(activeLineIndex, activeColumn)
+                    if (!buffer.isReadOnly) {
+                        etLineContent.requestFocus()
+                        showSoftKeyboard(etLineContent)
+                    }
+                }
+            }
+
+            rowRoot.setOnClickListener {
+                if (!buffer.isReadOnly && boundLineIndex in 0 until buffer.lineCount) {
+                    val endCol = etLineContent.text?.length ?: 0
+                    etLineContent.requestFocus()
+                    etLineContent.setSelection(endCol)
+                    activeLineIndex = boundLineIndex
+                    activeColumn = endCol
+                    onCursorChanged(boundLineIndex, endCol)
+                    showSoftKeyboard(etLineContent)
                 }
             }
 
@@ -395,9 +416,17 @@ class VirtualizedEditorAdapter(
                 activeLineIndex = position
                 activeColumn = safeCol
                 onCursorChanged(position, safeCol)
+                showSoftKeyboard(etLineContent)
             }
 
             isBinding = false
+        }
+
+        private fun showSoftKeyboard(target: EditText) {
+            target.post {
+                val imm = target.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                imm?.showSoftInput(target, InputMethodManager.SHOW_IMPLICIT)
+            }
         }
     }
 
