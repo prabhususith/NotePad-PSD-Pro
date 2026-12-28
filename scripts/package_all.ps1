@@ -18,7 +18,9 @@ dotnet publish $UiProj -c Release -r win-x64 --self-contained true `
     -p:PublishSingleFile=false -p:PublishReadyToRun=true -o "$Dist\portable-x64"
 if ($LASTEXITCODE -ne 0) { throw "win-x64 portable publish failed" }
 "<NotePadPSD><Portable>true</Portable></NotePadPSD>" | Out-File -FilePath "$Dist\portable-x64\doLocalConf.xml" -Encoding UTF8
-Copy-Item $SharedDir "$Dist\portable-x64\shared" -Recurse -Force
+$PortableX64Shared = "$Dist\portable-x64\shared"
+if (Test-Path $PortableX64Shared) { Remove-Item $PortableX64Shared -Recurse -Force }
+Copy-Item $SharedDir $PortableX64Shared -Recurse -Force
 New-Item -ItemType Directory -Force -Path "$Dist\portable-x64\config" | Out-Null
 $ZipX64 = "$Dist\NotePadPSD-Pro-Portable-win-x64.zip"
 if (Test-Path $ZipX64) { Remove-Item $ZipX64 -Force }
@@ -29,7 +31,9 @@ dotnet publish $UiProj -c Release -r win-arm64 --self-contained true `
     -p:PublishSingleFile=false -p:PublishReadyToRun=true -o "$Dist\portable-arm64"
 if ($LASTEXITCODE -ne 0) { throw "win-arm64 portable publish failed" }
 "<NotePadPSD><Portable>true</Portable></NotePadPSD>" | Out-File -FilePath "$Dist\portable-arm64\doLocalConf.xml" -Encoding UTF8
-Copy-Item $SharedDir "$Dist\portable-arm64\shared" -Recurse -Force
+$PortableArm64Shared = "$Dist\portable-arm64\shared"
+if (Test-Path $PortableArm64Shared) { Remove-Item $PortableArm64Shared -Recurse -Force }
+Copy-Item $SharedDir $PortableArm64Shared -Recurse -Force
 New-Item -ItemType Directory -Force -Path "$Dist\portable-arm64\config" | Out-Null
 $ZipArm64 = "$Dist\NotePadPSD-Pro-Portable-win-arm64.zip"
 if (Test-Path $ZipArm64) { Remove-Item $ZipArm64 -Force }
@@ -57,7 +61,9 @@ Write-Host "Installed NotePad PSD Pro to $InstallDir"
 '@
 $InstallScript | Out-File -FilePath "$Dist\installer\Install-NotePadPSD.ps1" -Encoding UTF8
 Copy-Item "$Dist\NotePadPSD.exe" "$Dist\installer\NotePadPSD.exe" -Force
-Copy-Item $SharedDir "$Dist\installer\shared" -Recurse -Force
+$InstallerShared = "$Dist\installer\shared"
+if (Test-Path $InstallerShared) { Remove-Item $InstallerShared -Recurse -Force }
+Copy-Item $SharedDir $InstallerShared -Recurse -Force
 
 Write-Host "[5/5] Building Android Release APK..."
 $GradleBat = "C:\Users\prabh\.gradle\wrapper\dists\gradle-8.7-bin\bhs2wmbdwecv87pi65oeuq5iu\gradle-8.7\bin\gradle.bat"
